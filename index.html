@@ -18,57 +18,64 @@ button{background:#00a884;color:#fff;border:none;padding:12px 20px;border-radius
 .room.active{background:#00a884}
 #msgs{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
 .msg{background:#005c4b;padding:10px 14px;border-radius:12px;max-width:80%;align-self:flex-start}
-.msg.me{background:#00a884;align-self:flex-end}
-.msg small{display:block;opacity:.7;font-size:11px}
-#send{display:flex;gap:8px;padding:10px;background:#202c33}
-#send input{flex:1}
+.msg b{color:#ffda7a;display:block;font-size:13px}
+#sendBox{display:flex;gap:8px;padding:10px;background:#202c33}
+#sendBox input{flex:1}
 </style>
 </head>
 <body>
-<header>🇸🇾 <span>وطن</span> دردشة</header>
+<header>وطن <span>دردشة</span></header>
+
 <div id="login">
-<h2>أهلاً فيك بوطن دردشة</h2>
-<p>اكتب اسمك وادخل</p>
-<input id="name" placeholder="اسمك...">
-<br><button onclick="enter()">دخول للدردشة</button>
+<h2>أهلا فيك بوطن دردشة ❤️</h2>
+<input id="name" placeholder="اكتب اسمك...">
+<br>
+<button onclick="enter()">دخول للدردشة</button>
 </div>
+
 <div id="chat">
-<div id="rooms"></div>
+<div id="rooms">
+<div class="room active" onclick="setRoom(this,'عام')">🌍 عام</div>
+<div class="room" onclick="setRoom(this,'سوريا')">🇸🇾 سوريا</div>
+<div class="room" onclick="setRoom(this,'أغاني')">🎵 أغاني</div>
+<div class="room" onclick="setRoom(this,'ألعاب')">🎮 ألعاب</div>
+<div class="room" onclick="setRoom(this,'خاص')">💬 خاص</div>
+</div>
 <div id="msgs"></div>
-<div id="send">
-<input id="text" placeholder="اكتب رسالة...">
-<button onclick="sendMsg()">إرسال</button>
+<div id="sendBox">
+<input id="text" placeholder="اكتب رسالتك...">
+<button onclick="send()">إرسال</button>
 </div>
 </div>
+
 <script>
-let user="", room="عام";
-let rooms=["عام","سوريا","رياضة","أغاني","ألعاب"];
-let allMsgs=JSON.parse(localStorage.getItem("watan")||"{}");
+let myName="", room="عام";
 function enter(){
- user=document.getElementById("name").value.trim();
- if(!user) return alert("اكتب اسمك أولاً");
- document.getElementById("login").style.display="none";
- document.getElementById("chat").style.display="flex";
- drawRooms(); drawMsgs();
+myName=document.getElementById("name").value || "ضيف";
+document.getElementById("login").style.display="none";
+document.getElementById("chat").style.display="flex";
+addMsg("النظام","أهلا فيك يا "+myName+" بغرفة "+room+" ❤️");
 }
-function drawRooms(){
- document.getElementById("rooms").innerHTML=rooms.map(r=>`<div class="room ${r==room?'active':''}" onclick="setRoom('${r}')">${r}</div>`).join("");
+function setRoom(el,r){
+room=r;
+document.querySelectorAll(".room").forEach(x=>x.classList.remove("active"));
+el.classList.add("active");
+document.getElementById("msgs").innerHTML="";
+addMsg("النظام","دخلت على غرفة "+room);
 }
-function setRoom(r){room=r;drawRooms();drawMsgs();}
-function drawMsgs(){
- let list=allMsgs[room]||[];
- document.getElementById("msgs").innerHTML=list.map(m=>`<div class="msg ${m.u==user?'me':''}"><b>${m.u}</b> ${m.t}<small>${m.time}</small></div>`).join("");
- let d=document.getElementById("msgs"); d.scrollTop=d.scrollHeight;
+function addMsg(user,txt){
+let d=document.createElement("div");
+d.className="msg";
+d.innerHTML="<b>"+user+"</b>"+txt;
+document.getElementById("msgs").appendChild(d);
+document.getElementById("msgs").scrollTop=99999;
 }
-function sendMsg(){
- let inp=document.getElementById("text");
- let t=inp.value.trim(); if(!t) return;
- if(!allMsgs[room]) allMsgs[room]=[];
- allMsgs[room].push({u:user,t:t,time:new Date().toLocaleTimeString('ar',{hour:'2-digit',minute:'2-digit'})});
- localStorage.setItem("watan",JSON.stringify(allMsgs));
- inp.value=""; drawMsgs();
+function send(){
+let t=document.getElementById("text");
+if(!t.value) return;
+addMsg(myName,t.value);
+t.value="";
 }
-document.getElementById("text").addEventListener("keydown",e=>{if(e.key=="Enter") sendMsg()});
 </script>
 </body>
 </html>
