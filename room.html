@@ -2,41 +2,29 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>روم مستخدمين جدد</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مجلس سوريا | وطن شات</title>
 <style>
-*{box-sizing:border-box;font-family:system-ui}
-body{margin:0;background:#1a0530;color:#fff;padding-bottom:90px;overflow-x:hidden}
-.roomBg{background:linear-gradient(180deg,#2a0a5a 0%,#6a2a9a 40%,#c96ab0 70%,#ffb366 100%);position:relative;min-height:100vh}
-.roomBg:before{content:"🌙";position:absolute;top:80px;left:50%;transform:translateX(-50%);font-size:70px;opacity:.9;z-index:0}
-.roomBg:after{content:"🌴🌴";position:absolute;top:230px;left:0;right:0;text-align:center;font-size:110px;opacity:.85;z-index:0}
-.top{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:10px 12px}
-.top .left{font-size:26px;display:flex;gap:10px}
-.top .right b{font-size:14px}
-.top .right span{font-size:12px;color:#ddd}
-.heart{background:linear-gradient(45deg,#FF2E9A,#FF8A00);padding:8px 16px;border-radius:20px;font-size:18px}
-.statsRow{position:relative;z-index:2;display:flex;justify-content:space-between;padding:0 12px;font-size:13px;align-items:center}
-.statsRow span{background:#00000055;padding:5px 10px;border-radius:15px}
-.mics{position:relative;z-index:2;display:grid;grid-template-columns:repeat(5,1fr);gap:10px;padding:16px 12px}
-.seat{text-align:center;cursor:pointer}
-.seat .c{width:58px;height:58px;margin:auto;border-radius:50%;border:3px solid #FFD700;background:#00000066;display:flex;align-items:center;justify-content:center;font-size:26px;position:relative}
-.seat small{display:block;margin-top:4px;font-size:12px;background:#00000055;padding:2px 8px;border-radius:10px}
-.tabs{position:relative;z-index:2;display:flex;gap:8px;padding:8px 12px;justify-content:flex-end}
-.tabs div{background:#00000055;padding:9px 18px;border-radius:20px;font-size:14px}
-.tabs div.on{background:linear-gradient(45deg,#A100F2,#FF2E9A);font-weight:bold}
-.userCard{position:relative;z-index:2;margin:0 12px;background:#ffffff22;border-radius:18px;padding:12px;text-align:center;border:1px solid #ffffff44}
-.userCard h3{margin:0;color:#7CFF00}
-.badges{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin-top:8px}
-.badge{padding:4px 10px;border-radius:12px;font-size:12px;font-weight:bold;border:1px solid #FFD700}
-.badge.red{background:#FF2E63}.badge.pink{background:#FF2E9A}.badge.gold{background:#FFD700;color:#000}
-.lucky{position:relative;z-index:2;margin:12px;background:linear-gradient(90deg,#8a5a00,#FFD700,#8a5a00);border:2px solid #fff;border-radius:16px;padding:10px;display:flex;justify-content:space-between;align-items:center}
-.lucky .x{font-size:34px;font-weight:900;color:#fff;text-shadow:0 2px 0 #000}
-.lucky .mid{text-align:center;font-size:13px;line-height:1.6}
-.lucky .mid b{color:#000;background:#FFD700;padding:2px 8px;border-radius:10px}
-.lucky .go{background:#C00000;color:#fff;border:1px solid #FFD700;padding:6px 14px;border-radius:15px;font-weight:bold}
-.side{position:absolute;left:8px;top:520px;z-index:3;text-align:center}
-.side .rocket{font-size:55px}
-.side .bar{width:90px;background:#00000088;border-radius:15px;padding:3px;font-size:11px;margin-top:2px}
-.side .recharge{margin-top:10px;background:linear-gradient(45deg,#FF0000,#FF8A00);border:2px solid #FFD700;border-radius:12px;padding:8px;font-weight:900;font-size:14px}
-.chatBar{margin:12px;background:#00000066;border-radius:20px;padding:12px;text-align:center;color:#ddd}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:linear-gradient(180deg,#4a006a,#14051f);border-top:3px solid #FFD700;display:grid;grid-template-columns:repeat(5,1fr);padding:10px 0 16px
+*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui}
+body{background:#1A0B2E;color:#fff;padding-bottom:170px;overflow-x:hidden}
+.top{position:sticky;top:0;background:linear-gradient(180deg,#2A0A4A,#1A0B2E);padding:12px;display:flex;justify-content:space-between;align-items:center;z-index:20}
+.top b{font-size:16px}
+.top span{font-size:12px;color:#FFD700}
+.back{background:#ffffff22;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.room-banner{margin:12px;border-radius:20px;background:linear-gradient(120deg,#FF2E7E,#8B2DFF,#FF8A00);padding:16px;display:flex;justify-content:space-between;align-items:center}
+.room-banner h2{font-size:18px}
+.room-banner p{font-size:12px;opacity:.9}
+.entry{margin:0 14px;background:#ffffff15;border:1px solid #FFD70055;padding:10px;border-radius:14px;text-align:center;font-size:13px;display:none}
+.entry.show{display:block;animation:pop .4s}
+@keyframes pop{from{transform:scale(.8);opacity:0}to{transform:scale(1);opacity:1}}
+.mics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:16px 14px}
+.seat{text-align:center;position:relative}
+.seat .circle{width:68px;height:68px;border-radius:50%;margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:30px;border:3px solid #ffffff33;background:#ffffff12;position:relative}
+.seat.talking .circle{border-color:#00FF88;box-shadow:0 0 0 4px #00FF8822,0 0 20px #00FF88;animation:pulse 1s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 2px #00FF8833}50%{box-shadow:0 0 0 8px #00FF8811}100%{box-shadow:0 0 0 2px #00FF8833}}
+.seat .name{font-size:11px;margin-top:5px;white-space:nowrap;overflow:hidden}
+.seat .lvl{font-size:9px;background:#FFD700;color:#000;padding:1px 6px;border-radius:8px;font-weight:800}
+.seat .crown{position:absolute;top:-10px;left:50%;transform:translateX(-50%);font-size:18px;z-index:2}
+.mic-icon{position:absolute;bottom:-2px;right:8px;background:#00FF88;width:20px;height:20px;border-radius:50%;font-size:11px;display:flex;align-items:center;justify-content:center;color:#000}
+.chat{margin:0 14px;background:#ffffff10;border-radius:16px;padding:10px;height:180px;overflow:hidden}
+.msg{font-size:13px;padding:6px 0;border
