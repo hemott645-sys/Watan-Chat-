@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>وطن شات - Watan Chat</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma}
+body{background:#0f0f1a;color:#fff;padding-bottom:90px}
+.top{background:#171725;padding:14px 16px;display:flex;align-items:center;gap:10px}
+.logo{font-weight:900;font-size:22px}
+.logo span{color:#ff2d55}
+.search{flex:1;background:#2a2a3a;padding:10px 12px;border-radius:20px;color:#aaa;font-size:14px}
+.tabs{display:flex;gap:8px;padding:12px 16px;overflow-x:auto}
+.tabs div{background:#1e1e2e;padding:8px 14px;border-radius:20px;white-space:nowrap;font-size:14px}
+.tabs .active{background:#ff2d55}
+.section{padding:0 16px}
+.section h3{margin:10px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:#1e1e2e;border-radius:16px;overflow:hidden;cursor:pointer}
+.card-img{height:110px;display:flex;align-items:center;justify-content:center;font-size:45px}
+.card-info{padding:10px}
+.card-info b{font-size:14px}
+.card-info p{font-size:12px;color:#aaa;margin:4px 0}
+.live{color:#ff2d55;font-size:12px;font-weight:800}
+.agency{background:#1e1e2e;border-radius:16px;padding:12px;display:flex;align-items:center;gap:10px;margin:14px 16px}
+.agency-img{width:50px;height:50px;background:#ff2d55;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px}
+.agency button{background:#ff2d55;border:0;color:#fff;padding:8px 16px;border-radius:20px;margin-right:auto}
+.bottom{position:fixed;bottom:0;right:0;left:0;background:#171725;display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #333}
+.bottom div{text-align:center;font-size:12px;color:#aaa}
+.bottom .active{color:#ff2d55}
+</style>
+</head>
+<body>
+<div class="top">
+<div class="logo">وطن<span> شات</span></div>
+<div class="search">🔍 ابحث عن غرفة...</div>
+</div>
+<div class="tabs">
+<div class="active">الكل</div>
+<div>🔥 غرف حية</div>
+<div>🇸🇾 سوريا</div>
+<div>وكالات</div>
+<div>جديد</div>
+</div>
+<div class="section">
+<h3>🔴 غرف حية الآن</h3>
+<div class="grid">
+<div class="card"><div class="card-img" style="background:#2a1a3a">🇸🇾</div><div class="card-info"><b>سوريا تجمعنا</b><p>أم الشام • 245 مشاهد</p><span class="live">● LIVE</span></div></div>
+<div class="card"><div class="card-img" style="background:#1a2a3a">🎤</div><div class="card-info"><b>سهرة شامية</b><p>أبو جود • 189 مشاهد</p><span class="live">● LIVE</span></div></div>
+<div class="card"><div class="card-img" style="background:#3a2a1a">🎵</div><div class="card-info"><b>أغاني و طرب</b><p>نور • 120 مشاهد</p><span class="live">● LIVE</span></div></div>
+<div class="card"><div class="card-img" style="background:#1a3a2a">💬</div><div class="card-info"><b>دردشة و ضحك</b><p>كريم • 98 مشاهد</p><span class="live">● LIVE</span></div></div>
+</div>
+</div>
+<div class="section" style="padding-top:16px">
+<h3>⭐ وكالات مميزة</h3>
+</div>
+<div class="agency">
+<div class="agency-img">W</div>
+<div><b>وكالة وطن</b><p style="font-size:12px;color:#aaa">وكالة رسمية • 1200 عضو</p></div>
+<button>انضم</button>
+</div>
+<div class="bottom">
+<div class="active">🏠<br>الرئيسية</div>
+<div>🔥<br>الغرف</div>
+<div>💬<br>الرسائل</div>
+<div>👤<br>حسابي</div>
+</div>
+<script>
+document.querySelectorAll('.card').forEach(c=>{
+c.style.cursor='pointer';
+c.onclick=()=>location.href='room.html';
+});
+</script>
+</body>
+</html>
