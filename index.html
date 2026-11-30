@@ -6,65 +6,51 @@
 <title>وطن شات | سوريا تجمعنا</title>
 <style>
 *{box-sizing:border-box;font-family:system-ui}
-body{margin:0;background:#0f0f1a;color:white}
-header{padding:16px;text-align:center;background:#1a1a2e}
-header h1{margin:0}
-header p{color:#aaa;margin:4px}
-.login{margin:12px;background:#22223a;padding:12px;border-radius:14px;text-align:center}
-.login input{width:100%;padding:12px;border-radius:10px;border:none;margin:6px 0;background:#111;color:white;text-align:center;font-size:16px}
-.login button{width:100%;padding:12px;border:none;border-radius:10px;background:#ff2e63;color:white;font-size:17px;font-weight:bold}
-.rooms{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}
-.room{background:#22223a;border-radius:16px;padding:14px;text-align:center;cursor:pointer}
-.room .flag{font-size:36px}
-.room h3{margin:8px 0 2px}
-.room span{color:#aaa;font-size:13px}
-.room b{color:#ffcc00}
-#userBar{display:none;background:#ff2e63;padding:10px;text-align:center;border-radius:12px;margin:0 12px}
+body{margin:0;background:radial-gradient(circle at top,#2a0a4a,#0a0a1a 70%);color:white;min-height:100vh}
+.top{padding:20px 16px 10px;text-align:center}
+.top h1{font-size:32px;margin:0;background:linear-gradient(45deg,#FFD700,#FF2E63,#A855F7);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.top p{color:#bbb;margin:6px}
+.login{margin:16px;background:rgba(255,255,255,.08);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.15);padding:16px;border-radius:22px}
+.login h3{margin:0 0 10px}
+.login input{width:100%;padding:14px;border-radius:14px;border:1px solid #444;margin:6px 0;background:#12122a;color:white;text-align:center;font-size:16px;outline:none}
+.login button{width:100%;padding:14px;border:none;border-radius:14px;background:linear-gradient(45deg,#FF2E63,#FF8A00);color:white;font-size:18px;font-weight:bold;box-shadow:0 5px 20px #FF2E6355}
+#userBar{display:none;margin:16px;background:linear-gradient(45deg,#FF2E63,#A855F7);padding:14px;border-radius:18px;text-align:center;font-weight:bold}
+.rooms{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:0 16px 20px}
+.room{background:linear-gradient(160deg,#25254a,#17172e);border:1px solid rgba(255,255,255,.12);border-radius:24px;padding:18px 10px;text-align:center;position:relative;overflow:hidden}
+.room:active{transform:scale(.97)}
+.room .flag{font-size:44px;filter:drop-shadow(0 0 10px #FFD700)}
+.room h3{margin:10px 0 2px;font-size:17px}
+.room small{color:#aaa}
+.room .live{position:absolute;top:10px;left:10px;background:#FF2E63;font-size:11px;padding:4px 8px;border-radius:20px}
+.room .enter{margin-top:12px;background:#FFD700;color:#000;padding:8px;border-radius:12px;font-weight:bold;font-size:14px}
+.stats{display:flex;gap:10px;padding:0 16px 16px}
+.stats div{flex:1;background:rgba(255,255,255,.07);border-radius:16px;padding:10px;text-align:center}
+.stats b{display:block;font-size:18px}
+.stats span{font-size:12px;color:#aaa}
 </style>
 </head>
 <body>
-<header><h1>🇸🇾 وطن شات</h1><p>سوريا تجمعنا - شات صوتي</p></header>
+<div class="top"><h1>👑 وطن شات 👑</h1><p>سوريا تجمعنا • صوتك يوصل لكل الوطن</p></div>
 <div id="userBar"></div>
 <div class="login" id="loginBox">
-<h3>تسجيل الدخول</h3>
-<input id="myName" placeholder="اكتب اسمك مثلا: أبو جود">
-<input id="myPass" type="password" placeholder="كلمة السر">
-<button onclick="login()">دخول 💪</button>
+<h3>✨ تسجيل الدخول</h3>
+<input id="myName" placeholder="✍️ اكتب اسمك">
+<input id="myPass" type="password" placeholder="🔒 كلمة السر">
+<button onclick="login()">دخول الغرفة 🚀</button>
 <p style="font-size:12px;color:#aaa">أول مرة؟ اكتب اسم جديد و رح نسجلك تلقائيا</p>
 </div>
+<div class="stats"><div><b>🔥 1.2K</b><span>متواجد الآن</span></div><div><b>🇸🇾 48</b><span>غرفة حية</span></div><div><b>🎁 320</b><span>هدية اليوم</span></div></div>
 <div class="rooms">
-<div class="room" onclick="openRoom('سوريا تجمعنا')"><div class="flag">🇸🇾</div><h3>سوريا تجمعنا</h3><span>245 مشاهد</span><br><b>ادخل الغرفة ▶</b></div>
-<div class="room" onclick="openRoom('شاميات')"><div class="flag">🌹</div><h3>شاميات</h3><span>132 مشاهد</span><br><b>ادخل الغرفة ▶</b></div>
-<div class="room" onclick="openRoom('حلب الشهباء')"><div class="flag">🏰</div><h3>حلب الشهباء</h3><span>98 مشاهد</span><br><b>ادخل الغرفة ▶</b></div>
-<div class="room" onclick="openRoom('سهرة شباب')"><div class="flag">🌙</div><h3>سهرة شباب</h3><span>76 مشاهد</span><br><b>ادخل الغرفة ▶</b></div>
+<div class="room" onclick="openRoom('سوريا تجمعنا')"><span class="live">● LIVE</span><div class="flag">🇸🇾</div><h3>سوريا تجمعنا</h3><small>245 مشاهد • أم الشام</small><div class="enter">ادخل الغرفة ▶</div></div>
+<div class="room" onclick="openRoom('شاميات')"><span class="live">● LIVE</span><div class="flag">🌹</div><h3>شاميات</h3><small>132 مشاهد • نور</small><div class="enter">ادخل الغرفة ▶</div></div>
+<div class="room" onclick="openRoom('حلب الشهباء')"><span class="live">● LIVE</span><div class="flag">🏰</div><h3>حلب الشهباء</h3><small>98 مشاهد • أبو جود</small><div class="enter">ادخل الغرفة ▶</div></div>
+<div class="room" onclick="openRoom('سهرة شباب')"><span class="live">● LIVE</span><div class="flag">🌙</div><h3>سهرة شباب</h3><small>76 مشاهد • كريم</small><div class="enter">ادخل الغرفة ▶</div></div>
 </div>
 <script>
-function login(){
-let n=document.getElementById('myName').value.trim();
-let p=document.getElementById('myPass').value.trim();
-if(!n){alert('اكتب اسمك أولا');return;}
-if(!p){alert('اكتب كلمة السر');return;}
-localStorage.setItem('watan_name',n);
-localStorage.setItem('watan_pass',p);
-showUser();
-alert('أهلا فيك يا '+n+' ❤️');
-}
-function showUser(){
-let n=localStorage.getItem('watan_name');
-if(n){
-document.getElementById('loginBox').style.display='none';
-let b=document.getElementById('userBar');
-b.style.display='block';
-b.innerHTML='أهلا '+n+' 👋 <button onclick="logout()" style="background:white;border:none;padding:4px 10px;border-radius:8px">خروج</button>';
-}
-}
+function login(){let n=document.getElementById('myName').value.trim();let p=document.getElementById('myPass').value.trim();if(!n){alert('اكتب اسمك أولا');return;}if(!p){alert('اكتب كلمة السر');return;}localStorage.setItem('watan_name',n);showUser();alert('أهلا فيك يا '+n+' ❤️');}
+function showUser(){let n=localStorage.getItem('watan_name');if(n){document.getElementById('loginBox').style.display='none';let b=document.getElementById('userBar');b.style.display='block';b.innerHTML='👋 أهلا '+n+' <button onclick="logout()" style="background:white;border:none;padding:5px 12px;border-radius:10px;margin-right:8px">خروج</button>';}}
 function logout(){localStorage.removeItem('watan_name');location.reload();}
-function openRoom(name){
-let n=localStorage.getItem('watan_name');
-if(!n){alert('سجل دخول أولا مشان تدخل الغرفة');return;}
-localStorage.setItem('watan_room',name);
-location.href='room.html';
-}
+function openRoom(name){let n=localStorage.getItem('watan_name');if(!n){alert('سجل دخول أولا');return;}localStorage.setItem('watan_room',name);location.href='room.html?v=99';}
 showUser();
 </script>
 </body>
