@@ -3,106 +3,106 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Watan Chat</title>
+<title>وطن شات</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:system-ui}
-body{background:#FFF6F8;padding-bottom:85px}
-.top{position:sticky;top:0;background:#fff;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;z-index:20;box-shadow:0 2px 12px #0001}
-.logo{font-size:23px;font-weight:900;color:#FF2E7E}
-.logo span{color:#8B2DFF}
-.top-right{display:flex;gap:8px;align-items:center}
-.coin{background:#FFF0D6;padding:6px 11px;border-radius:20px;font-size:13px;font-weight:800}
-.icon-btn{width:36px;height:36px;background:#FFF0F5;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px}
-.page{display:none;animation:fade .25s}
+body{background:#FFF6F8}
+.page{display:none}
 .page.active{display:block}
-@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-.banner{margin:14px;border-radius:22px;background:linear-gradient(120deg,#FF2E7E,#8B2DFF,#FF8A00);color:#fff;padding:20px;position:relative;overflow:hidden}
-.banner h2{font-size:21px}
-.banner p{font-size:12.5px;opacity:.92;margin:7px 0 12px}
-.banner button{background:#fff;color:#FF2E7E;border:0;padding:9px 18px;border-radius:20px;font-weight:900}
-.tabs{display:flex;gap:8px;padding:0 14px;overflow:auto}
-.tabs div{white-space:nowrap;background:#fff;padding:8px 16px;border-radius:20px;font-size:13px;font-weight:700;box-shadow:0 2px 8px #0001}
-.tabs .on{background:#FF2E7E;color:#fff}
-.sec{padding:14px 14px 0;display:flex;justify-content:space-between}
-.sec h3{font-size:16px}
-.sec a{color:#FF2E7E;font-size:12px;text-decoration:none}
-.stories{display:flex;gap:12px;overflow:auto;padding:12px 14px}
-.story{text-align:center;min-width:64px}
-.story .av{width:60px;height:60px;border-radius:50%;border:3px solid #FF2E7E;display:flex;align-items:center;justify-content:center;font-size:27px;background:#fff;position:relative}
-.story .live-dot{position:absolute;bottom:2px;right:2px;background:#FF0000;color:#fff;font-size:8px;padding:2px 5px;border-radius:8px}
-.story p{font-size:11px;margin-top:5px}
-.rooms{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:10px 14px}
-.room{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 4px 16px #0001}
-.room .img{height:115px;display:flex;align-items:flex-start;justify-content:space-between;padding:9px;font-size:32px;color:#fff}
+.top{background:#fff;padding:12px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:22px;font-weight:900;color:#FF2E7E}
+.logo span{color:#8B2DFF}
+.banner{margin:14px;border-radius:20px;background:linear-gradient(120deg,#FF2E7E,#8B2DFF,#FF8A00);color:#fff;padding:18px}
+.banner button{background:#fff;color:#FF2E7E;border:0;padding:8px 16px;border-radius:20px;font-weight:900;margin-top:8px}
+.rooms{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}
+.room{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 4px 12px #0001}
+.room .img{height:100px;display:flex;align-items:center;justify-content:center;font-size:36px;color:#fff}
 .r1{background:linear-gradient(135deg,#FF2E7E,#FF8A00)}
 .r2{background:linear-gradient(135deg,#8B2DFF,#00C6FF)}
-.r3{background:linear-gradient(135deg,#00C853,#00D2FF)}
-.r4{background:linear-gradient(135deg,#FF6A00,#FF2E7E)}
-.r5{background:linear-gradient(135deg,#FF00A8,#7B2BFF)}
-.r6{background:linear-gradient(135deg,#00B894,#FFD600)}
-.live{background:#FF0000;color:#fff;font-size:10px;padding:4px 8px;border-radius:10px;font-weight:900}
-.hot{background:#fff;color:#FF2E7E;font-size:10px;padding:4px 8px;border-radius:10px;font-weight:900}
-.room-info{padding:11px}
-.room-info b{font-size:14px}
-.room-info p{font-size:11px;color:#888;margin:4px 0}
-.users{display:flex;gap:5px;font-size:11px}
-.users span{background:#FFEAF2;padding:4px 8px;border-radius:10px}
-.join{width:100%;background:linear-gradient(90deg,#FF2E7E,#8B2DFF);color:#fff;border:0;padding:9px;border-radius:12px;margin-top:9px;font-weight:900}
-.card{background:#fff;margin:12px 14px;padding:15px;border-radius:18px;box-shadow:0 3px 12px #0001}
-.card h3{margin-bottom:10px}
-.gift-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
-.gift{background:#FFF6F8;padding:14px 5px;border-radius:15px;text-align:center}
-.gift div{font-size:32px}
-.gift p{font-size:11px;margin:4px 0}
-.gift b{font-size:12px;color:#FF2E7E}
-.msg{display:flex;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid #f2f2f2}
-.msg .av{width:48px;height:48px;border-radius:50%;background:#FFEAF2;display:flex;align-items:center;justify-content:center;font-size:22px}
-.msg b{font-size:14px}
-.msg p{font-size:12px;color:#999}
-.profile-top{background:linear-gradient(135deg,#FF2E7E,#8B2DFF);padding:25px 15px 40px;color:#fff;border-radius:0 0 25px 25px;text-align:center}
-.profile-top .big{width:80px;height:80px;background:#fff;border-radius:50%;font-size:40px;display:flex;align-items:center;justify-content:center;margin:0 auto 10px}
-.profile-card{background:#fff;margin:-25px 14px 14px;padding:16px;border-radius:18px;display:flex;justify-content:space-around;text-align:center;box-shadow:0 4px 15px #0001}
-.profile-card b{display:block;font-size:16px}
-.profile-card span{font-size:11px;color:#999}
-.menu-item{background:#fff;margin:8px 14px;padding:14px;border-radius:14px;display:flex;justify-content:space-between}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:9px 0 12px;border-top:1px solid #eee;z-index:30}
-.nav div{text-align:center;font-size:11px;color:#999;cursor:pointer;min-width:60px}
+.room-info{padding:10px}
+.join{width:100%;background:#FF2E7E;color:#fff;border:0;padding:9px;border-radius:12px;margin-top:8px;font-weight:900}
+/* الغرفة */
+.roomPage{background:linear-gradient(180deg,#2A0A3D,#12031F);color:#fff;min-height:100vh;padding:12px;padding-bottom:120px}
+.roomTop{display:flex;justify-content:space-between;align-items:center}
+.close{background:#ffffff33;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.mics{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 8px;margin-top:20px}
+.seat{text-align:center}
+.circle{width:60px;height:60px;border-radius:50%;background:#ffffff1A;display:flex;align-items:center;justify-content:center;font-size:26px;margin:0 auto}
+.num{margin-top:6px;font-size:14px}
+.box{background:#ffffff14;border-radius:12px;padding:12px;margin-top:18px;font-size:13px;line-height:1.6;color:#2EEA9A}
+.rocket{background:linear-gradient(90deg,#FF2E7E,#FF8A00);border-radius:14px;padding:12px;margin-top:14px;display:flex;justify-content:space-between;align-items:center}
+.rocket button{background:#fff;color:#FF2E7E;border:0;padding:8px 16px;border-radius:20px;font-weight:900}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#1A0528;padding:12px;display:flex;gap:8px}
+.bottom input{flex:1;padding:11px;border-radius:20px;border:0}
+.bottom button{width:44px;height:44px;border-radius:50%;border:0;background:#FF2E7E;color:#fff;font-size:20px}
+#rock{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);font-size:80px;display:none;z-index:99}
+#rock.fly{display:block;animation:fly 2s forwards}
+@keyframes fly{0%{opacity:0;transform:translate(-50%,0)}20%{opacity:1}100%{opacity:0;transform:translate(-50%,-500px) scale(1.4)}}
+#txt{position:fixed;top:35%;left:0;right:0;text-align:center;font-size:28px;font-weight:900;color:#FFD700;display:none;z-index:100}
+#txt.show{display:block}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:12px;border-top:1px solid #eee}
+.nav div{font-size:12px;color:#999;text-align:center}
 .nav .on{color:#FF2E7E;font-weight:900}
-.nav i{font-size:23px;display:block}
-.nav .center{margin-top:-28px}
-.nav .center i{width:56px;height:56px;background:linear-gradient(135deg,#FF2E7E,#8B2DFF);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;border:4px solid #FFF6F8;box-shadow:0 5px 15px #FF2E7E55}
 </style>
 </head>
 <body>
 
-<div class="top">
-<div class="logo">وطن<span> شات</span></div>
-<div class="top-right"><div class="coin">🪙 1250</div><div class="icon-btn">🔍</div><div class="icon-btn">🔔</div></div>
-</div>
-
-<!-- HOME -->
-<div id="page-home" class="page active">
-<div class="banner"><h2>🎁 هدية اليوم بانتظارك!</h2><p>ادخل كل يوم و اربح كوينز و هدايا مجانية</p><button onclick="showPage('gifts')">احصل على الهدية 🎁</button></div>
-<div class="tabs"><div class="on">🔥 الكل</div><div>🎤 صوتي</div><div>🎲 ألعاب</div><div>💃 حفلات</div><div>⭐ VIP</div></div>
-<div class="sec"><h3>🔴 مباشر الآن</h3><a href="#" onclick="showPage('rooms');return false">الكل ←</a></div>
-<div class="stories">
-<div class="story"><div class="av">👑<span class="live-dot">LIVE</span></div><p>أمير</p></div>
-<div class="story"><div class="av">🌹<span class="live-dot">LIVE</span></div><p>شام</p></div>
-<div class="story"><div class="av">🦅</div><p>صقر</p></div>
-<div class="story"><div class="av">💎</div><p>لولو</p></div>
-<div class="story"><div class="av">🔥<span class="live-dot">LIVE</span></div><p>نار</p></div>
-<div class="story"><div class="av">⭐</div><p>نجم</p></div>
-</div>
-<div class="sec"><h3>🎤 غرف صوتية</h3><a href="#" onclick="showPage('rooms');return false">المزيد ←</a></div>
+<!-- الرئيسية -->
+<div id="home" class="page active">
+<div class="top"><div class="logo">وطن<span> شات</span></div><div>🪙 1250</div></div>
+<div class="banner"><h2>🎁 هدية اليوم!</h2><p>ادخل و اربح كوينز</p><button>احصل عليها</button></div>
+<div style="padding:0 14px"><h3>🎤 غرف صوتية</h3></div>
 <div class="rooms">
-<div class="room"><div class="img r1"><span class="live">● LIVE</span><span class="hot">🔥 HOT</span></div><div class="room-info"><b>مجلس سوريا 🇸🇾</b><p>سهرة و ضحك و أغاني</p><div class="users"><span>👥 128</span><span>🎤 8</span></div><button class="join" onclick="showPage('rooms')">ادخل الغرفة</button></div></div>
-<div class="room"><div class="img r2"><span class="live">● LIVE</span><span class="hot">⭐ VIP</span></div><div class="room-info"><b>شاميات 💃</b><p>بنات و شباب الشام</p><div class="users"><span>👥 96</span><span>🎤 6</span></div><button class="join" onclick="showPage('rooms')">ادخل الغرفة</button></div></div>
-<div class="room"><div class="img r3"><span class="live">● LIVE</span><span class="hot">🎁 هدايا</span></div><div class="room-info"><b>حلب الشهباء</b><p>طرب و حكي حلو</p><div class="users"><span>👥 75</span><span>🎤 5</span></div><button class="join" onclick="showPage('rooms')">ادخل الغرفة</button></div></div>
-<div class="room"><div class="img r4"><span class="live">● LIVE</span><span class="hot">🔥 HOT</span></div><div class="room-info"><b>سهرة العرب 🌙</b><p>من كل الدول العربية</p><div class="users"><span>👥 210</span><span>🎤 12</span></div><button class="join" onclick="showPage('rooms')">ادخل الغرفة</button></div></div>
+<div class="room"><div class="img r1">🇸🇾</div><div class="room-info"><b>مجلس سوريا</b><p style="font-size:12px;color:#888">👥 128 • LIVE</p><button class="join" onclick="openRoom()">ادخل الغرفة</button></div></div>
+<div class="room"><div class="img r2">💃</div><div class="room-info"><b>شاميات</b><p style="font-size:12px;color:#888">👥 96 • LIVE</p><button class="join" onclick="openRoom()">ادخل الغرفة</button></div></div>
 </div>
+<div class="nav"><div class="on">🏠<br>الرئيسية</div><div>🎤<br>الغرف</div><div>🎁<br>هدايا</div><div>👤<br>حسابي</div></div>
 </div>
 
-<!-- ROOMS -->
-<div id="page-rooms" class="page">
-<div class="sec"><h3>🎤 كل الغرف</h3></div>
-<div class="tabs"><div
+<!-- الغرفة - بنفس الملف -->
+<div id="room" class="page">
+<div class="roomPage">
+<div class="roomTop"><b>تسجيل مضرفين 👁 1</b><span>ID: 24832</span><div class="close" onclick="goHome()">✕</div></div>
+<div class="mics">
+<div class="seat"><div class="circle">😎</div><div class="num">emy</div></div>
+<div class="seat"><div class="circle">🛋️</div><div class="num">2</div></div>
+<div class="seat"><div class="circle">🛋️</div><div class="num">3</div></div>
+<div class="seat"><div class="circle">🛋️</div><div class="num">4</div></div>
+<div class="seat"><div class="circle">🛋️</div><div class="num">5</div></div>
+<div class="seat"><div class="circle">🛋️</div><div class="num">6</div></div>
+<div class="seat"><div class="circle">🛋️</div><div class="num">7</div></div>
+<div class="seat"><div class="circle">🛋️</div><div class="num">8</div></div>
+<div class="seat"><div class="circle">🛋️</div><div class="num">9</div></div>
+<div class="seat"><div class="circle">🛋️</div><div class="num">10</div></div>
+<div class="seat"><div class="circle">🛋️</div><div class="num">11</div></div>
+<div class="seat"><div class="circle">🛋️</div><div class="num">12</div></div>
+</div>
+<div class="box">Welcome to join the live.<br>Any content related to porn, violence, gambling will be banned.</div>
+<div class="rocket"><div><b>🚀 صاروخ الغرفة</b><br><span style="font-size:11px">ولّع الغرفة 🔥</span></div><button onclick="goRocket()">أرسل 🚀</button></div>
+</div>
+<div class="bottom"><input placeholder="Say Something..."><button onclick="goRocket()">🚀</button></div>
+</div>
+
+<div id="rock">🚀</div>
+<div id="txt">🚀 صارووووخ 🔥</div>
+
+<script>
+function openRoom(){
+document.getElementById('home').classList.remove('active');
+document.getElementById('room').classList.add('active');
+window.scrollTo(0,0);
+}
+function goHome(){
+document.getElementById('room').classList.remove('active');
+document.getElementById('home').classList.add('active');
+}
+function goRocket(){
+var r=document.getElementById('rock');
+var t=document.getElementById('txt');
+r.classList.remove('fly');void r.offsetWidth;r.classList.add('fly');
+t.classList.add('show');
+setTimeout(function(){t.classList.remove('show')},2000);
+}
+</script>
+</body>
+</html>
