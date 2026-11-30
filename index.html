@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>وطن دردشة - Watan Chat</title>
+<style>
+*{box-sizing:border-box;font-family:system-ui}
+body{margin:0;background:#0b141a;color:#fff}
+header{background:#202c33;padding:14px;text-align:center;font-weight:bold;font-size:20px}
+header span{color:#00a884}
+#login{padding:20px;text-align:center;margin-top:40px}
+input{padding:12px;border-radius:10px;border:none;width:90%;max-width:300px;margin:8px}
+button{background:#00a884;color:#fff;border:none;padding:12px 20px;border-radius:10px;font-size:16px}
+#chat{display:none;height:100vh;flex-direction:column}
+#rooms{display:flex;gap:8px;padding:10px;overflow:auto;background:#111b21}
+.room{background:#2a3942;padding:8px 14px;border-radius:20px;white-space:nowrap}
+.room.active{background:#00a884}
+#msgs{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+.msg{background:#005c4b;padding:10px 14px;border-radius:12px;max-width:80%;align-self:flex-start}
+.msg.me{background:#00a884;align-self:flex-end}
+.msg small{display:block;opacity:.7;font-size:11px}
+#send{display:flex;gap:8px;padding:10px;background:#202c33}
+#send input{flex:1}
+</style>
+</head>
+<body>
+<header>🇸🇾 <span>وطن</span> دردشة</header>
+<div id="login">
+<h2>أهلاً فيك بوطن دردشة</h2>
+<p>اكتب اسمك وادخل</p>
+<input id="name" placeholder="اسمك...">
+<br><button onclick="enter()">دخول للدردشة</button>
+</div>
+<div id="chat">
+<div id="rooms"></div>
+<div id="msgs"></div>
+<div id="send">
+<input id="text" placeholder="اكتب رسالة...">
+<button onclick="sendMsg()">إرسال</button>
+</div>
+</div>
+<script>
+let user="", room="عام";
+let rooms=["عام","سوريا","رياضة","أغاني","ألعاب"];
+let allMsgs=JSON.parse(localStorage.getItem("watan")||"{}");
+function enter(){
+ user=document.getElementById("name").value.trim();
+ if(!user) return alert("اكتب اسمك أولاً");
+ document.getElementById("login").style.display="none";
+ document.getElementById("chat").style.display="flex";
+ drawRooms(); drawMsgs();
+}
+function drawRooms(){
+ document.getElementById("rooms").innerHTML=rooms.map(r=>`<div class="room ${r==room?'active':''}" onclick="setRoom('${r}')">${r}</div>`).join("");
+}
+function setRoom(r){room=r;drawRooms();drawMsgs();}
+function drawMsgs(){
+ let list=allMsgs[room]||[];
+ document.getElementById("msgs").innerHTML=list.map(m=>`<div class="msg ${m.u==user?'me':''}"><b>${m.u}</b> ${m.t}<small>${m.time}</small></div>`).join("");
+ let d=document.getElementById("msgs"); d.scrollTop=d.scrollHeight;
+}
+function sendMsg(){
+ let inp=document.getElementById("text");
+ let t=inp.value.trim(); if(!t) return;
+ if(!allMsgs[room]) allMsgs[room]=[];
+ allMsgs[room].push({u:user,t:t,time:new Date().toLocaleTimeString('ar',{hour:'2-digit',minute:'2-digit'})});
+ localStorage.setItem("watan",JSON.stringify(allMsgs));
+ inp.value=""; drawMsgs();
+}
+document.getElementById("text").addEventListener("keydown",e=>{if(e.key=="Enter") sendMsg()});
+</script>
+</body>
+</html>
