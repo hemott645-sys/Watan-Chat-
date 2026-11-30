@@ -3,116 +3,89 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>وطن شات | Watan Chat</title>
+<title>WATAN CHAT - وطن شات</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui}
-body{background:#160a2e;color:#fff;padding-bottom:80px}
-.top{background:linear-gradient(#4b1d8f,#2a0f55);padding:12px;text-align:center}
-.top h1{font-size:20px}
-.top p{font-size:12px;opacity:.8}
-.banner{margin:12px;border-radius:16px;overflow:hidden;border:2px solid gold}
-.banner img{width:100%;display:block;height:150px;object-fit:cover}
-.section{padding:0 12px}
-.room{background:#241145;border:1px solid #4a2a8a;border-radius:16px;padding:10px;margin-bottom:12px;display:flex;gap:10px;align-items:center;cursor:pointer}
-.room img{width:65px;height:65px;border-radius:12px;object-fit:cover;border:2px solid gold}
-.room b{font-size:15px}
-.room span{font-size:12px;color:#c9b8ff;display:block}
-.badge{background:gold;color:#000;font-size:11px;padding:2px 7px;border-radius:20px;font-weight:bold}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#2a0f55;display:flex;justify-content:space-around;padding:12px 0;border-top:1px solid #555}
-.nav div{text-align:center;font-size:12px}
-.nav div.active{color:gold}
-.seats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:12px}
-.seat{background:#2e1660;border:1px solid gold;border-radius:50%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;flex-direction:column;font-size:22px}
-.seat small{font-size:10px}
-.chat{background:#1d0c3f;margin:12px;border-radius:14px;padding:10px;min-height:120px}
-input{width:100%;padding:12px;border-radius:20px;border:none;margin-top:10px}
-button{width:100%;padding:12px;border:none;border-radius:20px;background:gold;font-weight:bold;margin-top:8px}
-.hidden{display:none}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma}
+body{background:#0f0f1a;color:#fff;padding-bottom:80px}
+.top{position:sticky;top:0;background:#0f0f1a;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;z-index:10}
+.logo{font-weight:900;font-size:22px}
+.logo span{color:#ff2d55}
+.search{width:38px;height:38px;background:#1e1e2e;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.banner{margin:10px 16px;background:linear-gradient(135deg,#ff2d55,#ff9a00);border-radius:20px;padding:20px;display:flex;justify-content:space-between;align-items:center}
+.banner h2{font-size:20px;line-height:1.4}
+.banner p{font-size:13px;opacity:.9;margin-top:4px}
+.banner button{background:#fff;color:#000;border:0;padding:10px 18px;border-radius:20px;font-weight:800;margin-top:10px}
+.circle{width:70px;height:70px;background:rgba(255,255,255,.25);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:35px}
+.tabs{display:flex;gap:8px;padding:0 16px;overflow-x:auto}
+.tabs div{white-space:nowrap;padding:9px 16px;border-radius:20px;background:#1e1e2e;font-size:14px}
+.tabs .active{background:#ff2d55}
+.section{padding:16px}
+.section h3{margin-bottom:12px;font-size:17px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:#1e1e2e;border-radius:16px;overflow:hidden}
+.card-img{height:150px;background:linear-gradient(180deg,#2a2a4a,#ff2d55);display:flex;align-items:center;justify-content:center;font-size:50px;position:relative}
+.live{position:absolute;top:8px;right:8px;background:#ff2d55;padding:3px 8px;border-radius:10px;font-size:11px}
+.views{position:absolute;bottom:8px;right:8px;background:rgba(0,0,0,.6);padding:3px 8px;border-radius:10px;font-size:11px}
+.card-info{padding:10px}
+.card-info b{font-size:14px}
+.card-info p{font-size:12px;color:#aaa;margin-top:2px}
+.agency{margin:0 16px;background:#1e1e2e;border-radius:16px;padding:16px;display:flex;gap:12px;align-items:center}
+.agency-img{width:55px;height:55px;background:linear-gradient(135deg,#00c6ff,#0072ff);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px}
+.agency button{margin-right:auto;background:#ff2d55;color:#fff;border:0;padding:9px 14px;border-radius:20px}
+.bottom{position:fixed;bottom:0;right:0;left:0;background:#171725;display:flex;justify-content:space-around;padding:12px 0;border-top:1px solid #2a2a3a}
+.bottom div{text-align:center;font-size:12px;color:#aaa}
+.bottom .active{color:#ff2d55}
 </style>
 </head>
 <body>
 
 <div class="top">
-<h1>🌙 وطن شات - WATAN CHAT</h1>
-<p>حفلة رمضان | روم مستخدمين جدد</p>
+<div class="logo">WATAN <span>CHAT</span> 🌙</div>
+<div class="search">🔍</div>
 </div>
 
-<div id="home">
-<div class="banner"><img src="https://images.unsplash.com/photo-1519791883288-dc8bd696e667?w=800"></div>
+<div class="banner">
+<div>
+<h2>وطن شات<br>اهلا فيك ببيتك</h2>
+<p>دردش، تعرف، و انضم لوكالتنا</p>
+<button>ابدأ الآن</button>
+</div>
+<div class="circle">🎙️</div>
+</div>
+
+<div class="tabs">
+<div class="active">الكل</div>
+<div>غرف حية 🔥</div>
+<div>سوريا 🇸🇾</div>
+<div>وكالات</div>
+<div>جديد</div>
+</div>
+
 <div class="section">
-<div class="room" onclick="openRoom('روم مستخدمين جدد ✨')">
-<img src="https://i.pravatar.cc/100?img=12"><div><b>روم مستخدمين جدد <span class="badge">جديد</span></b><span>👥 128 متواجد | 🎤 دردشة عامة</span></div><div>🔥</div>
-</div>
-<div class="room" onclick="openRoom('مجلس وطن 🏆')">
-<img src="https://i.pravatar.cc/100?img=32"><div><b>مجلس وطن</b><span>👥 342 متواجد | مسابقة أسبوعية</span></div><div>⭐</div>
-</div>
-<div class="room" onclick="openRoom('سهرة رمضان 🌙')">
-<img src="https://i.pravatar.cc/100?img=5"><div><b>سهرة رمضان</b><span>👥 89 متواجد | أغاني وطرب</span></div><div>🌙</div>
-</div>
+<h3>غرف حية الآن 🔴</h3>
+<div class="grid">
+<div class="card"><div class="card-img">🇸🇾<span class="live">LIVE</span><span class="views">👁 245</span></div><div class="card-info"><b>سوريا تجمعنا</b><p>أم الشام • مضيفة</p></div></div>
+<div class="card"><div class="card-img">🎵<span class="live">LIVE</span><span class="views">👁 189</span></div><div class="card-info"><b>أغاني و طرب</b><p>أبو جود • مضيف</p></div></div>
+<div class="card"><div class="card-img">🌙<span class="live">LIVE</span><span class="views">👁 320</span></div><div class="card-info"><b>رمضان كريم</b><p>نور • مضيفة</p></div></div>
+<div class="card"><div class="card-img">💬<span class="live">LIVE</span><span class="views">👁 98</span></div><div class="card-info"><b>دردشة عامة</b><p>كريم • مضيف</p></div></div>
 </div>
 </div>
 
-<div id="roomPage" class="hidden">
-<div class="banner"><img src="https://images.unsplash.com/photo-1542816417-0983c9c9ad53?w=800"></div>
-<h2 style="text-align:center" id="roomName">روم</h2>
-<div class="seats">
-<div class="seat">👑<small>المضيف</small></div>
-<div class="seat">🎤<small>1</small></div>
-<div class="seat">🎤<small>2</small></div>
-<div class="seat">🎤<small>3</small></div>
-<div class="seat">🪑<small>4</small></div>
-<div class="seat">🪑<small>5</small></div>
-<div class="seat">🪑<small>6</small></div>
-<div class="seat">🪑<small>7</small></div>
+<div class="section" style="padding-top:0">
+<h3>وكالات مميزة ⭐</h3>
 </div>
-<div class="chat" id="chatBox">أهلاً فيك بـ وطن شات ❤️<br>اكتب رسالة تحت...</div>
-<div style="padding:0 12px"><input id="msg" placeholder="اكتب رسالتك..."><button onclick="send()">إرسال</button><button onclick="back()" style="background:#fff">⬅ رجوع للغرف</button></div>
+<div class="agency">
+<div class="agency-img">W</div>
+<div><b>وكالة وطن</b><p style="font-size:12px;color:#aaa">128 مضيف • تارجت شهري</p></div>
+<button>انضم</button>
 </div>
 
-<div class="nav"><div class="active">🏠<br>الرئيسية</div><div>💬<br>رسائل</div><div>🎁<br>هدايا</div><div>👤<br>حسابي</div></div>
-
-<script>
-function openRoom(n){document.getElementById('home').classList.add('hidden');document.getElementById('roomPage').classList.remove('hidden');document.getElementById('roomName').innerText=n;window.scrollTo(0,0)}
-function back(){document.getElementById('home').classList.remove('hidden');document.getElementById('roomPage').classList.add('hidden')}
-function send(){let v=document.getElementById('msg').value;if(!v)return;document.getElementById('chatBox').innerHTML+='<br>👤 أنت: '+v;document.getElementById('msg').value=''}
-</script>
-</body>
-</html>
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>وطن - الصفحة الرئيسية</title>
-<style>
-*{box-sizing:border-box}body{margin:0;font-family:sans-serif;background:#0b141a;color:#fff}
-header{padding:20px;text-align:center;background:#202c33}
-header h1{margin:0;font-size:28px}header h1 span{color:#00a884}
-header p{color:#aaa;margin:5px 0 0}
-.banner{margin:15px;border-radius:15px;overflow:hidden}
-.banner img{width:100%;height:150px;object-fit:cover;display:block}
-.rooms{padding:10px}
-.room{background:#2a3942;margin-bottom:12px;padding:12px;border-radius:12px;display:flex;align-items:center;gap:12px;cursor:pointer}
-.room img{width:55px;height:55px;border-radius:50%;object-fit:cover}
-.room b{font-size:17px}.room small{color:#aaa}
-.room button{margin-right:auto;background:#00a884;color:#fff;border:none;padding:8px 15px;border-radius:20px;font-size:15px}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#202c33;display:flex;justify-content:space-around;padding:12px 0}
-.nav div{text-align:center}
-</style>
-</head>
-<body>
-<header><h1>وطن <span>شات</span></h1><p>دردشة وطن - دردشة سورية ❤️</p></header>
-
-<div class="banner"><img src="https://images.unsplash.com/photo-1512632578888-169bbbc64f33?w=800"></div>
-
-<div class="rooms">
-<div class="room" onclick="location.href='index.html'"><img src="https://i.pravatar.cc/100?img=12"><div><b>🇸🇾 سوريا تجمعنا</b><br><small>123 متواجد الآن</small></div><button>دخول</button></div>
-<div class="room" onclick="location.href='index.html'"><img src="https://i.pravatar.cc/100?img=32"><div><b>🌙 رمضان كريم</b><br><small>89 متواجد الآن</small></div><button>دخول</button></div>
-<div class="room" onclick="location.href='index.html'"><img src="https://i.pravatar.cc/100?img=45"><div><b>🎵 أغاني و طرب</b><br><small>56 متواجد الآن</small></div><button>دخول</button></div>
-<div class="room" onclick="location.href='index.html'"><img src="https://i.pravatar.cc/100?img=5"><div><b>💬 دردشة عامة</b><br><small>210 متواجد الآن</small></div><button>دخول</button></div>
+<div class="bottom">
+<div class="active">🏠<br>الرئيسية</div>
+<div>🎙️<br>غرف</div>
+<div>⭐<br>وكالات</div>
+<div>👤<br>حسابي</div>
 </div>
 
-<div style="height:70px"></div>
-<div class="nav"><div>🏠<br>الرئيسية</div><div onclick="location.href='index.html'">💬<br>الدردشة</div><div>👤<br>حسابي</div></div>
 </body>
 </html>
