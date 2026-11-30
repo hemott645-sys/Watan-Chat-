@@ -3,55 +3,151 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>وطن شات | سوريا تجمعنا</title>
+<title>وطن شات | Watan Chat</title>
 <style>
 *{box-sizing:border-box;font-family:system-ui}
-body{margin:0;background:radial-gradient(circle at top,#2a0a4a,#0a0a1a 70%);color:white;min-height:100vh}
-.top{padding:20px 16px 10px;text-align:center}
-.top h1{font-size:32px;margin:0;background:linear-gradient(45deg,#FFD700,#FF2E63,#A855F7);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.top p{color:#bbb;margin:6px}
-.login{margin:16px;background:rgba(255,255,255,.08);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.15);padding:16px;border-radius:22px}
-.login h3{margin:0 0 10px}
-.login input{width:100%;padding:14px;border-radius:14px;border:1px solid #444;margin:6px 0;background:#12122a;color:white;text-align:center;font-size:16px;outline:none}
-.login button{width:100%;padding:14px;border:none;border-radius:14px;background:linear-gradient(45deg,#FF2E63,#FF8A00);color:white;font-size:18px;font-weight:bold;box-shadow:0 5px 20px #FF2E6355}
-#userBar{display:none;margin:16px;background:linear-gradient(45deg,#FF2E63,#A855F7);padding:14px;border-radius:18px;text-align:center;font-weight:bold}
-.rooms{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:0 16px 20px}
-.room{background:linear-gradient(160deg,#25254a,#17172e);border:1px solid rgba(255,255,255,.12);border-radius:24px;padding:18px 10px;text-align:center;position:relative;overflow:hidden}
-.room:active{transform:scale(.97)}
-.room .flag{font-size:44px;filter:drop-shadow(0 0 10px #FFD700)}
-.room h3{margin:10px 0 2px;font-size:17px}
-.room small{color:#aaa}
-.room .live{position:absolute;top:10px;left:10px;background:#FF2E63;font-size:11px;padding:4px 8px;border-radius:20px}
-.room .enter{margin-top:12px;background:#FFD700;color:#000;padding:8px;border-radius:12px;font-weight:bold;font-size:14px}
-.stats{display:flex;gap:10px;padding:0 16px 16px}
-.stats div{flex:1;background:rgba(255,255,255,.07);border-radius:16px;padding:10px;text-align:center}
-.stats b{display:block;font-size:18px}
+body{margin:0;background:#14051f;color:#fff;padding-bottom:90px;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.topBg{background:linear-gradient(180deg,rgba(80,0,120,.6),#14051f),radial-gradient(circle at 50% 0%,#FFD70055,#0000);padding:14px 14px 0;position:relative;border-bottom:2px solid #FFD700}
+.topBg:before{content:"✨ 🎆 ✨";position:absolute;top:0;left:0;right:0;text-align:center;font-size:18px;opacity:.6}
+.header{display:flex;justify-content:space-between;align-items:center}
+.header b{font-size:20px}
+.header span{font-size:22px}
+.goldBtn{background:linear-gradient(45deg,#FFD700,#FF8A00);color:#000;padding:7px 12px;border-radius:20px;font-weight:bold;font-size:13px}
+.lucky{margin:12px 0;background:linear-gradient(90deg,#0a5a3a,#0a8a5a);border:2px solid #FFD700;border-radius:20px;padding:10px;display:flex;justify-content:space-between;align-items:center;position:relative}
+.lucky b{color:#FFD700}
+.lucky .times{background:radial-gradient(circle,#FFD700,#FF8A00);color:#000;width:62px;height:62px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:bold;border:3px solid #fff;font-size:13px}
+.flags{display:flex;gap:10px;overflow-x:auto;padding:4px 0 12px}
+.flags div{min-width:58px;height:36px;background:#ffffff22;border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:26px;border:1px solid #ffffff33}
+.flags div.on{background:#FF2E63;border-color:#FFD700}
+.top3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:0 12px}
+.topCard{text-align:center}
+.topCard .frame{border:4px solid #FFD700;border-radius:16px;overflow:hidden;position:relative;height:118px;background:#2a1040}
+.topCard .frame img{width:100%;height:100%;object-fit:cover}
+.topCard .frame .n{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(0deg,#000,#0000);padding:16px 4px 6px;font-size:12px;font-weight:bold}
+.topCard:nth-child(2) .frame{border-color:#00D4FF}
+.topCard:nth-child(3) .frame{border-color:#C0C0C0}
+.topCard small{font-size:12px;color:#ddd}
+.banner{margin:14px 12px;background:linear-gradient(90deg,#FF8AB0,#FFD700);border:3px solid #FFD700;border-radius:20px;padding:16px;text-align:center;color:#fff;text-shadow:0 2px 8px #000;font-size:34px;font-weight:900;font-style:italic}
+.roomRow{margin:10px 12px;background:#220a33;border:1px solid #ffffff22;border-radius:18px;display:flex;gap:10px;padding:10px;align-items:center}
+.roomRow img{width:88px;height:72px;object-fit:cover;border-radius:14px;border:2px solid #FFD700}
+.roomRow b{font-size:16px}
+.roomRow p{margin:4px 0;color:#aaa;font-size:13px}
+.roomRow .pts{color:#FFD700;font-weight:bold}
+/* PROFILE */
+.profileTop{text-align:center;padding:10px}
+.profileTop .avatar{width:110px;height:110px;margin:auto;border-radius:50%;border:5px solid #FFD700;background:linear-gradient(45deg,#000,#333);display:flex;align-items:center;justify-content:center;font-size:60px;box-shadow:0 0 30px #FF8A00;position:relative}
+.profileTop h2{color:#7CFF00;margin:8px 0 2px}
+.badges{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:6px}
+.badge{padding:6px 12px;border-radius:20px;font-size:13px;font-weight:bold;border:2px solid #FFD700;background:linear-gradient(45deg,#3a0a50,#6a0a8a)}
+.badge.gold{background:linear-gradient(45deg,#FFD700,#FF8A00);color:#000}
+.badge.red{background:linear-gradient(45deg,#FF2E63,#8a0a2a)}
+.badge.green{background:linear-gradient(45deg,#00A86B,#006a44)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;padding:10px 0}
+.stats b{font-size:22px}
 .stats span{font-size:12px;color:#aaa}
+.coins{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 12px}
+.coin{border-radius:18px;padding:16px;text-align:center;border:3px solid #FFD700}
+.coin.blue{background:linear-gradient(180deg,#0066FF,#003a8a)}
+.coin.goldB{background:linear-gradient(180deg,#FFD700,#8a5a00)}
+.coin b{font-size:24px}
+.noble{margin:14px 12px;background:linear-gradient(90deg,#8a5a00,#FFD700,#8a5a00);border-radius:18px;padding:16px;display:flex;justify-content:space-between;align-items:center;border:2px solid #fff}
+.noble b{font-size:36px;color:#fff;text-shadow:0 2px 0 #8a5a00;letter-spacing:2px}
+.noble span{font-size:40px}
+.menuGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;background:#220a33;margin:0 12px;padding:14px;border-radius:18px;border:1px solid #ffffff22;text-align:center}
+.menuGrid div{font-size:13px}
+.menuGrid .ic{width:58px;height:58px;margin:auto;border-radius:14px;border:3px solid #FFD700;display:flex;align-items:center;justify-content:center;font-size:32px;background:#14051f}
+/* GAMES */
+.games{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:12px}
+.game{text-align:center}
+.game .gimg{height:82px;border-radius:14px;border:3px solid #FFD700;display:flex;align-items:center;justify-content:center;font-size:36px;background:linear-gradient(160deg,#FF2E63,#FF8A00)}
+.game:nth-child(2) .gimg{background:linear-gradient(160deg,#00A8FF,#0066FF)}
+.game:nth-child(3) .gimg{background:linear-gradient(160deg,#8a0a8a,#FF2E63)}
+.game:nth-child(4) .gimg{background:linear-gradient(160deg,#00A86B,#006a44)}
+.game small{font-size:12px}
+/* CHAT */
+.search{margin:12px;background:#ffffff15;border-radius:25px;padding:12px;text-align:center;color:#ccc}
+.chatRow{display:flex;gap:10px;padding:12px;align-items:center;border-bottom:1px solid #ffffff11}
+.chatRow img{width:58px;height:58px;border-radius:50%;object-fit:cover;border:2px solid #FFD700}
+.chatRow b{color:#7CFF00}
+.chatRow p{margin:3px 0;color:#aaa;font-size:13px}
+.chatRow small{color:#888}
+/* BOTTOM */
+.bottom{position:fixed;bottom:0;left:0;right:0;background:linear-gradient(180deg,#8a0ac0,#4a006a);border-top:3px solid #FFD700;display:grid;grid-template-columns:repeat(4,1fr);padding:8px 0 14px;z-index:99}
+.bottom div{text-align:center;font-size:12px;color:#ccc;cursor:pointer}
+.bottom div.on{color:#FFD700;font-weight:bold}
+.bottom .ic2{font-size:26px;display:block}
+.page{display:none}.page.show{display:block}
+.loginBox{margin:12px;background:#220a33;border:1px solid #FFD70055;padding:14px;border-radius:18px}
+.loginBox input{width:100%;padding:13px;border-radius:12px;border:1px solid #444;background:#14051f;color:#fff;margin:5px 0;text-align:center}
+.loginBox button{width:100%;padding:13px;border:none;border-radius:12px;background:linear-gradient(45deg,#FFD700,#FF8A00);font-weight:bold;font-size:17px}
 </style>
 </head>
 <body>
-<div class="top"><h1>👑 وطن شات 👑</h1><p>سوريا تجمعنا • صوتك يوصل لكل الوطن</p></div>
-<div id="userBar"></div>
-<div class="login" id="loginBox">
-<h3>✨ تسجيل الدخول</h3>
-<input id="myName" placeholder="✍️ اكتب اسمك">
-<input id="myPass" type="password" placeholder="🔒 كلمة السر">
-<button onclick="login()">دخول الغرفة 🚀</button>
-<p style="font-size:12px;color:#aaa">أول مرة؟ اكتب اسم جديد و رح نسجلك تلقائيا</p>
+<div id="p-home" class="page show">
+<div class="topBg"><div class="header"><div><span>🏆</span> <span>🔍</span></div><div><b>حفلة</b> &nbsp; <b>بث مباشر</b> &nbsp; <b style="color:#FFD700">خاصتي</b></div></div>
+<div class="lucky"><div><b>🎁 Lucky gift</b><br><span>total won 🪙 18000 by sending</span></div><div class="times">180<br>Times</div></div>
+<div class="flags"><div>🔍</div><div>🇦🇷</div><div>🇪🇨</div><div>🇻🇪</div><div>🇨🇴</div><div class="on">🇸🇾</div></div></div>
+<div class="top3">
+<div class="topCard"><div class="frame"><img src="https://i.pravatar.cc/200?img=5"><div class="n">امير سوريا 505</div></div><small>🇸🇾 امير سوريا 505</small></div>
+<div class="topCard"><div class="frame"><img src="https://i.pravatar.cc/200?img=32"><div class="n">اسيل</div></div><small>🇸🇾 اسيل</small></div>
+<div class="topCard"><div class="frame"><img src="https://i.pravatar.cc/200?img=12"><div class="n">Manager Tom</div></div><small>🇸🇾 مستخدمين جدد</small></div>
 </div>
-<div class="stats"><div><b>🔥 1.2K</b><span>متواجد الآن</span></div><div><b>🇸🇾 48</b><span>غرفة حية</span></div><div><b>🎁 320</b><span>هدية اليوم</span></div></div>
-<div class="rooms">
-<div class="room" onclick="openRoom('سوريا تجمعنا')"><span class="live">● LIVE</span><div class="flag">🇸🇾</div><h3>سوريا تجمعنا</h3><small>245 مشاهد • أم الشام</small><div class="enter">ادخل الغرفة ▶</div></div>
-<div class="room" onclick="openRoom('شاميات')"><span class="live">● LIVE</span><div class="flag">🌹</div><h3>شاميات</h3><small>132 مشاهد • نور</small><div class="enter">ادخل الغرفة ▶</div></div>
-<div class="room" onclick="openRoom('حلب الشهباء')"><span class="live">● LIVE</span><div class="flag">🏰</div><h3>حلب الشهباء</h3><small>98 مشاهد • أبو جود</small><div class="enter">ادخل الغرفة ▶</div></div>
-<div class="room" onclick="openRoom('سهرة شباب')"><span class="live">● LIVE</span><div class="flag">🌙</div><h3>سهرة شباب</h3><small>76 مشاهد • كريم</small><div class="enter">ادخل الغرفة ▶</div></div>
+<div class="banner">Weekly CP 💑</div>
+<div class="roomRow" onclick="location.href='room.html'"><img src="https://i.pravatar.cc/200?img=13"><div style="flex:1"><b>🇸🇾 آلـدولـ811ـع__آرر</b><p>حفلة • 200 👥</p></div><b class="pts">200 👥</b></div>
+<div class="roomRow" onclick="location.href='room.html'"><img src="https://i.pravatar.cc/200?img=47"><div style="flex:1"><b>🇸🇾 روم مستخدمين جدد</b><p>حفلة • 1 👥</p></div><b class="pts">1 👥</b></div>
+<div class="roomRow" onclick="location.href='room.html'"><img src="https://i.pravatar.cc/200?img=33"><div style="flex:1"><b>🇸🇾 A.M.L</b><p>حفلة • سوريا تجمعنا</p></div><b class="pts">245 👥</b></div>
+</div>
+
+<div id="p-games" class="page">
+<div class="topBg"><div class="header"><b>Mr. Marko</b><span>🦅</span></div><div class="lucky"><div><b>🎁 Lucky gift</b><br>won 🪙 7500 by sending</div><div class="times">150<br>Times</div></div></div>
+<div class="games">
+<div class="game"><div class="gimg">🧜‍♀️</div><small>الأميرة المتلألئة</small></div>
+<div class="game"><div class="gimg">👑</div><small>السيد الغني</small></div>
+<div class="game"><div class="gimg">🌊</div><small>سلوت المحيط</small></div>
+<div class="game"><div class="gimg">🐙</div><small>كنز أعماق البحر</small></div>
+<div class="game"><div class="gimg">🏎️</div><small>Speed Racing</small></div>
+<div class="game"><div class="gimg">🍀</div><small>Clover Pots3</small></div>
+<div class="game"><div class="gimg">💎</div><small>Fortune Gems</small></div>
+<div class="game"><div class="gimg">🍒</div><small>قط جشع</small></div>
+<div class="game"><div class="gimg">🐉</div><small>التنين و النمر</small></div>
+<div class="game"><div class="gimg">🦈</div><small>نجمة الصيد</small></div>
+<div class="game"><div class="gimg">7️⃣</div><small>محظوظ 777</small></div>
+<div class="game"><div class="gimg">⚽</div><small>قدم المكافأة</small></div>
+</div>
+</div>
+
+<div id="p-msg" class="page">
+<div class="topBg"><div class="header"><b>رسالة &nbsp; جهات الاتصال</b><span>✉️</span></div><div class="search">🔍 أدخل اللقب للبحث</div></div>
+<div class="chatRow"><img src="https://i.pravatar.cc/200?img=59"><div style="flex:1"><b>فريق Yaloka <span style="background:#A855F7;color:#fff;padding:2px 8px;border-radius:10px;font-size:11px">Official</span></b><p>Salary Bill Released Last week's bill...</p></div><small>أمس 06:16</small></div>
+<div class="chatRow"><img src="https://i.pravatar.cc/200?img=8"><div style="flex:1"><b>الغرباء</b><p>Hi</p></div><small></small></div>
+<div class="chatRow"><img src="https://i.pravatar.cc/200?img=68"><div style="flex:1"><b>AZOOZ AZOOZ</b><p>تعال سجل معنا</p></div><small>11/13 19:16</small></div>
+<div class="chatRow"><img src="https://i.pravatar.cc/200?img=45"><div style="flex:1"><b>Helena 👑</b><p>Where are you from</p></div><small>11/06 18:45</small></div>
+<div class="chatRow"><img src="https://i.pravatar.cc/200?img=26"><div style="flex:1"><b>Ccy</b><p>You both followed each other...</p></div><small>11/06 01:25</small></div>
+</div>
+
+<div id="p-me" class="page">
+<div class="topBg"><div class="header"><span>⚙️ 👤</span><b>خاصتي</b></div>
+<div class="profileTop"><div class="avatar">🦅</div><h2 id="myNameShow">Mr. Marko</h2><p>🆔 ID:1550925</p></div>
+<div class="badges"><span class="badge">⭐ BD</span><span class="badge red">⭐ Super Admin</span><span class="badge green">⭐ Manager</span><span class="badge gold">⭐ V6</span><span class="badge">🎤 Host</span><span class="badge">⭐ Agency</span></div>
+<div class="stats"><div><b>15</b><br><span>أصدقاء</span></div><div><b>22</b><br><span>متابعة</span></div><div><b>20</b><br><span>المعجبون</span></div><div><b>20</b><br><span>زائر</span></div></div>
+<div class="coins"><div class="coin goldB">🪙🪙🪙<br><b>21</b></div><div class="coin blue">💎💎💎<br><b>391</b></div></div>
+<div class="noble"><b>NOBLE</b><span>👑🦅</span></div>
+<div class="menuGrid"><div><div class="ic">🛍️</div>المتجر</div><div><div class="ic">✨</div>الشارات</div><div><div class="ic">🎁</div>أطلس الهدايا</div><div><div class="ic">❤️</div>العلاقات</div></div>
+<div class="loginBox" id="loginBox"><h3 style="margin:0">تسجيل الدخول</h3><input id="inName" placeholder="اكتب اسمك - مثلا Mr. Marko"><input id="inPass" type="password" placeholder="كلمة السر"><button onclick="login()">دخول</button></div>
+</div>
+</div>
+
+<div class="bottom">
+<div onclick="go('home',this)" class="on"><span class="ic2">🕌</span>الرئيسية</div>
+<div onclick="go('games',this)"><span class="ic2">🎮</span>لعبة</div>
+<div onclick="go('msg',this)"><span class="ic2">🔔</span>رسالة</div>
+<div onclick="go('me',this)"><span class="ic2">🧔</span>خاصتي</div>
 </div>
 <script>
-function login(){let n=document.getElementById('myName').value.trim();let p=document.getElementById('myPass').value.trim();if(!n){alert('اكتب اسمك أولا');return;}if(!p){alert('اكتب كلمة السر');return;}localStorage.setItem('watan_name',n);showUser();alert('أهلا فيك يا '+n+' ❤️');}
-function showUser(){let n=localStorage.getItem('watan_name');if(n){document.getElementById('loginBox').style.display='none';let b=document.getElementById('userBar');b.style.display='block';b.innerHTML='👋 أهلا '+n+' <button onclick="logout()" style="background:white;border:none;padding:5px 12px;border-radius:10px;margin-right:8px">خروج</button>';}}
-function logout(){localStorage.removeItem('watan_name');location.reload();}
-function openRoom(name){let n=localStorage.getItem('watan_name');if(!n){alert('سجل دخول أولا');return;}localStorage.setItem('watan_room',name);location.href='room.html?v=99';}
-showUser();
+function go(p,el){document.querySelectorAll('.page').forEach(x=>x.classList.remove('show'));document.getElementById('p-'+p).classList.add('show');document.querySelectorAll('.bottom div').forEach(x=>x.classList.remove('on'));el.classList.add('on');window.scrollTo(0,0);}
+function login(){let n=document.getElementById('inName').value.trim();if(!n){alert('اكتب اسمك');return;}localStorage.setItem('watan_name',n);document.getElementById('myNameShow').innerText=n;document.getElementById('loginBox').style.display='none';alert('أهلا '+n+' ❤️');}
+let saved=localStorage.getItem('watan_name');if(saved){document.getElementById('myNameShow').innerText=saved;document.getElementById('loginBox').style.display='none';}
 </script>
 </body>
 </html>
