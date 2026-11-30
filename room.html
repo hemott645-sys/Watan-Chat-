@@ -3,73 +3,40 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>الغرفة | وطن شات</title>
+<title>روم مستخدمين جدد</title>
 <style>
 *{box-sizing:border-box;font-family:system-ui}
-body{margin:0;background:linear-gradient(180deg,#1a0a2e,#0a0a1a);color:white;padding-bottom:150px}
-.top{padding:14px;background:rgba(0,0,0,.4);backdrop-filter:blur(10px);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
-.top button{background:#333;border:none;color:white;padding:9px 14px;border-radius:12px}
-.roomInfo{text-align:center}
-.roomInfo b{font-size:18px}
-.roomInfo small{color:#FFD700}
-.mics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:14px}
-.mic{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:22px;padding:12px 4px;text-align:center;position:relative}
-.mic.talking{border:2px solid #FFD700;box-shadow:0 0 18px #FFD70088;background:#3a2a00}
-.mic.me{border:2px solid #FF2E63}
-.ava{width:62px;height:62px;margin:auto;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:32px;background:linear-gradient(45deg,#FF2E63,#A855F7);border:3px solid #222;cursor:pointer;position:relative}
-.mic.talking .ava{animation:pulse 1s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 #FFD70088}100%{box-shadow:0 0 0 12px transparent}}
-.mic b{font-size:12px;display:block;margin-top:8px;white-space:nowrap;overflow:hidden}
-.mic span{font-size:11px;color:#FFD700}
-.mic small{font-size:11px;color:#aaa}
-.emptyAva{background:#222!important;font-size:28px!important;color:#777}
-.giftBar{display:flex;gap:8px;padding:0 12px;overflow-x:auto}
-.giftBar button{white-space:nowrap;background:rgba(255,255,255,.08);border:1px solid #444;color:white;padding:10px 14px;border-radius:20px}
-#chat{padding:14px;display:flex;flex-direction:column;gap:8px}
-.msg{background:rgba(255,255,255,.07);padding:10px 12px;border-radius:16px;border-bottom-right-radius:4px}
-.msg b{color:#FFD700}
-.msg.gift{background:linear-gradient(45deg,#4a2a00,#2a1a00);border:1px solid #FFD700;text-align:center;font-size:17px}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:#15152e;padding:10px;display:flex;gap:8px;align-items:center}
-.bottom input{flex:1;padding:13px;border-radius:25px;border:none;background:#0a0a1a;color:white;outline:none}
-.bottom button{border:none;border-radius:50%;width:48px;height:48px;font-size:20px}
-#giftBox{display:none;position:fixed;bottom:75px;left:10px;right:10px;background:#1e1e3a;border:2px solid #FFD700;border-radius:22px;padding:16px;z-index:99;box-shadow:0 10px 40px #000}
-.giftGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.giftGrid button{background:#111;border:1px solid #333;border-radius:16px;padding:14px 4px;font-size:28px;color:white}
-.giftGrid small{display:block;font-size:11px}
-#flyGift{position:fixed;top:35%;left:50%;transform:translate(-50%,-50%);font-size:110px;display:none;z-index:999;text-align:center;filter:drop-shadow(0 0 20px #FFD700);animation:fly 2.5s}
-@keyframes fly{0%{transform:translate(-50%,20px) scale(.5)}50%{transform:translate(-50%,-10px) scale(1.2)}100%{transform:translate(-50%,-20px) scale(1)}}
-</style>
-</head>
-<body>
-<div class="top"><button onclick="location.href='index.html'">⬅ رجوع</button><div class="roomInfo"><b id="roomName">سوريا تجمعنا</b><br><small>🔴 LIVE • 245 مشاهد</small></div><b id="myNameTop">ضيف</b></div>
-<div class="mics" id="mics"></div>
-<div class="giftBar"><button onclick="openGifts()">🎁 صندوق الهدايا</button><button onclick="sendQuickGift('❤️')">❤️ قلب</button><button onclick="sendQuickGift('🌹')">🌹 وردة</button><button onclick="sendQuickGift('👑')">👑 تاج</button><button onclick="sendQuickGift('💎')">💎 الماسة</button></div>
-<div id="chat"></div>
-<div id="giftBox"><h3 style="text-align:center;margin:0 0 10px">🎁 اختر هدية</h3><select id="toUser" style="width:100%;padding:12px;border-radius:12px;margin-bottom:12px;background:#111;color:white;border:1px solid #444"></select><div class="giftGrid"><button onclick="sendGift('🌹','وردة')">🌹<small>وردة</small></button><button onclick="sendGift('❤️','قلب')">❤️<small>قلب</small></button><button onclick="sendGift('👑','تاج')">👑<small>تاج</small></button><button onclick="sendGift('🎁','هدية')">🎁<small>هدية</small></button><button onclick="sendGift('💎','الماسة')">💎<small>الماسة</small></button><button onclick="sendGift('🚗','سيارة')">🚗<small>سيارة</small></button><button onclick="sendGift('🏰','قصر')">🏰<small>قصر</small></button><button onclick="sendGift('🔥','نار')">🔥<small>نار</small></button></div><button onclick="closeGifts()" style="width:100%;margin-top:12px;padding:12px;background:#444;color:white;border:none;border-radius:12px">إغلاق</button></div>
-<div id="flyGift"></div>
-<div class="bottom"><input id="msgInput" placeholder="اكتب رسالتك..."><button onclick="openGifts()" style="background:#FFD700">🎁</button><button onclick="sendMsg()" style="background:#FF2E63;color:white;width:auto;padding:0 18px;border-radius:25px">إرسال</button></div>
-<script>
-let myName=localStorage.getItem('watan_name')||'ضيف';
-let room=localStorage.getItem('watan_room')||'سوريا تجمعنا';
-document.getElementById('roomName').innerText=room;
-document.getElementById('myNameTop').innerText=myName;
-let users=[{name:'أم الشام',emoji:'👩',talking:true},{name:'أبو جود',emoji:'👨',talking:false},{name:'نور',emoji:'🧕',talking:false},{name:myName,emoji:'😎',talking:false,me:true},{name:'',emoji:'+'},{name:'',emoji:'+'},{name:'',emoji:'+'},{name:'',emoji:'+'}];
-let mySeat=3;let chatKey='chat_'+room;
-function renderMics(){let h='';users.forEach((u,i)=>{if(!u.name){h+=`<div class="mic"><div class="ava emptyAva" onclick="takeSeat(${i})">+</div><b>مقعد فارغ</b><br><small style="color:#FF2E63;cursor:pointer" onclick="takeSeat(${i})">انضم للمايك</small></div>`;}else{h+=`<div class="mic ${u.talking?'talking':''} ${u.me?'me':''}"><div class="ava" onclick="toggleTalk(${i})">${u.emoji}</div><b>${u.name} ${u.me?'(أنت)':''}</b><br><span>${u.talking?'🎤 تتكلم':'🔇 ساكت'}</span><br><small style="cursor:pointer" onclick="leaveSeat(${i})">${u.me?'⬇ انزل':' '}</small></div>`;}});document.getElementById('mics').innerHTML=h;document.getElementById('toUser').innerHTML=users.filter(u=>u.name&&!u.me).map(u=>`<option>${u.name}</option>`).join('')+`<option>لكل الغرفة</option>`;}
-function takeSeat(i){if(mySeat!==-1){alert('انت قاعد أصلا! انزل أولا');return;}users[i]={name:myName,emoji:'😎',talking:false,me:true};mySeat=i;renderMics();addMsg('النظام','🎤 '+myName+' طلع على المايك');}
-function leaveSeat(i){if(!users[i].me)return;users[i]={name:'',emoji:'+'};mySeat=-1;renderMics();addMsg('النظام','⬇ '+myName+' نزل من المايك');}
-function toggleTalk(i){if(!users[i].me)return;users[i].talking=!users[i].talking;renderMics();}
-function loadChat(){let s=JSON.parse(localStorage.getItem(chatKey)||'[]');document.getElementById('chat').innerHTML='';if(s.length==0){addMsg('أم الشام','❤️ اهلا و سهلا فيكم ببيتكم',false);addMsg('أبو جود','🔥 منورين يا جماعة',false);addMsg('كريم','الغرفة حلوة كتير',false);}else{s.forEach(m=>showMsg(m.name,m.text,m.isGift));}}
-function showMsg(n,t,g){let d=document.createElement('div');d.className='msg'+(g?' gift':'');d.innerHTML=`<b>${n}:</b> ${t}`;document.getElementById('chat').appendChild(d);window.scrollTo(0,document.body.scrollHeight);}
-function addMsg(n,t,save=true){showMsg(n,t,false);if(save){let s=JSON.parse(localStorage.getItem(chatKey)||'[]');s.push({name:n,text:t,isGift:false});localStorage.setItem(chatKey,JSON.stringify(s));}}
-function sendMsg(){let inp=document.getElementById('msgInput');if(!inp.value.trim())return;addMsg(myName,inp.value);inp.value='';}
-function openGifts(){document.getElementById('giftBox').style.display='block';}
-function closeGifts(){document.getElementById('giftBox').style.display='none';}
-function sendGift(e,l){let to=document.getElementById('toUser').value;closeGifts();let txt=`${e} بعت ${l} لـ ${to} ${e}`;let s=JSON.parse(localStorage.getItem(chatKey)||'[]');s.push({name:myName,text:txt,isGift:true});localStorage.setItem(chatKey,JSON.stringify(s));showMsg(myName,txt,true);fly(e);}
-function sendQuickGift(e){sendGift(e,'هدية');}
-function fly(e){let f=document.getElementById('flyGift');f.innerHTML=e+'<br><div style="font-size:18px">شكرا يا '+myName+'</div>';f.style.display='block';setTimeout(()=>f.style.display='none',2500);}
-document.getElementById('msgInput').addEventListener('keypress',e=>{if(e.key==='Enter')sendMsg();});
-renderMics();loadChat();
-</script>
-</body>
-</html>
+body{margin:0;background:#1a0530;color:#fff;padding-bottom:90px;overflow-x:hidden}
+.roomBg{background:linear-gradient(180deg,#2a0a5a 0%,#6a2a9a 40%,#c96ab0 70%,#ffb366 100%);position:relative;min-height:100vh}
+.roomBg:before{content:"🌙";position:absolute;top:80px;left:50%;transform:translateX(-50%);font-size:70px;opacity:.9;z-index:0}
+.roomBg:after{content:"🌴🌴";position:absolute;top:230px;left:0;right:0;text-align:center;font-size:110px;opacity:.85;z-index:0}
+.top{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:10px 12px}
+.top .left{font-size:26px;display:flex;gap:10px}
+.top .right b{font-size:14px}
+.top .right span{font-size:12px;color:#ddd}
+.heart{background:linear-gradient(45deg,#FF2E9A,#FF8A00);padding:8px 16px;border-radius:20px;font-size:18px}
+.statsRow{position:relative;z-index:2;display:flex;justify-content:space-between;padding:0 12px;font-size:13px;align-items:center}
+.statsRow span{background:#00000055;padding:5px 10px;border-radius:15px}
+.mics{position:relative;z-index:2;display:grid;grid-template-columns:repeat(5,1fr);gap:10px;padding:16px 12px}
+.seat{text-align:center;cursor:pointer}
+.seat .c{width:58px;height:58px;margin:auto;border-radius:50%;border:3px solid #FFD700;background:#00000066;display:flex;align-items:center;justify-content:center;font-size:26px;position:relative}
+.seat small{display:block;margin-top:4px;font-size:12px;background:#00000055;padding:2px 8px;border-radius:10px}
+.tabs{position:relative;z-index:2;display:flex;gap:8px;padding:8px 12px;justify-content:flex-end}
+.tabs div{background:#00000055;padding:9px 18px;border-radius:20px;font-size:14px}
+.tabs div.on{background:linear-gradient(45deg,#A100F2,#FF2E9A);font-weight:bold}
+.userCard{position:relative;z-index:2;margin:0 12px;background:#ffffff22;border-radius:18px;padding:12px;text-align:center;border:1px solid #ffffff44}
+.userCard h3{margin:0;color:#7CFF00}
+.badges{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin-top:8px}
+.badge{padding:4px 10px;border-radius:12px;font-size:12px;font-weight:bold;border:1px solid #FFD700}
+.badge.red{background:#FF2E63}.badge.pink{background:#FF2E9A}.badge.gold{background:#FFD700;color:#000}
+.lucky{position:relative;z-index:2;margin:12px;background:linear-gradient(90deg,#8a5a00,#FFD700,#8a5a00);border:2px solid #fff;border-radius:16px;padding:10px;display:flex;justify-content:space-between;align-items:center}
+.lucky .x{font-size:34px;font-weight:900;color:#fff;text-shadow:0 2px 0 #000}
+.lucky .mid{text-align:center;font-size:13px;line-height:1.6}
+.lucky .mid b{color:#000;background:#FFD700;padding:2px 8px;border-radius:10px}
+.lucky .go{background:#C00000;color:#fff;border:1px solid #FFD700;padding:6px 14px;border-radius:15px;font-weight:bold}
+.side{position:absolute;left:8px;top:520px;z-index:3;text-align:center}
+.side .rocket{font-size:55px}
+.side .bar{width:90px;background:#00000088;border-radius:15px;padding:3px;font-size:11px;margin-top:2px}
+.side .recharge{margin-top:10px;background:linear-gradient(45deg,#FF0000,#FF8A00);border:2px solid #FFD700;border-radius:12px;padding:8px;font-weight:900;font-size:14px}
+.chatBar{margin:12px;background:#00000066;border-radius:20px;padding:12px;text-align:center;color:#ddd}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:linear-gradient(180deg,#4a006a,#14051f);border-top:3px solid #FFD700;display:grid;grid-template-columns:repeat(5,1fr);padding:10px 0 16px
