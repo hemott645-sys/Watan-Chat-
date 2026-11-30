@@ -2,80 +2,79 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>وطن دردشة - Watan Chat</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>وطن شات | Watan Chat</title>
 <style>
-*{box-sizing:border-box;font-family:system-ui}
-body{margin:0;background:#0b141a;color:#fff}
-header{background:#202c33;padding:14px;text-align:center;font-weight:bold;font-size:20px}
-header span{color:#00a884}
-#login{padding:20px;text-align:center;margin-top:40px}
-input{padding:12px;border-radius:10px;border:none;width:90%;max-width:300px;margin:8px}
-button{background:#00a884;color:#fff;border:none;padding:12px 20px;border-radius:10px;font-size:16px}
-#chat{display:none;height:100vh;flex-direction:column}
-#rooms{display:flex;gap:8px;padding:10px;overflow:auto;background:#111b21}
-.room{background:#2a3942;padding:8px 14px;border-radius:20px;white-space:nowrap}
-.room.active{background:#00a884}
-#msgs{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
-.msg{background:#005c4b;padding:10px 14px;border-radius:12px;max-width:80%;align-self:flex-start}
-.msg b{color:#ffda7a;display:block;font-size:13px}
-#sendBox{display:flex;gap:8px;padding:10px;background:#202c33}
-#sendBox input{flex:1}
+*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui}
+body{background:#160a2e;color:#fff;padding-bottom:80px}
+.top{background:linear-gradient(#4b1d8f,#2a0f55);padding:12px;text-align:center}
+.top h1{font-size:20px}
+.top p{font-size:12px;opacity:.8}
+.banner{margin:12px;border-radius:16px;overflow:hidden;border:2px solid gold}
+.banner img{width:100%;display:block;height:150px;object-fit:cover}
+.section{padding:0 12px}
+.room{background:#241145;border:1px solid #4a2a8a;border-radius:16px;padding:10px;margin-bottom:12px;display:flex;gap:10px;align-items:center;cursor:pointer}
+.room img{width:65px;height:65px;border-radius:12px;object-fit:cover;border:2px solid gold}
+.room b{font-size:15px}
+.room span{font-size:12px;color:#c9b8ff;display:block}
+.badge{background:gold;color:#000;font-size:11px;padding:2px 7px;border-radius:20px;font-weight:bold}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#2a0f55;display:flex;justify-content:space-around;padding:12px 0;border-top:1px solid #555}
+.nav div{text-align:center;font-size:12px}
+.nav div.active{color:gold}
+.seats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:12px}
+.seat{background:#2e1660;border:1px solid gold;border-radius:50%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;flex-direction:column;font-size:22px}
+.seat small{font-size:10px}
+.chat{background:#1d0c3f;margin:12px;border-radius:14px;padding:10px;min-height:120px}
+input{width:100%;padding:12px;border-radius:20px;border:none;margin-top:10px}
+button{width:100%;padding:12px;border:none;border-radius:20px;background:gold;font-weight:bold;margin-top:8px}
+.hidden{display:none}
 </style>
 </head>
 <body>
-<header>وطن <span>دردشة</span></header>
 
-<div id="login">
-<h2>أهلا فيك بوطن دردشة ❤️</h2>
-<input id="name" placeholder="اكتب اسمك...">
-<br>
-<button onclick="enter()">دخول للدردشة</button>
+<div class="top">
+<h1>🌙 وطن شات - WATAN CHAT</h1>
+<p>حفلة رمضان | روم مستخدمين جدد</p>
 </div>
 
-<div id="chat">
-<div id="rooms">
-<div class="room active" onclick="setRoom(this,'عام')">🌍 عام</div>
-<div class="room" onclick="setRoom(this,'سوريا')">🇸🇾 سوريا</div>
-<div class="room" onclick="setRoom(this,'أغاني')">🎵 أغاني</div>
-<div class="room" onclick="setRoom(this,'ألعاب')">🎮 ألعاب</div>
-<div class="room" onclick="setRoom(this,'خاص')">💬 خاص</div>
+<div id="home">
+<div class="banner"><img src="https://images.unsplash.com/photo-1519791883288-dc8bd696e667?w=800"></div>
+<div class="section">
+<div class="room" onclick="openRoom('روم مستخدمين جدد ✨')">
+<img src="https://i.pravatar.cc/100?img=12"><div><b>روم مستخدمين جدد <span class="badge">جديد</span></b><span>👥 128 متواجد | 🎤 دردشة عامة</span></div><div>🔥</div>
 </div>
-<div id="msgs"></div>
-<div id="sendBox">
-<input id="text" placeholder="اكتب رسالتك...">
-<button onclick="send()">إرسال</button>
+<div class="room" onclick="openRoom('مجلس وطن 🏆')">
+<img src="https://i.pravatar.cc/100?img=32"><div><b>مجلس وطن</b><span>👥 342 متواجد | مسابقة أسبوعية</span></div><div>⭐</div>
+</div>
+<div class="room" onclick="openRoom('سهرة رمضان 🌙')">
+<img src="https://i.pravatar.cc/100?img=5"><div><b>سهرة رمضان</b><span>👥 89 متواجد | أغاني وطرب</span></div><div>🌙</div>
 </div>
 </div>
+</div>
+
+<div id="roomPage" class="hidden">
+<div class="banner"><img src="https://images.unsplash.com/photo-1542816417-0983c9c9ad53?w=800"></div>
+<h2 style="text-align:center" id="roomName">روم</h2>
+<div class="seats">
+<div class="seat">👑<small>المضيف</small></div>
+<div class="seat">🎤<small>1</small></div>
+<div class="seat">🎤<small>2</small></div>
+<div class="seat">🎤<small>3</small></div>
+<div class="seat">🪑<small>4</small></div>
+<div class="seat">🪑<small>5</small></div>
+<div class="seat">🪑<small>6</small></div>
+<div class="seat">🪑<small>7</small></div>
+</div>
+<div class="chat" id="chatBox">أهلاً فيك بـ وطن شات ❤️<br>اكتب رسالة تحت...</div>
+<div style="padding:0 12px"><input id="msg" placeholder="اكتب رسالتك..."><button onclick="send()">إرسال</button><button onclick="back()" style="background:#fff">⬅ رجوع للغرف</button></div>
+</div>
+
+<div class="nav"><div class="active">🏠<br>الرئيسية</div><div>💬<br>رسائل</div><div>🎁<br>هدايا</div><div>👤<br>حسابي</div></div>
 
 <script>
-let myName="", room="عام";
-function enter(){
-myName=document.getElementById("name").value || "ضيف";
-document.getElementById("login").style.display="none";
-document.getElementById("chat").style.display="flex";
-addMsg("النظام","أهلا فيك يا "+myName+" بغرفة "+room+" ❤️");
-}
-function setRoom(el,r){
-room=r;
-document.querySelectorAll(".room").forEach(x=>x.classList.remove("active"));
-el.classList.add("active");
-document.getElementById("msgs").innerHTML="";
-addMsg("النظام","دخلت على غرفة "+room);
-}
-function addMsg(user,txt){
-let d=document.createElement("div");
-d.className="msg";
-d.innerHTML="<b>"+user+"</b>"+txt;
-document.getElementById("msgs").appendChild(d);
-document.getElementById("msgs").scrollTop=99999;
-}
-function send(){
-let t=document.getElementById("text");
-if(!t.value) return;
-addMsg(myName,t.value);
-t.value="";
-}
+function openRoom(n){document.getElementById('home').classList.add('hidden');document.getElementById('roomPage').classList.remove('hidden');document.getElementById('roomName').innerText=n;window.scrollTo(0,0)}
+function back(){document.getElementById('home').classList.remove('hidden');document.getElementById('roomPage').classList.add('hidden')}
+function send(){let v=document.getElementById('msg').value;if(!v)return;document.getElementById('chatBox').innerHTML+='<br>👤 أنت: '+v;document.getElementById('msg').value=''}
 </script>
 </body>
 </html>
