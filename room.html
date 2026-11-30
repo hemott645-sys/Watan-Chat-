@@ -3,69 +3,162 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>وطن شات | سوريا تجمعنا</title>
+<title>الغرفة | وطن شات</title>
 <style>
 *{box-sizing:border-box;font-family:system-ui}
-body{margin:0;background:#0f0f1a;color:white}
-header{padding:16px;text-align:center;background:#1a1a2e}
-header h1{margin:0}
-header p{color:#aaa;margin:4px}
-.login{margin:12px;background:#22223a;padding:12px;border-radius:14px;text-align:center}
-.login input{width:100%;padding:12px;border-radius:10px;border:none;margin:6px 0;background:#111;color:white;text-align:center;font-size:16px}
-.login button{width:100%;padding:12px;border:none;border-radius:10px;background:#ff2e63;color:white;font-size:17px;font-weight:bold}
-.rooms{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}
-.room{background:#22223a;border-radius:16px;padding:14px;text-align:center;cursor:pointer}
-.room .flag{font-size:36px}
-.room h3{margin:8px 0 2px}
-.room span{color:#aaa;font-size:13px}
-.room b{color:#ffcc00}
-#userBar{display:none;background:#ff2e63;padding:10px;text-align:center;border-radius:12px;margin:0 12px}
+body{margin:0;background:#12121f;color:white;padding-bottom:140px}
+.top{padding:12px;background:#1a1a2e;display:flex;justify-content:space-between;align-items:center}
+.top button{background:#333;padding:8px 12px;border:none;color:white;border-radius:10px}
+.mics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:12px;text-align:center}
+.mic{background:#22223a;border-radius:16px;padding:12px;min-height:105px;border:2px solid transparent}
+.mic.active{border-color:#ff2e63;background:#3a1a2e}
+.mic .ava{font-size:32px;width:58px;height:58px;background:#111;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:auto;cursor:pointer}
+.mic b{font-size:13px;display:block;margin-top:6px}
+.mic span{font-size:11px;color:#ffcc00}
+.mic small{font-size:11px;color:#aaa}
+.giftBtns{display:flex;gap:8px;padding:0 12px;overflow-x:auto}
+.giftBtns button{white-space:nowrap;background:#22223a;border:1px solid #444;color:white;padding:10px 14px;border-radius:20px;font-size:15px}
+#chat{padding:12px;display:flex;flex-direction:column;gap:8px}
+.msg{background:#22223a;padding:10px;border-radius:12px}
+.msg b{color:#ffcc00}
+.msg.gift{background:#4a2a00;border:1px solid #ffcc00;text-align:center;font-size:18px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#1a1a2e;padding:10px;display:flex;gap:8px}
+.bottom input{flex:1;padding:12px;border-radius:20px;border:none;background:#111;color:white}
+.bottom button{padding:12px 16px;border:none;border-radius:20px;background:#ff2e63;color:white;font-weight:bold}
+#giftBox{display:none;position:fixed;bottom:70px;left:10px;right:10px;background:#22223a;border:2px solid #ffcc00;border-radius:16px;padding:14px;z-index:99}
+#giftBox h3{margin:0 0 10px;text-align:center}
+.giftGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.giftGrid button{background:#111;border:none;border-radius:12px;padding:12px;font-size:26px;color:white}
+.giftGrid small{display:block;font-size:11px}
+#flyGift{position:fixed;top:40%;left:50%;transform:translate(-50%,-50%);font-size:90px;display:none;z-index:999;text-align:center}
 </style>
 </head>
 <body>
-<header><h1>🇸🇾 وطن شات</h1><p>سوريا تجمعنا - شات صوتي</p></header>
-<div id="userBar"></div>
-<div class="login" id="loginBox">
-<h3>تسجيل الدخول</h3>
-<input id="myName" placeholder="اكتب اسمك مثلا: أبو جود">
-<input id="myPass" type="password" placeholder="كلمة السر">
-<button onclick="login()">دخول 💪</button>
-<p style="font-size:12px;color:#aaa">أول مرة؟ اكتب اسم جديد و رح نسجلك تلقائيا</p>
+<div class="top"><button onclick="location.href='index.html'">⬅ رجوع</button><div><b id="roomName">سوريا تجمعنا</b><br><small>🔴 LIVE • <span id="viewers">245</span> مشاهد</small></div><b id="myNameTop">ضيف</b></div>
+<div class="mics" id="mics"></div>
+<div class="giftBtns">
+<button onclick="openGifts()">🎁 صندوق الهدايا</button>
+<button onclick="sendQuickGift('❤️')">❤️ قلب</button>
+<button onclick="sendQuickGift('🌹')">🌹 وردة</button>
+<button onclick="sendQuickGift('👑')">👑 تاج</button>
 </div>
-<div class="rooms">
-<div class="room" onclick="openRoom('سوريا تجمعنا')"><div class="flag">🇸🇾</div><h3>سوريا تجمعنا</h3><span>245 مشاهد</span><br><b>ادخل الغرفة ▶</b></div>
-<div class="room" onclick="openRoom('شاميات')"><div class="flag">🌹</div><h3>شاميات</h3><span>132 مشاهد</span><br><b>ادخل الغرفة ▶</b></div>
-<div class="room" onclick="openRoom('حلب الشهباء')"><div class="flag">🏰</div><h3>حلب الشهباء</h3><span>98 مشاهد</span><br><b>ادخل الغرفة ▶</b></div>
-<div class="room" onclick="openRoom('سهرة شباب')"><div class="flag">🌙</div><h3>سهرة شباب</h3><span>76 مشاهد</span><br><b>ادخل الغرفة ▶</b></div>
+<div id="chat"></div>
+<div id="giftBox">
+<h3>🎁 اختر هدية و لمن تبعتها؟</h3>
+<select id="toUser" style="width:100%;padding:10px;border-radius:10px;margin-bottom:10px"></select>
+<div class="giftGrid">
+<button onclick="sendGift('🌹','وردة')">🌹<small>وردة</small></button>
+<button onclick="sendGift('❤️','قلب')">❤️<small>قلب</small></button>
+<button onclick="sendGift('👑','تاج')">👑<small>تاج</small></button>
+<button onclick="sendGift('🎁','هدية')">🎁<small>هدية</small></button>
+<button onclick="sendGift('💎','الماسة')">💎<small>الماسة</small></button>
+<button onclick="sendGift('🚗','سيارة')">🚗<small>سيارة</small></button>
+<button onclick="sendGift('🏰','قصر')">🏰<small>قصر</small></button>
+<button onclick="sendGift('🔥','نار')">🔥<small>نار</small></button>
 </div>
+<button onclick="closeGifts()" style="width:100%;margin-top:10px;padding:10px;background:#444;color:white;border:none;border-radius:10px">إغلاق</button>
+</div>
+<div id="flyGift"></div>
+<div class="bottom"><input id="msgInput" placeholder="اكتب رسالتك..."><button onclick="sendMsg()">إرسال</button></div>
 <script>
-function login(){
-let n=document.getElementById('myName').value.trim();
-let p=document.getElementById('myPass').value.trim();
-if(!n){alert('اكتب اسمك أولا');return;}
-if(!p){alert('اكتب كلمة السر');return;}
-localStorage.setItem('watan_name',n);
-localStorage.setItem('watan_pass',p);
-showUser();
-alert('أهلا فيك يا '+n+' ❤️');
+let myName=localStorage.getItem('watan_name')||'ضيف';
+let room=localStorage.getItem('watan_room')||'سوريا تجمعنا';
+document.getElementById('roomName').innerText=room;
+document.getElementById('myNameTop').innerText=myName;
+let users=[
+{name:'أم الشام',emoji:'👩',talking:true},
+{name:'أبو جود',emoji:'👨',talking:false},
+{name:'نور',emoji:'🧕',talking:false},
+{name:myName,emoji:'😎',talking:false,me:true},
+{name:'',emoji:'+',talking:false},
+{name:'',emoji:'+',talking:false},
+{name:'',emoji:'+',talking:false},
+{name:'',emoji:'+',talking:false},
+];
+let mySeat=3;
+let chatKey='chat_'+room;
+function renderMics(){
+let h='';
+users.forEach((u,i)=>{
+if(!u.name){
+h+=`<div class="mic"><div class="ava" onclick="takeSeat(${i})">+</div><b>مقعد فارغ</b><br><small onclick="takeSeat(${i})" style="color:#ff2e63;cursor:pointer">انضم</small></div>`;
+}else{
+h+=`<div class="mic ${u.talking?'active':''}"><div class="ava" onclick="toggleTalk(${i})">${u.emoji}</div><b>${u.name} ${u.me?'(أنت)':''}</b><br><span>${u.talking?'🎤 تتكلم':'🔇 ساكت'}</span><br><small style="cursor:pointer" onclick="leaveSeat(${i})">${u.me?'انزل من المايك ⬇':' '}</small></div>`;
 }
-function showUser(){
-let n=localStorage.getItem('watan_name');
-if(n){
-document.getElementById('loginBox').style.display='none';
-let b=document.getElementById('userBar');
-b.style.display='block';
-b.innerHTML='أهلا '+n+' 👋 <button onclick="logout()" style="background:white;border:none;padding:4px 10px;border-radius:8px">خروج</button>';
+});
+document.getElementById('mics').innerHTML=h;
+let sel=document.getElementById('toUser');
+sel.innerHTML=users.filter(u=>u.name&&!u.me).map(u=>`<option>${u.name}</option>`).join('')+`<option>لكل الغرفة</option>`;
+}
+function takeSeat(i){
+if(mySeat!==-1){alert('انت قاعد أصلا على مايك! انزل أولا');return;}
+users[i]={name:myName,emoji:'😎',talking:false,me:true};
+mySeat=i;renderMics();
+addMsg('النظام','🎤 '+myName+' طلع على المايك');
+}
+function leaveSeat(i){
+if(!users[i].me) return;
+users[i]={name:'',emoji:'+',talking:false};
+mySeat=-1;renderMics();
+addMsg('النظام','⬇ '+myName+' نزل من المايك');
+}
+function toggleTalk(i){
+if(!users[i].me) return;
+users[i].talking=!users[i].talking;renderMics();
+}
+function loadChat(){
+let saved=JSON.parse(localStorage.getItem(chatKey)||'[]');
+document.getElementById('chat').innerHTML='';
+if(saved.length==0){
+addMsg('أم الشام','❤️ اهلا و سهلا فيكم ببيتكم',false);
+addMsg('أبو جود','🔥 منورين يا جماعة',false);
+addMsg('كريم','الغرفة حلوة كتير',false);
+}else{
+saved.forEach(m=>{showMsg(m.name,m.text,m.isGift)});
 }
 }
-function logout(){localStorage.removeItem('watan_name');location.reload();}
-function openRoom(name){
-let n=localStorage.getItem('watan_name');
-if(!n){alert('سجل دخول أولا مشان تدخل الغرفة');return;}
-localStorage.setItem('watan_room',name);
-location.href='room.html';
+function showMsg(name,text,isGift){
+let d=document.createElement('div');
+d.className='msg'+(isGift?' gift':'');
+d.innerHTML=`<b>${name}:</b> ${text}`;
+document.getElementById('chat').appendChild(d);
+window.scrollTo(0,document.body.scrollHeight);
 }
-showUser();
+function addMsg(name,text,save=true){
+showMsg(name,text,false);
+if(save){
+let s=JSON.parse(localStorage.getItem(chatKey)||'[]');
+s.push({name:name,text:text,isGift:false});
+localStorage.setItem(chatKey,JSON.stringify(s));
+}
+}
+function sendMsg(){
+let inp=document.getElementById('msgInput');
+if(!inp.value.trim())return;
+addMsg(myName,inp.value);
+inp.value='';
+}
+function openGifts(){document.getElementById('giftBox').style.display='block';}
+function closeGifts(){document.getElementById('giftBox').style.display='none';}
+function sendGift(emoji,label){
+let to=document.getElementById('toUser').value;
+closeGifts();
+let text=`${emoji} بعت ${label} لـ ${to} ${emoji}`;
+let s=JSON.parse(localStorage.getItem(chatKey)||'[]');
+s.push({name:myName,text:text,isGift:true});
+localStorage.setItem(chatKey,JSON.stringify(s));
+showMsg(myName,text,true);
+fly(emoji);
+}
+function sendQuickGift(e){sendGift(e,'هدية');}
+function fly(e){
+let f=document.getElementById('flyGift');
+f.innerHTML=e+'<br><small style="font-size:18px;color:white">شكرا يا '+myName+'</small>';
+f.style.display='block';
+setTimeout(()=>f.style.display='none',2500);
+}
+document.getElementById('msgInput').addEventListener('keypress',function(e){if(e.key==='Enter')sendMsg();});
+renderMics();loadChat();
 </script>
 </body>
 </html>
