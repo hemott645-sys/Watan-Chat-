@@ -1,104 +1,28 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>غرفة سوريا - وطن شات</title>
-<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
-<style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui}
-body{background:#0B3D2E;color:#fff}
-.top{background:#0B3D2E;padding:14px;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #FFD700}
-.top b{font-size:20px}.top small{color:#90EE90;font-size:13px}
-.back{background:#FFD700;color:#000;border:0;padding:9px 16px;border-radius:12px;font-weight:900}
-.mics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:16px;text-align:center}
-.seat{background:#ffffff15;border-radius:16px;padding:12px 4px;cursor:pointer;border:2px solid transparent}
-.seat.mine{border-color:#FFD700;background:#FFD70033}
-.circle{width:62px;height:62px;border-radius:50%;background:#00000055;display:flex;align-items:center;justify-content:center;font-size:30px;margin:0 auto}
-.seat p{margin-top:7px;font-size:13px}
-.chat{background:#00000088;margin:12px;border-radius:14px;padding:12px;height:200px;overflow:auto}
-.msg{margin-bottom:10px;background:#ffffff12;padding:8px 10px;border-radius:10px}
-.msg b{color:#FFD700}
-.gifts{display:flex;gap:8px;padding:0 12px}
-.gifts button{flex:1;background:#ffffff1A;color:#fff;border:1px solid #ffffff33;padding:10px 0;border-radius:12px;font-size:20px}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:#082A1F;padding:12px;display:flex;gap:8px}
-.bottom input{flex:1;padding:12px;border-radius:20px;border:0}
-.bottom button{width:46px;height:46px;border-radius:50%;border:0;background:#FFD700;font-size:20px}
-</style>
-</head>
+<style>*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui}body{background:#0f0f1a;color:#fff;padding-bottom:90px}
+.top{padding:12px;display:flex;justify-content:space-between;align-items:center;background:#171725}.top button{background:#FFD700;border:0;padding:8px 14px;border-radius:12px;font-weight:900}
+.stage{background:linear-gradient(180deg,#2a0a1a,#171725);padding:16px;text-align:center;border-radius:0 0 20px 20px}.mics{display:flex;justify-content:center;gap:12px;margin-top:12px;flex-wrap:wrap}.mic{width:62px;text-align:center}.mic .c{width:58px;height:58px;border-radius:50%;background:#333;display:flex;align-items:center;justify-content:center;font-size:28px;border:2px solid #ff2d55}.mic small{font-size:11px}.mic .join{background:#444;border:2px dashed #777}
+.chat{padding:12px}.msg{display:flex;gap:8px;margin-bottom:10px;align-items:flex-start}.msg .av{width:36px;height:36px;background:#333;border-radius:50%;display:flex;align-items:center;justify-content:center}.msg .b{background:#1e1e2e;padding:8px 12px;border-radius:12px;max-width:80%}.msg .b small{color:#FFD700;font-size:11px}
+.inputbar{position:fixed;bottom:58px;right:0;left:0;background:#171725;padding:10px;display:flex;gap:8px}.inputbar input{flex:1;background:#111;border:1px solid #333;color:#fff;padding:11px;border-radius:12px}.inputbar button{background:#ff2d55;color:#fff;border:0;padding:11px 16px;border-radius:12px;font-weight:900}
+.bottom{position:fixed;bottom:0;right:0;left:0;background:#171725;display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #333}.bottom div{text-align:center;font-size:12px;color:#aaa;cursor:pointer}.bottom .active{color:#ff2d55}
+</style></head>
 <body>
-<div class="top"><div><b>غرفة سوريا 📍</b><br><small>● متصل الآن</small></div><button class="back" onclick="location.href='index.html'">➜ رجوع</button></div>
-
-<div class="mics" id="mics"></div>
-<div style="text-align:center;font-size:13px;color:#FFD700">🎤 كبس على أي ميك لتقعد فيه</div>
-
-<div class="chat" id="chat"><div class="msg"><b>وطن شات:</b> أهلا فيك بـ غرفة سوريا ❤️</div></div>
-
-<div class="gifts">
-<button onclick="sendGift('🌹')">🌹</button>
-<button onclick="sendGift('❤️')">❤️</button>
-<button onclick="sendGift('🚀')">🚀</button>
-<button onclick="sendGift('👑')">👑</button>
+<div class="top"><button onclick="location.href='index.html'">➜ رجوع</button><b>🇸🇾 سوريا تجمعنا • 1250</b><button onclick="location.href='account.html'">👤</button></div>
+<div class="stage"><b>🎤 على المايك الان</b><div class="mics">
+<div class="mic"><div class="c">👩</div><small>أم الشام</small></div>
+<div class="mic"><div class="c">🧔</div><small>أبو جود</small></div>
+<div class="mic" onclick="alert('طلبت المايك 🎤')"><div class="c join">+</div><small>اطلب مايك</small></div>
+</div></div>
+<div class="chat" id="chat">
+<div class="msg"><div class="av">👩</div><div class="b"><small>أم الشام ⭐</small><br>أهلا وسهلا بالكل ❤️</div></div>
+<div class="msg"><div class="av">🧔</div><div class="b"><small>أبو جود</small><br>منورين سوريا كلها 🇸🇾</div></div>
 </div>
-<br><br><br>
-<div class="bottom"><input id="m" placeholder="اكتب رسالتك..."><button onclick="sendMsg()">➤</button></div>
-
+<div class="inputbar"><input id="txt" placeholder="اكتب رسالتك..."><button onclick="send()">ارسال ➤</button></div>
+<div class="bottom"><div onclick="location.href='index.html'">🏠<br>الرئيسية</div><div class="active">🔥<br>الغرف</div><div onclick="location.href='agency.html'">⭐<br>الوكالات</div><div onclick="location.href='account.html'">👤<br>حسابي</div></div>
 <script>
-// 1 - الميكات أول شي، مشان يظهروا حتى لو Firebase خربان
-let myName = "ضيف" + Math.floor(Math.random()*1000);
-let micsHTML = '';
-for(let i=1;i<=12;i++){
-  micsHTML += '<div class="seat" onclick="sit(this,'+i+')"><div class="circle">🪑</div><p>ميك '+i+'</p></div>';
-}
-document.getElementById('mics').innerHTML = micsHTML;
-
-function addChat(name,text){
-  let c = document.getElementById('chat');
-  c.innerHTML += '<div class="msg"><b>'+name+':</b> '+text+'</div>';
-  c.scrollTop = c.scrollHeight;
-}
-
-function sit(el,n){
-  document.querySelectorAll('.seat').forEach(s=>s.classList.remove('mine'));
-  el.classList.add('mine');
-  el.querySelector('.circle').innerText='😎';
-  el.querySelector('p').innerText='أنت - ميك '+n;
-  addChat('النظام','قعد على الميك '+n+' 🎤');
-  try{ if(window.chatRef) chatRef.push({name:'النظام', text:'قعد على الميك '+n+' 🎤'}); }catch(e){}
-}
-function sendMsg(){
-  let inp = document.getElementById('m');
-  if(!inp.value) return;
-  addChat(myName, inp.value);
-  try{ if(window.chatRef) chatRef.push({name:myName, text:inp.value}); }catch(e){}
-  inp.value='';
-}
-function sendGift(g){
-  addChat(myName,'أرسل '+g+' 🎁');
-  try{ if(window.chatRef) chatRef.push({name:myName, text:'أرسل '+g+' 🎁'}); }catch(e){}
-}
-
-// 2 - Firebase بعد الميكات، واذا خربان ما بيوقف شي
-try{
-  const firebaseConfig = {
-    apiKey: "AIzaSyB4x3c9V1ZvZQzZQzZQzZQzZQzZQzZQzZQz",
-    authDomain: "watan-chat-c60a4.firebaseapp.com",
-    databaseURL: "https://watan-chat-c60a4-default-rtdb.firebaseio.com",
-    projectId: "watan-chat-c60a4",
-    storageBucket: "watan-chat-c60a4.appspot.com",
-    messagingSenderId: "123456789",
-    appId: "1:123456789:web:abc123"
-  };
-  firebase.initializeApp(firebaseConfig);
-  window.chatRef = firebase.database().ref("room1");
-  window.chatRef.on('child_added', snap=>{
-    let d = snap.val();
-    if(d && d.name !== myName) addChat(d.name, d.text);
-  });
-}catch(e){ console.log("Firebase off, local mode"); }
-
-document.getElementById('m').addEventListener('keydown', e=>{ if(e.key==='Enter') sendMsg() });
-</script>
-</body>
-</html>
+let myName=localStorage.getItem('watan_name')||'ضيف';
+function send(){let v=document.getElementById('txt').value; if(!v) return; document.getElementById('chat').innerHTML+=`<div class="msg"><div class="av">😎</div><div class="b"><small>${myName}</small><br>${v}</div></div>`; document.getElementById('txt').value=''; window.scrollTo(0,document.body.scrollHeight);}
+</script></body></html>
