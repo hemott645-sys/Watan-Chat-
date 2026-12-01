@@ -3,6 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#ff7a00">
+<link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/1946/1946436.png">
 <title>وطن شات 🇸🇾</title>
 <style>
 *{box-sizing:border-box;font-family:system-ui, Tahoma}
@@ -57,7 +60,6 @@ nav button.active{background:#ff7a00;color:#fff}
 <body data-theme="dark">
 <header>🇸🇾 وطن شات <span style="font-size:13px;opacity:.8">WATAN CHAT</span></header>
 
-<!-- صفحة الدخول -->
 <div id="loginPage" class="page active">
 <div class="card center">
 <div class="avatar">🇸🇾</div>
@@ -69,7 +71,6 @@ nav button.active{background:#ff7a00;color:#fff}
 </div>
 </div>
 
-<!-- صفحة الشات -->
 <div id="chatPage" class="page">
 <div class="card">
 <div style="display:flex;justify-content:space-between;align-items:center"><b id="helloName">أهلا</b><span class="badge">🟢 متصل الآن: 1</span></div>
@@ -82,12 +83,10 @@ nav button.active{background:#ff7a00;color:#fff}
 </div>
 </div>
 
-<!-- صفحة الغرف -->
 <div id="roomsPage" class="page">
 <div class="card center"><h3>🏠 كل الغرف</h3><p style="opacity:.7">اختار غرفة وفوت احكي</p><div id="roomsList"></div></div>
 </div>
 
-<!-- صفحة البروفايل -->
 <div id="profilePage" class="page">
 <div class="card center">
 <div class="avatar" id="profileAvatar">🙂</div>
@@ -100,7 +99,6 @@ nav button.active{background:#ff7a00;color:#fff}
 </div>
 </div>
 
-<!-- صفحة الوكالات - لاحقا -->
 <div id="agencyPage" class="page">
 <div class="card center">
 <h2>🏢 نظام الوكالات</h2>
@@ -111,7 +109,6 @@ nav button.active{background:#ff7a00;color:#fff}
 </div>
 </div>
 
-<!-- صفحة الاعدادات -->
 <div id="settingsPage" class="page">
 <div class="card">
 <h3 class="center">⚙️ الإعدادات</h3>
@@ -144,52 +141,4 @@ let messages=JSON.parse(localStorage.getItem('watan_msgs')||'[]');
 function setTheme(t){document.body.setAttribute('data-theme',t);localStorage.setItem('watan_theme',t)}
 setTheme(localStorage.getItem('watan_theme')||'dark');
 function showPage(id){
-document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-document.getElementById(id).classList.add('active');
-document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
-if(id==='chatPage') document.getElementById('nav-chat').classList.add('active');
-window.scrollTo(0,0);
-}
-function renderRooms(){
-document.getElementById('rooms').innerHTML=rooms.map(r=>`<div class="room ${r===currentRoom?'active':''}" onclick="switchRoom('${r}')">${r}</div>`).join('');
-document.getElementById('roomsList').innerHTML=rooms.map(r=>`<button class="btn2" onclick="switchRoom('${r}');showPage('chatPage')">${r} - فوت 🚀</button>`).join('');
-}
-function switchRoom(r){currentRoom=r;renderRooms();renderMsgs()}
-function renderMsgs(){
-let list=messages.filter(m=>m.room===currentRoom);
-document.getElementById('chat').innerHTML=list.map(m=>`<div class="msg ${m.name===myName?'me':''}"><b>${m.name}</b> <small>${m.city||''}</small><br>${m.text}<br><small>${m.time}</small></div>`).join('')||'<p class="center" style="opacity:.6">لا يوجد رسائل بعد، كن أول من يكتب ✍️</p>';
-document.getElementById('chat').scrollTop=99999;
-}
-function enterChat(){
-let v=document.getElementById('nameInput').value.trim();
-let c=document.getElementById('cityInput').value.trim()||'سوريا';
-if(!v) return alert('اكتب اسمك أولاً');
-myName=v;myCity=c;
-localStorage.setItem('watan_name',v);localStorage.setItem('watan_city',c);
-document.getElementById('loginPage').classList.remove('active');
-document.getElementById('bottomNav').style.display='flex';
-showPage('chatPage');updateProfile();renderRooms();renderMsgs();
-}
-function addEmoji(e){document.getElementById('msgInput').value+=e;document.getElementById('msgInput').focus()}
-function sendMsg(){
-let inp=document.getElementById('msgInput');let txt=inp.value.trim();if(!txt) return;
-messages.push({name:myName,city:myCity,text:txt,room:currentRoom,time:new Date().toLocaleTimeString('ar-SY',{hour:'2-digit',minute:'2-digit'})});
-localStorage.setItem('watan_msgs',JSON.stringify(messages));inp.value='';renderMsgs();
-}
-function updateProfile(){
-document.getElementById('helloName').textContent='أهلا '+myName+' من '+myCity;
-document.getElementById('profileName').textContent=myName;
-document.getElementById('profileCity').textContent='من '+myCity+' 🇸🇾';
-document.getElementById('profileAvatar').textContent=myName.charAt(0);
-document.getElementById('myStatus').textContent='حالتك: '+myStatus;
-document.getElementById('statusInput').value=myStatus;
-}
-function saveStatus(){myStatus=document.getElementById('statusInput').value||myStatus;localStorage.setItem('watan_status',myStatus);updateProfile();alert('تم حفظ حالتك ❤️')}
-function changeName(){let n=document.getElementById('newName').value.trim();if(!n) return alert('اكتب اسم');myName=n;localStorage.setItem('watan_name',n);updateProfile();alert('تم تغيير اسمك')}
-function logout(){localStorage.removeItem('watan_name');location.reload()}
-if(myName){document.getElementById('nameInput').value=myName;document.getElementById('cityInput').value=myCity;enterChat()}
-document.getElementById('msgInput')?.addEventListener('keypress',e=>{if(e.key==='Enter') sendMsg()});
-renderRooms();renderMsgs();updateProfile();
-</script>
-</body>
-</html>
+document.querySelectorAll('.page').forEach(p=>p.classList
