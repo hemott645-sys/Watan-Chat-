@@ -5,39 +5,39 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Watan Chat 👑</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial;-webkit-user-select:none;user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial;-webkit-tap-highlight-color:transparent}
 body{background:#12081F;color:#fff;padding-bottom:80px;overflow-x:hidden}
 .top{position:fixed;top:0;right:0;left:0;background:#2A1150;padding:13px 14px;display:flex;justify-content:space-between;align-items:center;z-index:100;border-bottom:1px solid #FFD700}
 .page{display:none;padding:65px 12px 12px;min-height:100vh}
 .page.active{display:block}
-.login-page{position:fixed;inset:0;z-index:1000;background:linear-gradient(180deg,#FFE9A8 0%,#FFD98A 20%,#FFC95E 45%,#F5A623 70%,#FFD700 100%);display:flex;flex-direction:column;align-items:center;overflow:hidden;padding:0 20px;overflow-y:auto}
-.login-page::before{content:'';position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=800') center bottom/cover no-repeat;opacity:.55}
-.login-page::after{content:'🏆';position:absolute;bottom:170px;left:8px;font-size:110px;opacity:.95;filter:drop-shadow(0 10px 20px rgba(0,0,0,.3));z-index:1}
-.login-bg-glow{position:absolute;top:-40px;left:50%;transform:translateX(-50%);width:340px;height:340px;background:radial-gradient(circle,rgba(255,255,255,.9) 0%,rgba(255,215,0,.4) 40%,transparent 70%);border-radius:50%;z-index:0}
-.login-logo-wrap{position:relative;z-index:2;margin-top:80px;text-align:center}
+.login-page{position:fixed;inset:0;z-index:1000;background:linear-gradient(180deg,#FFE9A8 0%,#FFD98A 20%,#FFC95E 45%,#F5A623 70%,#FFD700 100%);display:flex;flex-direction:column;align-items:center;padding:0 20px;overflow-y:auto}
+.login-page::before{content:'';position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=800') center bottom/cover no-repeat;opacity:.55;pointer-events:none !important}
+.login-page::after{content:'🏆';position:absolute;bottom:170px;left:8px;font-size:110px;opacity:.95;pointer-events:none !important;z-index:1}
+.login-bg-glow{position:absolute;top:-40px;left:50%;transform:translateX(-50%);width:340px;height:340px;background:radial-gradient(circle,rgba(255,255,255,.9) 0%,rgba(255,215,0,.4) 40%,transparent 70%);border-radius:50%;z-index:0;pointer-events:none !important}
+.login-logo-wrap{position:relative;z-index:2;margin-top:70px;text-align:center;pointer-events:none}
 .login-logo{width:110px;height:110px;background:linear-gradient(135deg,#FFD700,#FF6B00);border-radius:28px;display:flex;align-items:center;justify-content:center;box-shadow:0 15px 35px rgba(255,107,0,.5);margin:auto}
-.login-logo b{font-size:32px;color:#fff;font-style:italic;letter-spacing:-1px;text-shadow:0 2px 8px rgba(0,0,0,.3)}
+.login-logo b{font-size:32px;color:#fff;font-style:italic}
 .login-logo small{display:block;font-size:10px;letter-spacing:3px;color:#fff;margin-top:-2px}
 .login-title{margin-top:14px;font-size:20px;font-weight:900;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.3)}
 .login-sub{font-size:13px;color:rgba(255,255,255,.9);margin-top:4px}
-.login-bottom{position:relative;width:100%;padding:20px 0 30px;z-index:3;display:flex;flex-direction:column;gap:12px}
-.login-btn{display:flex;align-items:center;gap:14px;background:#fff;border-radius:16px;padding:16px 20px;box-shadow:0 8px 25px rgba(0,0,0,.2);cursor:pointer}
-.login-btn:active{transform:scale(.97)}
-.login-btn .g-icon{width:30px;height:30px;background:conic-gradient(#4285F4 0 25%,#34A853 0 50%,#FBBC05 0 75%,#EA4335 0 100%);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;color:#fff}
-.login-btn .acc-icon{width:30px;height:30px;background:#000;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px}
-.login-btn .phone-icon{width:30px;height:30px;background:#25D366;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px}
+.login-bottom{position:relative;width:100%;padding:20px 0 30px;z-index:10;display:flex;flex-direction:column;gap:12px}
+.login-btn{display:flex;align-items:center;gap:14px;background:#fff;border-radius:16px;padding:18px 20px;box-shadow:0 8px 25px rgba(0,0,0,.2);cursor:pointer;position:relative;z-index:20}
+.login-btn:active{transform:scale(.97);background:#FFF8E0}
+.login-btn .g-icon{width:30px;height:30px;background:conic-gradient(#4285F4 0 25%,#34A853 0 50%,#FBBC05 0 75%,#EA4335 0 100%);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;color:#fff;min-width:30px}
+.login-btn .acc-icon{width:30px;height:30px;background:#000;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;min-width:30px}
+.login-btn .phone-icon{width:30px;height:30px;background:#25D366;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;min-width:30px}
 .login-btn b{font-size:17px;color:#000}
-.login-form{background:#fff;border-radius:18px;padding:16px;display:none}
+.login-form{background:#fff;border-radius:18px;padding:16px;display:none;position:relative;z-index:20}
 .login-form.show{display:block}
-.login-form input{width:100%;padding:13px;border-radius:12px;border:1px solid #E5C76B;background:#FFF8E0;color:#000;margin-top:8px;-webkit-user-select:text;user-select:text}
-.login-form button{width:100%;padding:14px;border:none;border-radius:12px;background:linear-gradient(45deg,#FFD700,#FF6B00);color:#fff;font-weight:900;margin-top:10px;font-size:16px}
+.login-form input{width:100%;padding:14px;border-radius:12px;border:1px solid #E5C76B;background:#FFF8E0;color:#000;margin-top:8px;font-size:16px}
+.login-form button{width:100%;padding:15px;border:none;border-radius:12px;background:linear-gradient(45deg,#FFD700,#FF6B00);color:#fff;font-weight:900;margin-top:10px;font-size:16px;cursor:pointer}
 .login-form p{font-size:12px;color:#666;text-align:center;margin-top:8px}
 .login-terms{text-align:center;font-size:11px;color:rgba(0,0,0,.6);margin-top:8px}
-.login-skip{text-align:center;color:#fff;font-size:13px;margin-top:10px;text-decoration:underline;cursor:pointer;text-shadow:0 1px 5px #000}
+.login-skip{text-align:center;color:#fff;font-size:14px;margin-top:10px;text-decoration:underline;cursor:pointer;text-shadow:0 1px 5px #000;padding:12px;position:relative;z-index:20}
 .card{background:#1E0F33;border:1px solid #3A2060;border-radius:16px;padding:16px;margin-top:12px}
 .card-gold{background:linear-gradient(135deg,#2A1150,#4A1A7A);border:1px solid #FFD700;border-radius:16px;padding:20px;margin-top:12px;text-align:center}
 .btn{width:100%;padding:14px;border:none;border-radius:12px;background:linear-gradient(45deg,#FFD700,#FF9A00);color:#000;font-weight:900;margin-top:10px;font-size:16px;cursor:pointer}
-input{width:100%;padding:13px;border-radius:12px;border:1px solid #3A2060;background:#12081F;color:#fff;margin-top:8px;-webkit-user-select:text;user-select:text}
+input{width:100%;padding:13px;border-radius:12px;border:1px solid #3A2060;background:#12081F;color:#fff;margin-top:8px}
 .tabs{display:flex;gap:8px;margin-top:12px;overflow-x:auto}
 .tab{padding:8px 16px;border-radius:20px;background:#1E0F33;border:1px solid #3A2060;white-space:nowrap;font-size:13px;cursor:pointer}
 .tab.active{background:#FFD700;color:#000;font-weight:900}
@@ -104,26 +104,4 @@ input{width:100%;padding:13px;border-radius:12px;border:1px solid #3A2060;backgr
 <div id="p-room" class="page">
 <div class="card-gold"><div style="font-size:40px">🌙</div><h2>غرفة سوريا 🇸🇾</h2><p style="color:#D9C6FF">Host: سارة 👑 | ID: 1500258 | 1240 👥</p></div>
 <div class="mic-grid"><div onclick="selectUser('سارة','https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200')"><div class="mic">👑</div><small>سارة</small></div><div onclick="selectUser('أحمد','https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200')"><div class="mic">🎤</div><small>أحمد</small></div><div onclick="selectUser('ليلى','https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=200')"><div class="mic">🎤</div><small>ليلى</small></div><div><div class="mic">➕</div><small>فاضي</small></div><div><div class="mic" style="opacity:.4">🔒</div><small>مقفل</small></div><div><div class="mic" style="opacity:.4">🔒</div><small>مقفل</small></div><div><div class="mic" style="opacity:.4">🔒</div><small>مقفل</small></div><div><div class="mic" style="opacity:.4">🔒</div><small>مقفل</small></div></div>
-<div style="display:flex;gap:8px;margin-top:14px"><button style="flex:1;padding:11px;border-radius:20px;background:#FFD700;color:#000;border:none;font-weight:900" onclick="alert('طلبت مايك ✅')">🎤 اطلب مايك</button><button style="flex:1;padding:11px;border-radius:20px;background:#1E0F33;color:#fff;border:1px solid #FFD700" onclick="openGifts()">🎁 هدية</button><button style="flex:1;padding:11px;border-radius:20px;background:#1E0F33;color:#fff;border:1px solid #FFD700" onclick="go('home')">خروج</button></div>
-<div class="cannon-bar"><button class="cannon-btn" id="mainCannonBtn" onclick="cannonFire()">💣 مدفع الهدايا - اختر هدية 🎁</button><div class="cannon-count" id="cannonCount">0 🔥</div></div>
-<div style="text-align:center;margin-top:6px;font-size:12px;color:#D9C6FF" id="selectedLabel">لسا ما اخترت هدية - اكبس على المدفع واختار</div>
-<div class="chatbox" id="chatbox"><div><b class="gold">سارة:</b> اهلا فيكن بغرفة سوريا ❤️</div><div id="giftLog"></div></div>
-<div class="room-input-bar"><div class="gift-box-btn" id="giftBtn" onclick="openGifts()">🎁</div><input id="chatInput" placeholder="اكتب رسالة..." onfocus="hideGifts()" onblur="showGiftBtn()"><button style="padding:12px 18px;border-radius:12px;background:#FFD700;color:#000;border:none;font-weight:900" onclick="sendMsg()">ارسال</button></div>
-</div>
-<div id="p-gifts" class="page"><h2>🎁 الهدايا</h2><div class="card"><button class="btn" onclick="go('room')">رجوع للغرفة 🎤</button></div></div>
-<div id="p-messages" class="page"><h2>💬 رسائلي</h2><div class="card"><div class="row"><span>سارة: اهلا ❤️</span><span>➡️</span></div></div></div>
-<div id="p-profile" class="page"><div style="text-align:center;padding-top:20px"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200" style="width:90px;height:90px;border-radius:50%;border:3px solid #FFD700;object-fit:cover"><h2 id="profileName">سارة 👑</h2><p id="profileEmail" style="color:#A58FD0"></p><button class="btn" onclick="alert('تعديل ✅')">تعديل ✏️</button></div></div>
-<div id="p-wallet" class="page"><h2>🪙 محفظتي</h2><div class="card" style="text-align:center;background:linear-gradient(45deg,#FFD700,#FF9A00);color:#000"><h1>12,500 🪙</h1></div></div>
-<div id="p-settings" class="page"><h2>⚙️ الاعدادات</h2><div class="card"><div class="row"><span>🔔 الاشعارات</span><span>✅</span></div></div></div>
-<div class="overlay" id="giftOverlay" onclick="closeGifts()"></div>
-<div class="gift-drawer" id="giftDrawer"><div style="display:flex;justify-content:space-between;align-items:center"><b>🎁 صندوق الهدايا</b><span onclick="closeGifts()" style="font-size:22px">✕</span></div><div class="send-to"><img id="sendToImg" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200"><div><small style="color:#A58FD0">ارسال الى:</small><br><b id="sendToName">سارة 👑 - الهوست</b></div></div><div class="gift-cat" id="giftCats"><div class="active" onclick="filterGifts('trend',this)">🔥 الرائجة</div><div onclick="filterGifts('luck',this)">🍀 هدية الحظ</div><div onclick="filterGifts('cp',this)">💞 السي بي CP</div><div onclick="filterGifts('aristo',this)">👑 الستقراطية</div><div onclick="filterGifts('love',this)">❤️ رومانسية</div><div onclick="filterGifts('lux',this)">💎 فخامة</div></div><div class="gift-grid" id="giftGrid"></div><div style="display:flex;gap:8px;margin-top:14px"><button style="flex:1;padding:12px;border-radius:12px;background:#1E0F33;color:#fff;border:1px solid #FFD700" onclick="closeGifts()">اغلاق</button><button style="flex:2;padding:12px;border-radius:12px;background:linear-gradient(45deg,#FF2D78,#FF6B00);color:#fff;border:none;font-weight:900" onclick="cannonFireFromDrawer()">💣 اطلاق بالمدفع</button></div></div>
-<div class="cannon-stage" id="cannonStage"><div class="cannon-base">💣</div><div class="flying-gift" id="flyingGift">🦁</div><div class="boom">💥</div><div class="particles">✨🎉⭐✨🎉⭐</div><div class="boom-text" id="boomText">بوم!</div></div>
-<div class="bottom"><div onclick="go('home')" id="b-home" class="active"><span>🏠</span>الرئيسية</div><div onclick="go('room')" id="b-room"><span>🎤</span>الغرف</div><div onclick="go('gifts')" id="b-gifts"><span>🎁</span>هدايا</div><div onclick="go('messages')" id="b-messages"><span>💬</span>رسائل</div><div onclick="go('profile')" id="b-profile"><span>👤</span>بروفايلي</div></div>
-<script>
-var giftsData={trend:[['🌹','وردة',100],['❤️','قلب',500],['🔥','نار',1000],['👑','تاج',5000],['🦁','اسد',20000],['🎤','مايك',800],['⭐','نجمة',300],['🍫','شوكولا',200]],luck:[['🍀','حظ',500],['🎰','سلوت',2000],['🎲','نرد',1000],['🧧','ظرف حظ',5000],['💰','كنز',10000],['🎁','صندوق حظ',3000],['🍾','شمبانيا',1500],['💎','الماس حظ',8000]],cp:[['💞','قلب CP',1000],['💍','خاتم',10000],['🌹','باقة CP',2000],['💑','عشاق',5000],['🏩','بيت حب',15000],['💘','سهم حب',800],['🦢','بجعة',3000],['🌙','قمرنا',2500]],aristo:[['👑','تاج ملكي',50000],['🏰','قصر',100000],['🚗','رولز رويس',80000],['✈️','طائرة',120000],['🦁','اسد ذهبي',60000],['💎','تاج الماس',90000],['👸','ملكة',70000],['🤴','ملك',70000]],love:[['❤️','قلب',500],['🌹','وردة',100],['💋','قبلة',800],['🧸','دبدوب',1200],['💐','باقة',2500],['🍫','شوكولا',200],['💌','رسالة حب',600],['🌷','توليب',300]],lux:[['🦁','اسد',20000],['👑','تاج',5000],['🏰','قصر',100000],['🚗','سيارة',10000],['💎','الماس',15000],['✈️','طائرة',120000],['🛥️','يخت',90000],['🏆','كأس',5000]]};
-var currentCat='trend';var selectedGift='';var selectedPrice=0;var fireCount=0;
-function toggleForm(id){var f=document.getElementById(id);var all=document.querySelectorAll('.login-form');for(var i=0;i<all.length;i++){if(all[i].id!==id)all[i].classList.remove('show')}f.classList.toggle('show')}
-function loginGoogle(){var email=document.getElementById('googleEmail').value.trim();var name=document.getElementById('googleName').value.trim();if(!email){alert('اكتب ايميلك');return}if(!name)name=email.split('@')[0];doLogin(name,'Google - '+email)}
-function sendCode(){var ph=document.getElementById('phoneNum').value.trim();if(!ph){alert('اكتب رقمك');return}alert('تم ارسال كود لـ '+ph+' - الكود هو 1234 للتجربة');document.getElementById('codeBox').style.display='block'}
-function verifyCode(){var c=document.getElementById('phoneCode').value.trim();var ph=document.getElementById('phoneNum').value.trim();if(c!=='1234'){alert('الكود غلط - جرب 1234');return}doLogin('مستخدم '+ph,'Phone - '+ph)}
-function loginEmail(){var em=document.getElementById('emailAddr').value.trim();var ps=document.getElementById('emailPass').value.trim();if(!em){alert('اكتب بريدك');return}if(!ps){alert('اكتب كلمة السر');return}var name=em.split('@')[0];doLogin(n
+<div style="display:flex;gap:8px;margin-top:14px"><button style="flex:1;padding:11px;border-radius:20px;background:#FFD700;color:#000;border:none;font-weight:900" onclick="alert('طلبت مايك ✅')">🎤 اطلب مايك</button><button style="flex:1;padding:11px;border-radius:20px;background:#1E0F33;color:#fff;border:1px solid #FFD700" onclick="openGifts()">🎁 هدية</button><button style="flex:1;padding:11px;border-radius:20px;background:#1E0F33;color:#fff;border:1
