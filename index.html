@@ -3,142 +3,71 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>وطن شات - WATAN CHAT</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#ff7a00">
-<link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/1946/1946436.png">
-<title>وطن شات 🇸🇾</title>
+<link rel="icon" href="https://cdn-icons-png.flaticon.com/512/1946/1946436.png">
 <style>
-*{box-sizing:border-box;font-family:system-ui, Tahoma}
-body{margin:0;transition:.3s}
-body[data-theme="dark"]{background:#0f0f1a;color:#fff}
+*{box-sizing:border-box;font-family:system-ui,Tahoma}
+body{margin:0;background:#0f0f1a;color:#fff}
 body[data-theme="light"]{background:#f2f2f2;color:#111}
-body[data-theme="color"]{background:linear-gradient(180deg,#ff7a00,#ff2d55,#7b2ff7);color:#fff}
-header{padding:14px;text-align:center;font-weight:900;font-size:22px;position:sticky;top:0;z-index:10}
-body[data-theme="dark"] header{background:linear-gradient(90deg,#ff7a00,#ff2d55)}
-body[data-theme="light"] header{background:#fff;color:#ff2d55;box-shadow:0 2px 10px #0002}
-body[data-theme="color"] header{background:#111}
-.card{max-width:480px;margin:12px auto;padding:14px;border-radius:16px}
-body[data-theme="dark"] .card{background:#1c1c2e}
-body[data-theme="light"] .card{background:#fff;box-shadow:0 5px 20px #0002}
-body[data-theme="color"] .card{background:#ffffffee;color:#111}
-input,select,button{width:100%;padding:12px;margin:7px 0;border-radius:12px;border:0;font-size:15px}
-input,select{background:#2a2a40;color:#fff}
-body[data-theme="light"] input,body[data-theme="light"] select{background:#eee;color:#111}
-body[data-theme="color"] input,body[data-theme="color"] select{background:#eee;color:#111}
-.btn{background:#ff7a00;color:#fff;font-weight:900;cursor:pointer}
-.btn2{background:#2a2a40;color:#fff;font-weight:700;cursor:pointer}
-body[data-theme="light"] .btn2{background:#ddd;color:#111}
-body[data-theme="color"] .btn2{background:#111;color:#fff}
-#rooms{display:flex;gap:8px;overflow:auto;padding:4px}
-.room{padding:9px 15px;border-radius:20px;white-space:nowrap;cursor:pointer;background:#2a2a40;font-size:14px}
-body[data-theme="light"] .room{background:#ddd;color:#111}
-body[data-theme="color"] .room{background:#fff;color:#111}
-.room.active{background:#ff7a00!important;color:#fff!important}
-#chat{height:52vh;overflow:auto;padding:6px}
-.msg{margin:8px 0;padding:10px 12px;border-radius:14px;max-width:88%;line-height:1.5}
-body[data-theme="dark"] .msg{background:#23233a}
-body[data-theme="light"] .msg{background:#fff;box-shadow:0 2px 8px #0001}
-body[data-theme="color"] .msg{background:#fff;color:#111}
-.msg.me{margin-right:auto;background:#ff7a00!important;color:#fff!important}
-.msg b{color:#ffb347}
-.msg small{opacity:.6;font-size:11px}
-#sendBox{display:flex;gap:8px}
-#sendBox input{flex:1}
-#sendBox button{width:85px}
-nav{position:fixed;bottom:0;right:0;left:0;display:flex;max-width:480px;margin:auto;z-index:20}
-nav button{border-radius:0;padding:14px 0;margin:0;background:#111;color:#aaa;font-size:13px}
-nav button.active{background:#ff7a00;color:#fff}
-.page{display:none;padding-bottom:70px}
+body[data-theme="light"] select,body[data-theme="light"] input,body[data-theme="light"] textarea{background:#eee;color:#111}
+header{background:linear-gradient(90deg,#ff7a00,#ff2d55,#8b2ff7);color:#fff;text-align:center;font-weight:900;font-size:22px;position:sticky;top:0;z-index:10;padding:14px}
+header span{font-size:13px;opacity:.8}
+.page{display:none;padding:14px;max-width:480px;margin:auto}
 .page.active{display:block}
-.avatar{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,#ff7a00,#ff2d55);display:flex;align-items:center;justify-content:center;font-size:36px;margin:auto}
-.emojiRow{display:flex;gap:6px;overflow:auto}
-.emojiRow button{width:45px;font-size:20px;padding:6px}
-.badge{display:inline-block;background:#22c55e;color:#fff;padding:3px 10px;border-radius:20px;font-size:12px}
-.center{text-align:center}
+.card{background:#1c1c2e;padding:14px;border-radius:16px;margin-bottom:12px}
+body[data-theme="light"] .card{background:#fff;box-shadow:0 5px 20px #0002}
+input,select,textarea{width:100%;padding:12px;margin:6px 0;border-radius:12px;border:0;font-size:15px;background:#2a2a40;color:#fff}
+button{width:100%;padding:12px;margin:6px 0;border-radius:12px;border:0;font-size:15px;background:#ff7a00;color:#fff;font-weight:700;cursor:pointer}
+.btn2{background:#2a2a40}
+.msg{background:#2a2a40;padding:10px 12px;border-radius:14px;max-width:88%;line-height:1.5;margin:6px 0}
+.msg.me{background:#ff7a00!important;color:#fff!important;margin-left:auto}
+.bottom{position:fixed;bottom:0;right:0;left:0;display:flex;max-width:480px;margin:auto;z-index:20;background:#111;padding-bottom:env(safe-area-inset-bottom)}
+.bottom button{background:#111;color:#aaa;font-size:13px;margin:0;padding:10px 4px;border-radius:0}
+.bottom button.active{background:#ff7a00;color:#fff}
+nav{display:flex;gap:8px;overflow-x:auto}
+nav button{white-space:nowrap}
+.profile{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,#ff7a00,#ff2d55);display:flex;align-items:center;justify-content:center;font-size:30px;margin:auto}
+.badge{background:#22c55e;color:#fff;padding:3px 10px;border-radius:20px;font-size:12px}
 </style>
 </head>
 <body data-theme="dark">
-<header>🇸🇾 وطن شات <span style="font-size:13px;opacity:.8">WATAN CHAT</span></header>
 
+<header>وطن شات ❤️<br><span>WATAN CHAT</span></header>
+
+<!-- الدخول -->
 <div id="loginPage" class="page active">
-<div class="card center">
-<div class="avatar">🇸🇾</div>
-<h2>أهلا فيك بوطن شات ❤️</h2>
-<p style="opacity:.7">شات سوري، غرف، رفقات، ووكالات قريباً</p>
-<input id="nameInput" placeholder="اكتب اسمك...">
-<input id="cityInput" placeholder="من وين انت؟ مثال: حلب">
-<button class="btn" onclick="enterChat()">فوت على الشات 🚀</button>
-</div>
+  <div class="card">
+    <h2>أهلاً فيك 🇸🇾</h2>
+    <p style="opacity:.8">شات سوري، دردشات، رومات ووكالات للشباب</p>
+    <input id="loginName" placeholder="اسمك ...">
+    <select id="loginCity">
+      <option>الحسكة</option><option>القامشلي</option><option>دمشق</option><option>حلب</option><option>حمص</option><option>حماة</option><option>اللاذقية</option><option>طرطوس</option><option>دير الزور</option><option>الرقة</option><option>ادلب</option><option>درعا</option><option>السويداء</option>
+    </select>
+    <button onclick="enterChat()">فوت على الشات 🚀</button>
+  </div>
 </div>
 
+<!-- الشات -->
 <div id="chatPage" class="page">
-<div class="card">
-<div style="display:flex;justify-content:space-between;align-items:center"><b id="helloName">أهلا</b><span class="badge">🟢 متصل الآن: 1</span></div>
-<div id="rooms"></div>
-<div id="chat"></div>
-<div class="emojiRow">
-<button onclick="addEmoji('❤️')">❤️</button><button onclick="addEmoji('😂')">😂</button><button onclick="addEmoji('🔥')">🔥</button><button onclick="addEmoji('🇸🇾')">🇸🇾</button><button onclick="addEmoji('😍')">😍</button><button onclick="addEmoji('👏')">👏</button>
-</div>
-<div id="sendBox"><input id="msgInput" placeholder="اكتب رسالتك..."><button class="btn" onclick="sendMsg()">إرسال</button></div>
-</div>
+  <div style="display:flex;justify-content:space-between;align-items:center"><b id="helloName">أهلاً</b><span class="badge">● متصل الآن</span></div>
+  <div id="msgs"></div>
+  <div style="display:flex;gap:6px;margin-top:10px">
+    <button onclick="addEmoji('❤️')" style="width:auto">❤️</button>
+    <button onclick="addEmoji('😂')" style="width:auto">😂</button>
+    <button onclick="addEmoji('🔥')" style="width:auto">🔥</button>
+    <button onclick="addEmoji('🇸🇾')" style="width:auto">🇸🇾</button>
+  </div>
+  <div style="display:flex;gap:6px">
+    <input id="msgInput" placeholder="اكتب رسالتك ...">
+    <button onclick="sendMsg()" style="width:90px">إرسال</button>
+  </div>
+  <div style="padding-bottom:70px"></div>
 </div>
 
+<!-- الغرف -->
 <div id="roomsPage" class="page">
-<div class="card center"><h3>🏠 كل الغرف</h3><p style="opacity:.7">اختار غرفة وفوت احكي</p><div id="roomsList"></div></div>
-</div>
-
-<div id="profilePage" class="page">
-<div class="card center">
-<div class="avatar" id="profileAvatar">🙂</div>
-<h3 id="profileName">--</h3>
-<p id="profileCity" style="opacity:.7">--</p>
-<input id="statusInput" placeholder="حالتك... مثال: مشتاق للشام ❤️">
-<button class="btn" onclick="saveStatus()">حفظ الحالة</button>
-<p id="myStatus" style="background:#ff7a0022;padding:10px;border-radius:10px"></p>
-<button class="btn2" onclick="logout()">تسجيل خروج</button>
-</div>
-</div>
-
-<div id="agencyPage" class="page">
-<div class="card center">
-<h2>🏢 نظام الوكالات</h2>
-<p style="font-size:40px">🚧</p>
-<p>هاد القسم رح نكملو آخر شي متل ما اتفقنا</p>
-<p style="opacity:.7">وكالات، وكلاء، نقاط، وشحن... قريباً 🔥</p>
-<div style="background:#ff7a0022;padding:12px;border-radius:12px">الوكالات جاية... خليك جاهز</div>
-</div>
-</div>
-
-<div id="settingsPage" class="page">
-<div class="card">
-<h3 class="center">⚙️ الإعدادات</h3>
-<label>🎨 لون التطبيق</label>
-<button class="btn2" onclick="setTheme('dark')">🌙 غامق فخم</button>
-<button class="btn2" onclick="setTheme('light')">☀️ فاتح نضيف</button>
-<button class="btn2" onclick="setTheme('color')">🌈 ملون حماسي</button>
-<label style="margin-top:12px;display:block">✏️ غير اسمك</label>
-<input id="newName" placeholder="اسم جديد...">
-<button class="btn" onclick="changeName()">حفظ الاسم الجديد</button>
-<p class="center" style="opacity:.6;font-size:12px">وطن شات - صنع بحب في سوريا 🇸🇾<br>الإصدار 2.0</p>
-</div>
-</div>
-
-<nav id="bottomNav" style="display:none">
-<button id="nav-chat" class="active" onclick="showPage('chatPage')">💬<br>الشات</button>
-<button onclick="showPage('roomsPage')">🏠<br>الغرف</button>
-<button onclick="showPage('profilePage')">👤<br>بروفايلي</button>
-<button onclick="showPage('agencyPage')">🏢<br>الوكالات</button>
-<button onclick="showPage('settingsPage')">⚙️<br>إعدادات</button>
-</nav>
-
-<script>
-let myName=localStorage.getItem('watan_name')||'';
-let myCity=localStorage.getItem('watan_city')||'';
-let myStatus=localStorage.getItem('watan_status')||'مشتاق للوطن ❤️';
-let currentRoom='العام';
-let rooms=['العام','سوريا 🇸🇾','حب ❤️','أغاني 🎵','ضحك 😂','أخبار 📰'];
-let messages=JSON.parse(localStorage.getItem('watan_msgs')||'[]');
-function setTheme(t){document.body.setAttribute('data-theme',t);localStorage.setItem('watan_theme',t)}
-setTheme(localStorage.getItem('watan_theme')||'dark');
-function showPage(id){
-document.querySelectorAll('.page').forEach(p=>p.classList
+  <h3>🏠 الغرف</h3>
+  <p style="opacity:.7">اختار غرفة وفوت دردش مع ولاد بلدك</p>
+  <div
