@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة الـ Owner</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#0a0a12;color:#fff;padding:15px}
+h1{text-align:center;color:#FFD700}
+.tabs{display:flex;gap:8px;margin:15px 0}
+.tab{flex:1;padding:12px;text-align:center;background:#1a1a2e;border-radius:12px;cursor:pointer;border:1px solid #333}
+.tab.active{background:#FFD700;color:#000;font-weight:bold}
+.card{background:#1a1a2e;border-radius:20px;padding:18px;margin-bottom:12px;border:1px solid #333;display:none}
+.card.show{display:block}
+input,select{width:100%;padding:13px;border-radius:12px;border:none;background:#0f0f1e;color:#fff;margin:7px 0}
+button{width:100%;padding:14px;border:none;border-radius:12px;background:linear-gradient(45deg,#FFD700,#FF6B00);color:#000;font-weight:bold;margin-top:10px;cursor:pointer}
+.item{background:#222244;border:2px solid #FFD700;border-radius:14px;padding:12px;margin-top:10px}
+.frame{border:3px solid #FFD700;border-radius:50%;width:60px;height:60px;display:flex;align-items:center;justify-content:center;font-size:25px;background:#000}
+</style>
+</head>
+<body>
+<h1>👑 لوحة الـ Owner</h1>
+<p style="text-align:center;color:#aaa">بتتحكم بكل التطبيق</p>
+
+<div class="tabs">
+<div class="tab active" onclick="showTab(0,this)">تعيين 🔥</div>
+<div class="tab" onclick="showTab(1,this)">تفعيل ادمن</div>
+<div class="tab" onclick="showTab(2,this)">المعينين</div>
+</div>
+
+<div class="card show">
+<h3>🔥 تعيين ب ID مميز + شارة + إطار</h3>
+<input id="userId" placeholder="ID الشخص العادي">
+<input id="specialId" placeholder="ID المميز - مثال: 777">
+<select id="role">
+<option value="admin">ادمن</option>
+<option value="superadmin">سوبر ادمن</option>
+<option value="shipping">وكيل شحن 🪙</option>
+<option value="host">وكيل مضيفين 👥</option>
+</select>
+<button onclick="appoint()">تعيين 🔥</button>
+<p id="msg" style="color:#00FF88;margin-top:10px"></p>
+</div>
+
+<div class="card">
+<h3>🛡️ تفعيل ادمن</h3>
+<p style="color:#aaa;font-size:13px">الادمن بيقدر يرسل VIP لـ 4 أشخاص بس</p>
+<input id="adminId" placeholder="ID الادمن">
+<input id="adminName" placeholder="اسم الادمن">
+<button onclick="activateAdmin()">تفعيل ادمن ✅</button>
+<p id="msg2" style="color:#00FF88;margin-top:10px"></p>
+</div>
+
+<div class="card">
+<h3>📋 كل المعينين</h3>
+<div id="list"></div>
+</div>
+
+<script>
+function showTab(i,el){
+  document.querySelectorAll('.card').forEach(c=>c.classList.remove('show'));
+  document.querySelectorAll('.card')[i].classList.add('show');
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+}
+function getUsers(){ return JSON.parse(localStorage.getItem('watan_appointed')||'{}'); }
+function appoint(){
+  let oldId=document.getElementById('userId').value.trim();
+  let special=document.getElementById('specialId').value.trim();
+  let role=document.getElementById('role').value;
+  if(!oldId || !special){ alert('حط ID الشخص + ID المميز'); return; }
+  let u=getUsers();
+  let badge = role=='admin' ? '🛡️ ادمن' : role=='superadmin' ? '👑 سوبر ادمن' : role=='shipping' ? '🪙 وكيل شحن' : '👥 وكيل مضيفين';
+  u[oldId]={specialId:special, role:role, badge:badge, frame:'gold', vipLeft: (role=='admin'?4:999)};
+  localStorage.setItem('watan_appointed', JSON.stringify(u));
+  document.getElementById('msg').innerText='تم! وصلو: ID مميز '+special+' + شارة '+badge+' + إطار ذهبي 🔥';
+  showList();
+}
+function activateAdmin(){
+  let id=document.getElementById('adminId').value.trim();
+  let name=document.getElementById('adminName').value.trim();
+  if(!id) return alert('حط ID');
+  let u=getUsers();
+  u[id]={specialId:id, role:'admin', badge:'🛡️ ادمن', frame:'gold', name:name, vipLeft:4};
+  localStorage.setItem('watan_appointed', JSON.stringify(u));
+  document.getElementById('msg2').innerText='تم تفعيل ادمن '+name+' - بيقدر يرسل VIP لـ 4 أشخاص بس ✅';
+  showList();
+}
+function showList(){
+  let u=getUsers();
+  let html='';
+  for(let id in u){
+    html+='<div class="item"><div style="display:flex;gap:10px;align-items:center"><div class="frame">👑</div><div><b>'+u[id].badge+'</b><br>ID العادي: '+id+' | ID المميز: <b style="color:#FFD700">'+u[id].specialId+'</b><br>🖼️ إطار ذهبي | ⭐ شارة<br>VIP متبقي: '+u[id].vipLeft+'</div></div></div>';
+  }
+  document.getElementById('list').innerHTML=html||'لا يوجد معينين بعد';
+}
+showList();
+</script>
+</body>
+</html>
