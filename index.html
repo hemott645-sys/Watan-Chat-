@@ -1,29 +1,85 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>وطن شات - Watan Chat</title>
-<style>*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui}body{background:#0f0f1a;color:#fff;padding-bottom:90px}
-.top{padding:14px;display:flex;justify-content:space-between;align-items:center;background:#171725}.top b{font-size:20px}.top b span{color:#ff2d55}.top button{background:#FFD700;border:0;padding:8px 14px;border-radius:12px;font-weight:900}
-.hero{padding:24px;text-align:center;background:linear-gradient(180deg,#ff2d55,#7a0a2a);border-radius:0 0 25px 25px}.hero h1{font-size:28px}.hero p{color:#ffd9e0;margin-top:6px}
-.search{margin:14px;background:#1e1e2e;padding:12px;border-radius:14px;display:flex;gap:8px}.search input{flex:1;background:#111;border:1px solid #333;color:#fff;padding:11px;border-radius:10px}.search button{background:#ff2d55;color:#fff;border:0;padding:11px 16px;border-radius:10px;font-weight:900}
-.sec{padding:0 14px;margin-top:14px;display:flex;justify-content:space-between;align-items:center}.sec a{color:#FFD700;font-size:13px;text-decoration:none}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}.room{background:#1e1e2e;border-radius:16px;padding:14px;cursor:pointer;border:1px solid #2a2a3a}.room .ic{font-size:32px}.room b{display:block;margin-top:6px}.room small{color:#aaa}.live{color:#ff2d55;font-size:12px;font-weight:900}
-.card{background:#1e1e2e;margin:14px;border-radius:16px;padding:14px}.btn{width:100%;padding:13px;border:0;border-radius:14px;font-weight:900;font-size:16px;margin-top:10px}.btn1{background:#ff2d55;color:#fff}.btn2{background:#FFD700}
-.bottom{position:fixed;bottom:0;right:0;left:0;background:#171725;display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #333}.bottom div{text-align:center;font-size:12px;color:#aaa;cursor:pointer}.bottom .active{color:#ff2d55}
-</style></head>
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Watan Chat 🇸🇾</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}body{background:#0F1226;color:#fff;padding-bottom:80px}
+.top{position:fixed;top:0;right:0;left:0;background:#0A0C1E;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;z-index:99}
+.logo{color:#FF2D78;font-weight:900;font-size:19px}.coin{background:#FFD700;color:#000;padding:6px 12px;border-radius:20px;font-weight:bold;font-size:13px}
+.page{display:none;padding:70px 14px 14px;min-height:100vh}.page.active{display:block}
+.card{background:#1A1E3D;border-radius:16px;padding:16px;margin-top:12px}
+input,select{width:100%;padding:13px;border-radius:12px;border:none;background:#0F1226;color:#fff;margin:6px 0}
+.btn{width:100%;padding:14px;border:none;border-radius:12px;background:linear-gradient(45deg,#FF2D78,#FF6B00);color:#fff;font-weight:bold;margin-top:8px;font-size:16px}
+.btn-teal{background:linear-gradient(45deg,#00D4B5,#00A8FF)}.btn-gold{background:linear-gradient(45deg,#FFD700,#FF6B00);color:#000}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.item{background:#0F1226;border-radius:14px;padding:14px;text-align:center;cursor:pointer}
+.item img{width:100%;height:90px;object-fit:cover;border-radius:10px}.avatar{width:70px;height:70px;border-radius:50%;object-fit:cover;border:3px solid #FFD700}
+.mic-grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px}.mic{background:#0F1226;border-radius:14px;padding:14px 4px;text-align:center;font-size:22px}
+.chatbox{background:#0F1226;border-radius:14px;height:220px;overflow-y:auto;padding:12px;margin-top:10px}
+.msg{margin:6px 0}.gift-box{display:flex;gap:10px;overflow-x:auto;padding:10px 0}
+.bottom{position:fixed;bottom:0;right:0;left:0;background:#0A0C1E;display:flex;justify-content:space-around;padding:10px 0;z-index:99}
+.bottom div{text-align:center;font-size:11px;cursor:pointer;color:#8A8FB5}.bottom div.active{color:#FF2D78;font-weight:bold}.bottom span{font-size:22px;display:block}
+.row{display:flex;justify-content:space-between;align-items:center;background:#0F1226;padding:12px;border-radius:12px;margin-top:8px}
+.badge{background:#FF2D78;color:#fff;padding:3px 8px;border-radius:10px;font-size:11px}
+.gold{color:#FFD700}.pink{color:#FF2D78}.teal{color:#00D4B5}
+</style>
+</head>
 <body>
-<div class="top"><b>وطن <span>شات</span> 🇸🇾</b><button onclick="location.href='account.html'">👤 حسابي</button></div>
-<div class="hero"><h1>أهلا فيك بوطن شات ❤️</h1><p>دردش، غني، وتعرف على ناس من كل سوريا</p></div>
-<div class="search"><input placeholder="دور على غرفة..."><button>بحث 🔍</button></div>
-<div class="sec"><b>🔥 غرف حية الان</b><a href="#">الكل ←</a></div>
-<div class="grid">
-<div class="room" onclick="location.href='room.html?room=syria'"><div class="ic">🇸🇾</div><b>سوريا تجمعنا</b><small>1250 مستمع</small><div class="live">● LIVE</div></div>
-<div class="room" onclick="location.href='room.html?room=sham'"><div class="ic">🌙</div><b>سهرة شامية</b><small>840 مستمع</small><div class="live">● LIVE</div></div>
-<div class="room" onclick="location.href='room.html?room=halab'"><div class="ic">🏰</div><b>حلب الشهباء</b><small>620 مستمع</small><div class="live">● LIVE</div></div>
-<div class="room" onclick="location.href='room.html?room=latakia'"><div class="ic">🌊</div><b>ساحلنا</b><small>410 مستمع</small><div class="live">● LIVE</div></div>
+<div class="top"><div class="logo">👑 WATAN 🇸🇾</div><div class="coin" onclick="go('wallet')">🪙 12,500</div><div onclick="go('notifications')" style="font-size:22px">🔔<span style="font-size:10px;background:red;border-radius:50%;padding:2px 5px">3</span></div></div>
+
+<!-- 1 ترحيب --><div id="p-welcome" class="page active"><div style="text-align:center;padding-top:60px"><div style="font-size:80px">🇸🇾</div><h1 style="font-size:32px">وطن شات</h1><p style="color:#8A8FB5;margin:10px">صوتك، ناسك، وطنك ❤️</p><div class="card"><button class="btn" onclick="go('login')">دخول 🔥</button><button class="btn btn-teal" onclick="go('register')">انشاء حساب جديد ✨</button><p style="font-size:12px;color:#8A8FB5;margin-top:10px" onclick="go('home')">دخول كضيف 👁️</p></div></div></div>
+<!-- 2 دخول --><div id="p-login" class="page"><h2>دخول 🔥</h2><div class="card"><input placeholder="ID او رقم موبايل"><input type="password" placeholder="كلمة السر"><button class="btn" onclick="go('home')">دخول 👑</button><p onclick="go('forgot')" style="text-align:center;margin-top:10px;color:#00D4B5">نسيت كلمة السر؟</p><p onclick="go('register')" style="text-align:center;color:#FFD700">ما عندك حساب؟ سجل هلق</p></div></div>
+<!-- 3 تسجيل --><div id="p-register" class="page"><h2>انشاء حساب ✨</h2><div class="card"><input placeholder="اسمك"><input placeholder="رقم موبايل"><input type="password" placeholder="كلمة السر"><input type="password" placeholder="تأكيد كلمة السر"><button class="btn" onclick="go('interests')">التالي ➡️</button></div></div>
+<!-- 4 نسيت --><div id="p-forgot" class="page"><h2>نسيت كلمة السر 🔑</h2><div class="card"><input placeholder="رقم موبايل"><button class="btn" onclick="alert('تم ارسال كود ✅')">ارسال كود</button><button class="btn btn-teal" onclick="go('login')">رجوع</button></div></div>
+<!-- 5 اهتمامات --><div id="p-interests" class="page"><h2>شو بتحب؟ ❤️</h2><div class="card grid"><div class="item" onclick="this.style.background='#FF2D78'">🎤 غناء</div><div class="item" onclick="this.style.background='#FF2D78'">😂 ضحك</div><div class="item" onclick="this.style.background='#FF2D78'">❤️ حب</div><div class="item" onclick="this.style.background='#FF2D78'">🎮 ألعاب</div></div><button class="btn" onclick="go('home')">ابدأ 🔥</button></div></div>
+
+<!-- 6 رئيسية --><div id="p-home" class="page"><h2>أهلا فيك يا بطل 👑</h2><div class="card" style="background:linear-gradient(45deg,#FF2D78,#FF6B00)"><h3>🔥 غرفة اليوم</h3><p>غرفة سوريا 🇸🇾 - 1240 اونلاين</p><button class="btn" style="background:#fff;color:#000" onclick="go('room')">دخول الغرفة 🎤</button></div><h3 style="margin-top:14px">🏠 غرف مقترحة</h3><div class="grid"><div class="item" onclick="go('room')"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400"><b>غرفة الحب ❤️</b><p>980 👥</p></div><div class="item" onclick="go('room')"><img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=400"><b>غرفة الأغاني 🎤</b><p>856 👥</p></div><div class="item" onclick="go('room')"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400"><b>غرفة الضحك 😂</b><p>720 👥</p></div><div class="item" onclick="go('room')"><img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=400"><b>غرفة سوريا 🇸🇾</b><p>1240 👥</p></div></div></div>
+<!-- 7 غرف --><div id="p-rooms" class="page"><h2>🏠 كل الغرف</h2><input placeholder="🔍 ابحث عن غرفة..." oninput="alert('بحث...')"><div class="grid"><div class="item" onclick="go('room')"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400"><b>غرفة الحب</b></div><div class="item" onclick="go('room')"><img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=400"><b>غرفة وطن</b></div></div></div>
+<!-- 8 غرف حية --><div id="p-live" class="page"><h2>🔴 لايف هلق</h2><div class="card"><b>سارة - غرفة سوريا 🇸🇾</b><p>🔴 1240 مشاهد</p><button class="btn" onclick="go('room')">دخول</button></div><div class="card"><b>ليلى - غرفة الحب ❤️</b><p>🔴 980 مشاهد</p><button class="btn" onclick="go('room')">دخول</button></div></div>
+<!-- 9 بحث --><div id="p-search" class="page"><h2>🔍 بحث</h2><input placeholder="ابحث عن شخص او غرفة..."><div class="card"><div class="row"><span>سارة 👑</span><button style="padding:6px 12px;border-radius:20px;background:#FF2D78;color:#fff;border:none" onclick="go('profile')">عرض</button></div><div class="row"><span>أحمد 🎤</span><button style="padding:6px 12px;border-radius:20px;background:#FF2D78;color:#fff;border:none" onclick="go('profile')">عرض</button></div></div></div>
+<!-- 10 اصدقاء --><div id="p-friends" class="page"><h2>👥 اصدقائي</h2><div class="card"><div class="row"><span>🟢 سارة - اونلاين</span><button style="padding:6px 12px;border-radius:20px;background:#00D4B5;border:none" onclick="go('chat')">💬</button></div><div class="row"><span>⚫ أحمد - اوفلاين</span><button style="padding:6px 12px;border-radius:20px;background:#00D4B5;border:none" onclick="go('chat')">💬</button></div></div></div>
+<!-- 11 رسائل --><div id="p-messages" class="page"><h2>💬 رسائلي</h2><div class="card"><div class="row" onclick="go('chat')"><span>سارة: اهلا ❤️ <span class="badge">2</span></span><span>➡️</span></div><div class="row" onclick="go('chat')"><span>ليلى: وينك؟</span><span>➡️</span></div></div></div>
+
+<!-- 12 جوا الغرفة --><div id="p-room" class="page"><div style="text-align:center"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400" style="width:100%;height:140px;object-fit:cover;border-radius:16px"><h2>غرفة سوريا 🇸🇾</h2><p>Host: سارة 👑 | 1240 👥</p></div><h3 style="margin-top:12px">🎤 المايكات</h3><div class="mic-grid"><div class="mic">👑<br><small>سارة</small></div><div class="mic">🎤<br><small>أحمد</small></div><div class="mic">🎤<br><small>ليلى</small></div><div class="mic">➕<br><small>اطلع مايك</small></div><div class="mic">🔒</div><div class="mic">🔒</div><div class="mic">🔒</div><div class="mic">🔒</div></div><div class="card" style="text-align:center"><b>🎁 صندوق الهدايا</b><div class="gift-box"><div class="item" onclick="sendGift('🌹 وردة')">🌹<br>100 🪙</div><div class="item" onclick="sendGift('❤️ قلب')">❤️<br>500 🪙</div><div class="item" onclick="sendGift('👑 تاج')">👑<br>5000 🪙</div><div class="item" onclick="sendGift('🚗 سيارة')">🚗<br>10000 🪙</div><div class="item" onclick="go('giftshop')">➕ الكل</div></div></div><div class="chatbox" id="chatbox"><div class="msg"><b>سارة:</b> اهلا فيكن ❤️</div><div class="msg"><b>أحمد:</b> منورين 🔥</div></div><div style="display:flex;gap:8px;margin-top:8px"><input id="chatInput" placeholder="اكتب رسالة..."><button style="padding:12px 18px;border-radius:12px;background:#FF2D78;color:#fff;border:none;font-weight:bold" onclick="sendMsg()">ارسال</button></div></div>
+<!-- 13 مايكات --><div id="p-mics" class="page"><h2>🎤 المايكات</h2><div class="card"><p>مايك 1: سارة 👑 - عم تغني</p><p>مايك 2: أحمد - عم يحكي</p><button class="btn" onclick="alert('طلبت مايك ✅')">اطلب مايك 🎤</button></div></div>
+<!-- 14 شات الغرفة --><div id="p-roomchat" class="page"><h2>💬 شات الغرفة</h2><div class="chatbox"><div class="msg"><b>ليلى:</b> حلوة الغنية ❤️</div></div><input placeholder="اكتب..."><button class="btn" onclick="alert('تم الارسال ✅')">ارسال</button></div>
+<!-- 15 هدايا --><div id="p-gifts" class="page"><h2>🎁 صندوق الهدايا</h2><div class="card"><div class="grid3"><div class="item" onclick="sendGift('🌹')">🌹<br>وردة<br>100 🪙</div><div class="item" onclick="sendGift('❤️')">❤️<br>قلب<br>500 🪙</div><div class="item" onclick="sendGift('👑')">👑<br>تاج<br>5000 🪙</div><div class="item" onclick="sendGift('🚗')">🚗<br>سيارة<br>10000 🪙</div><div class="item" onclick="sendGift('🦁')">🦁<br>اسد<br>20000 🪙</div><div class="item" onclick="sendGift('🏰')">🏰<br>قصر<br>50000 🪙</div></div></div></div>
+<!-- 16 ترتيب --><div id="p-leaderboard" class="page"><h2>🏆 الترتيب</h2><div class="card"><div class="row"><span>🥇 سارة - 500K</span><span class="gold">👑</span></div><div class="row"><span>🥈 أحمد - 300K</span><span>⭐</span></div><div class="row"><span>🥉 ليلى - 200K</span><span>⭐</span></div></div></div>
+<!-- 17 معلومات غرفة --><div id="p-roominfo" class="page"><h2>ℹ️ معلومات الغرفة</h2><div class="card"><p>الاسم: غرفة سوريا 🇸🇾</p><p>ID: 888888</p><p>المضيف: سارة 👑</p><p>الاعضاء: 1240</p><button class="btn" onclick="alert('تمت المتابعة ✅')">متابعة الغرفة ❤️</button></div></div>
+
+<!-- 18 بروفايلي --><div id="p-profile" class="page"><div style="text-align:center"><img class="avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200"><h2>سارة 👑</h2><p>ID: 1001 | <span class="gold">VIP ⭐</span></p><p>🪙 12,500 | ❤️ 1,240 متابع</p><button class="btn" onclick="go('editprofile')">تعديل بروفايل ✏️</button></div><div class="card grid"><div class="item" onclick="go('myframes')">🖼️ اطاراتي</div><div class="item" onclick="go('mybadges')">🏅 شاراتي</div><div class="item" onclick="go('followers')">👥 متابعيني</div><div class="item" onclick="go('wallet')">🪙 محفظتي</div></div></div>
+<!-- 19 تعديل --><div id="p-editprofile" class="page"><h2>✏️ تعديل بروفايل</h2><div class="card"><input value="سارة"><input placeholder="نبذة عني..."><button class="btn" onclick="alert('تم الحفظ ✅')">حفظ ✅</button></div></div>
+<!-- 20 صورتي --><div id="p-myphoto" class="page"><h2>📸 صورتي</h2><div class="card" style="text-align:center"><img class="avatar" style="width:120px;height:120px" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200"><br><button class="btn" onclick="alert('اختر صورة 📸')">تغيير الصورة 📸</button></div></div>
+<!-- 21 اطاراتي --><div id="p-myframes" class="page"><h2>🖼️ اطاراتي</h2><div class="card grid"><div class="item">👑 ذهبي<br><span class="gold">مفعل ✅</span></div><div class="item">🛡️ ادمن</div><div class="item">⭐ VIP</div><div class="item">❤️ حب</div></div></div>
+<!-- 22 شاراتي --><div id="p-mybadges" class="page"><h2>🏅 شاراتي</h2><div class="card"><div class="row"><span>👑 تاج ذهبي</span><span>✅</span></div><div class="row"><span>⭐ VIP</span><span>✅</span></div><div class="row"><span>🎤 مغني</span><span>🔒</span></div></div></div>
+<!-- 23 متابعيني --><div id="p-followers" class="page"><h2>👥 متابعيني - 1240</h2><div class="card"><div class="row"><span>أحمد</span><span>متابعة ✅</span></div><div class="row"><span>ليلى</span><span>متابعة ✅</span></div></div></div>
+
+<!-- 24 محفظتي --><div id="p-wallet" class="page"><h2>🪙 محفظتي</h2><div class="card" style="text-align:center;background:linear-gradient(45deg,#FFD700,#FF6B00);color:#000"><h1>12,500 🪙</h1><p>رصيدك الحالي</p></div><button class="btn btn-gold" onclick="go('charge')">شحن كوينز 🪙</button><button class="btn" onclick="go('giftshop')">متجر الهدايا 🎁</button><div class="card"><h3>📋 آخر العمليات</h3><div class="row"><span>شحن 1000 🪙</span><span class="teal">+1000</span></div><div class="row"><span>هدية وردة 🌹</span><span class="pink">-100</span></div></div></div>
+<!-- 25 شحن --><div id="p-charge" class="page"><h2>🪙 شحن كوينز</h2><div class="card grid"><div class="item" onclick="buyCoins(100)">100 🪙<br>1$</div><div class="item" onclick="buyCoins(1000)">1000 🪙<br>5$</div><div class="item" onclick="buyCoins(10000)">10000 🪙<br>20$</div><div class="item" onclick="buyCoins(100000)">100K 🪙<br>100$</div></div><button class="btn" onclick="alert('تواصل مع وكيل الشحن 🪙')">شحن عبر وكيل 🪙</button></div>
+<!-- 26 متجر هدايا --><div id="p-giftshop" class="page"><h2>🎁 متجر الهدايا</h2><div class="card"><div class="grid3"><div class="item" onclick="sendGift('🌹')">🌹 وردة<br>100</div><div class="item" onclick="sendGift('❤️')">❤️ قلب<br>500</div><div class="item" onclick="sendGift('👑')">👑 تاج<br>5000</div></div></div></div>
+<!-- 27 متجر VIP --><div id="p-vipshop" class="page"><h2>⭐ متجر VIP</h2><div class="card"><h3>⭐ VIP شهر - 5000 🪙</h3><p>اطار ذهبي + شارة + دخول VIP</p><button class="btn btn-gold" onclick="alert('تم شراء VIP ✅')">شراء ⭐</button></div><div class="card"><h3>👑 VIP سنة - 50000 🪙</h3><button class="btn btn-gold" onclick="alert('تم شراء VIP سنة ✅')">شراء 👑</button></div></div>
+<!-- 28 سجل شحن --><div id="p-history" class="page"><h2>📋 سجل الشحن</h2><div class="card"><div class="row"><span>1000 🪙 - 5$</span><span>✅</span></div><div class="row"><span>10000 🪙 - 20$</span><span>✅</span></div></div></div>
+
+<!-- 29 اشعارات --><div id="p-notifications" class="page"><h2>🔔 اشعارات</h2><div class="card"><div class="row"><span>🎁 سارة بعتتلك وردة 🌹</span><span>هلق</span></div><div class="row"><span>👥 أحمد تابعك</span><span>من ساعة</span></div><div class="row"><span>⭐ صرت VIP</span><span>امبارح</span></div></div></div>
+<!-- 30 اعدادات --><div id="p-settings" class="page"><h2>⚙️ الاعدادات</h2><div class="card"><div class="row"><span>🔔 الاشعارات</span><span>✅</span></div><div class="row"><span>🌙 الوضع الليلي</span><span>✅</span></div><div class="row"><span>🔒 الخصوصية</span><span>➡️</span></div><button class="btn" onclick="go('support')">الدعم 🆘</button><button class="btn" style="background:#FF3B3B" onclick="go('welcome')">تسجيل خروج 🚪</button></div></div>
+<!-- 31 دعم --><div id="p-support" class="page"><h2>🆘 الدعم</h2><div class="card"><input placeholder="شو مشكلتك؟"><button class="btn" onclick="alert('تم ارسال رسالتك ✅')">ارسال 📩</button><p style="margin-top:10px;text-align:center">واتساب الدعم: تواصل معنا</p></div></div>
+<!-- 32 لوحة مسيطر --><div id="p-admin" class="page"><h2>👑 لوحة المسيطر</h2><div class="card"><p>لوحة المسيطر كاملة هون:</p><a href="control.html" style="color:#FFD700;font-weight:bold;font-size:18px">افتح لوحة التحكم 👑</a><button class="btn" onclick="window.location.href='control.html'">فتح لوحة المسيطر 🔥</button></div></div>
+<!-- 33 محادثة --><div id="p-chat" class="page"><h2>💬 سارة 👑</h2><div class="chatbox"><div class="msg"><b>سارة:</b> اهلا ❤️</div><div class="msg"><b>انت:</b> اهلا فيكي 🔥</div></div><div style="display:flex;gap:8px;margin-top:8px"><input placeholder="اكتب..."><button style="padding:12px 18px;border-radius:12px;background:#FF2D78;color:#fff;border:none" onclick="alert('تم الارسال ✅')">ارسال</button></div></div>
+
+<div class="bottom">
+<div onclick="go('home')" class="active"> <span>🏠</span>الرئيسية</div>
+<div onclick="go('rooms')"> <span>🏠</span>الغرف</div>
+<div onclick="go('room')"> <span>🎤</span>غرفة</div>
+<div onclick="go('gifts')"> <span>🎁</span>هدايا</div>
+<div onclick="go('profile')"> <span>👤</span>بروفايلي</div>
 </div>
-<div class="card"><b>⭐ وكالة وطن - وكالة رسمية</b><p style="color:#aaa;font-size:13px;margin-top:4px">افتح وكالتك الخاصة، او انضم لوكالة وطن</p>
-<button class="btn btn2" onclick="location.href='agency.html'">شوف الوكالات ⭐</button>
-<button class="btn btn1" onclick="location.href='agency.html'">+ اطلب فتح وكالة</button></div>
-<div class="bottom"><div class="active">🏠<br>الرئيسية</div><div onclick="location.href='room.html?room=syria'">🔥<br>الغرف</div><div onclick="location.href='agency.html'">⭐<br>الوكالات</div><div onclick="location.href='account.html'">👤<br>حسابي</div></div>
-</body></html>
+
+<script>
+function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));let el=document.getElementById('p-'+id);if(el)el.classList.add('active');else document.getElementById('p-home').classList.add('active');window.scrollTo(0,0);document.querySelectorAll('.bottom div').forEach(d=>d.classList.remove('active'));}
+function sendMsg(){let v=document.getElementById('chatInput').value;if(!v)return;document.getElementById('chatbox').innerHTML+='<div class="msg"><b>انت:</b> '+v+'</div>';document.getElementById('chatInput').value='';}
+function sendGift(g){alert('بعت '+g+' 🎁🔥');}
+function buyCoins(a){alert('بدك تشحن '+a+' 🪙؟ تواصل مع وكيل الشحن');}
+</script>
+</body>
+</html>
