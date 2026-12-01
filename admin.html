@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لوحة الاونر - وطن شات</title>
+<style>*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui}body{background:#0f0f1a;color:#fff;padding-bottom:90px}
+.top{padding:14px;background:#171725;display:flex;justify-content:space-between;align-items:center}.top button{background:#FFD700;border:0;padding:8px 14px;border-radius:12px;font-weight:900}
+.hero{padding:20px;text-align:center;background:linear-gradient(180deg,#FFD700,#ff8a00);color:#000}.hero h1{font-size:24px}
+.card{background:#1e1e2e;margin:14px;border-radius:16px;padding:14px}
+.btn{width:100%;padding:13px;border:0;border-radius:14px;font-weight:900;font-size:15px;margin-top:10px}.btn1{background:#FFD700}.btn2{background:#ff2d55;color:#fff}.btn3{background:#25D366;color:#fff}
+input,select{width:100%;padding:12px;border-radius:12px;border:1px solid #444;background:#111;color:#fff;margin-top:8px}
+.person{display:flex;gap:10px;align-items:center;background:#2a2a3a;padding:12px;border-radius:12px;margin-top:10px}.person .c{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px}
+.owner{background:#FFD700;color:#000}.super{background:#ff2d55}.admin{background:#7a5cff}.bd{background:#25D366}.mid{background:#00bcd4}
+.badge{font-size:11px;padding:3px 8px;border-radius:10px;font-weight:900;background:#fff;color:#000}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px}.stat{background:#1e1e2e;padding:14px;border-radius:14px;text-align:center}.stat b{font-size:22px;display:block}
+.bottom{position:fixed;bottom:0;right:0;left:0;background:#171725;display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #333}.bottom div{text-align:center;font-size:12px;color:#aaa;cursor:pointer}
+</style></head>
+<body>
+<div class="top"><b>👑 لوحة الاونر</b><button onclick="location.href='index.html'">➜ رجوع</button></div>
+<div class="hero"><h1>👑 مرحبا يا اونر - ID: 1</h1><p>انت المالك الرئيسي - بتتحكم بكل شي</p></div>
+<div class="stats">
+<div class="stat"><b id="cAgency">1</b><small>وكالة</small></div>
+<div class="stat"><b id="cReq">0</b><small>طلب وكالة</small></div>
+<div class="stat"><b id="cStaff">1</b><small>فريق الادارة</small></div>
+<div class="stat"><b>1250</b><small>مستخدم</small></div>
+</div>
+<div class="card"><b>➕ عيّن منصب جديد</b><p style="color:#aaa;font-size:13px">الاونر بس بيقدر يعيّن المناصب</p>
+<input id="staffId" placeholder="ايدي الشخص - مثلا: 2">
+<input id="staffName" placeholder="اسم الشخص">
+<select id="staffRole">
+<option value="مدير الشرق الأوسط 🌍">🌍 مدير الشرق الأوسط</option>
+<option value="سوبر ادمن 🛡️">🛡️ سوبر ادمن</option>
+<option value="ادمن 🔧">🔧 ادمن</option>
+<option value="بي دي 💼">💼 بي دي BD - جلب مضيفين</option>
+<option value="موديريتور 👀">👀 موديريتور - مراقب غرف</option>
+</select>
+<button class="btn btn1" onclick="addStaff()">تعيين ✅</button>
+</div>
+<div class="card"><b>👥 فريق الادارة</b><div id="staffList"></div></div>
+<div class="card"><b>📋 صلاحيات كل منصب</b>
+<p style="font-size:13px;line-height:1.9;color:#ccc">
+👑 <b>اونر ID:1:</b> كل شي - تعيين، حذف، قبول وكالات، حظر<br>
+🌍 <b>مدير الشرق الأوسط:</b> يدير كل سوريا + يعيّن سوبر ادمن<br>
+🛡️ <b>سوبر ادمن:</b> يقبل وكالات + يدير ادمن + يحظر<br>
+🔧 <b>ادمن:</b> يقبل غرف + يحظر مستخدم + يراقب شات<br>
+💼 <b>بي دي BD:</b> يجلب مضيفين ووكالات - بياخد عمولة<br>
+👀 <b>موديريتور:</b> بس يراقب الغرف ويبلغ
+</p></div>
+<div class="card"><b>⚡ اجراءات سريعة</b>
+<button class="btn btn3" onclick="location.href='agency.html'">مراجعة طلبات الوكالات ⭐</button>
+<button class="btn btn2" onclick="if(confirm('متأكد بدك تصفر الطلبات؟')){localStorage.removeItem('watan_agency_reqs');location.reload()}">مسح طلبات الوكالات</button>
+</div>
+<div class="bottom"><div onclick="location.href='index.html'">🏠<br>الرئيسية</div><div onclick="location.href='agency.html'">⭐<br>الوكالات</div><div onclick="location.href='account.html'">👤<br>حسابي</div></div>
+<script>
+if(!localStorage.getItem('watan_owner')){
+  localStorage.setItem('watan_owner','1');
+  localStorage.setItem('watan_name','الاونر 👑');
+  localStorage.setItem('watan_id','1');
+}
+let staff = JSON.parse(localStorage.getItem('watan_staff')||'[{"id":"1","name":"الاونر 👑","role":"اونر 👑"}]');
+function render(){
+  document.getElementById('staffList').innerHTML = staff.map((s,i)=>{
+    let cls = s.role.includes('اونر')?'owner': s.role.includes('الشرق')?'mid': s.role.includes('سوبر')?'super': s.role.includes('ادمن')?'admin':'bd';
+    return `<div class="person"><div class="c ${cls}">${s.name[0]}</div><div><b>${s.name}</b><br><small>ID: ${s.id} • <span class="badge">${s.role}</span></small></div>${i>0?`<button onclick="removeStaff(${i})" style="margin-right:auto;background:#ff2d55;color:#fff;border:0;padding:7px 10px;border-radius:10px">حذف ❌</button>`:''}</div>`
+  }).join('');
+  document.getElementById('cStaff').innerText = staff.length;
+  let reqs = JSON.parse(localStorage.getItem('watan_agency_reqs')||'[]');
+  document.getElementById('cReq').innerText = reqs.length;
+}
+function addStaff(){
+  let id=document.getElementById('staffId').value, n=document.getElementById('staffName').value, r=document.getElementById('staffRole').value;
+  if(!id||!n) return alert('عبي الايدي والاسم');
+  staff.push({id:id, name:n, role:r}); localStorage.setItem('watan_staff',JSON.stringify(staff));
+  alert('تم تعيين '+n+' كـ '+r+' ✅');
+  location.reload();
+}
+function removeStaff(i){ if(confirm('حذف هاد الشخص؟')){ staff.splice(i,1); localStorage.setItem('watan_staff',JSON.stringify(staff)); location.reload(); } }
+render();
+</script></body></html>
