@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لوحة السوبر ادمن - وطن شات</title>
+<style>*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui}body{background:#0f0f1a;color:#fff;padding:20px}
+.card{background:#1e1e2e;border-radius:16px;padding:16px;margin:14px 0}
+.btn{width:100%;padding:14px;border:0;border-radius:14px;font-weight:900;font-size:15px;margin-top:10px}.b1{background:#ff2d55;color:#fff}.b2{background:#FFD700}.b3{background:#25D366;color:#fff}.b4{background:#333;color:#fff}
+input,select{width:100%;padding:12px;border-radius:12px;border:1px solid #444;background:#111;color:#fff;margin-top:8px}
+.person{display:flex;gap:10px;align-items:center;background:#2a2a3a;padding:12px;border-radius:12px;margin-top:10px}
+.top{background:linear-gradient(180deg,#ff2d55,#ff6a00);padding:20px;border-radius:16px;text-align:center;color:#fff}
+.badge{font-size:11px;padding:3px 8px;border-radius:10px;background:#fff;color:#000;font-weight:900}
+.hide{display:none}
+</style></head>
+<body>
+
+<!-- شاشة الدخول بكلمة السر -->
+<div id="loginBox">
+<div class="top"><h1>🛡️ لوحة السوبر ادمن</h1><p>دخول خاص - بس اللي معو كلمة السر من الاونر</p></div>
+<div class="card">
+<b>🔐 دخول السوبر ادمن</b>
+<input id="loginId" placeholder="ايديك - مثلا: 2">
+<input id="loginPass" type="password" placeholder="كلمة السر اللي عطاك ياها الاونر">
+<button class="btn b1" onclick="login()">دخول 🛡️</button>
+<p style="color:#aaa;font-size:12px;margin-top:10px;text-align:center">اذا ما معك كلمة سر، اطلبها من الاونر 👑<br>الاونر بيعطيك ياها وقت التوظيف</p>
+</div>
+</div>
+
+<!-- لوحة السوبر ادمن -->
+<div id="panel" class="hide">
+<div class="top"><h1>🛡️ اهلا سوبر ادمن <span id="myName"></span></h1><p>ID: <span id="myId"></span> • صلاحياتك أعلى من الادمن ✅</p></div>
+
+<div class="card"><b>📊 احصائيات</b>
+<p style="line-height:2">⭐ طلبات وكالات: <b id="cReq">0</b><br>👥 عدد الادمن تحتك: <b id="cAdmin">0</b></p>
+<button class="btn b3" onclick="location.href='agency.html'">مراجعة طلبات الوكالات ⭐</button>
+</div>
+
+<div class="card"><b>➕ عيّن ادمن جديد تحتك</b><p style="color:#aaa;font-size:13px">السوبر ادمن بيقدر يعيّن ادمن وموديريتور وبي دي بس - ما بيقدر يعيّن سوبر ادمن تاني ولا اونر</p>
+<input id="newId" placeholder="ايدي الشخص">
+<input id="newName" placeholder="اسم الشخص">
+<select id="newRole">
+<option value="ادمن 🔧">🔧 ادمن - يراقب غرف + يحظر</option>
+<option value="موديريتور 👀">👀 موديريتور - مراقبة بس</option>
+<option value="بي دي 💼">💼 بي دي BD - جلب مضيفين</option>
+</select>
+<input id="newPass" placeholder="حطلو كلمة سر - مثلا: admin123">
+<button class="btn b2" onclick="hireAdmin()">توظيف ✅</button>
+</div>
+
+<div class="card"><b>👥 فريقك - الادمن اللي وظفتهم</b><div id="teamList"></div></div>
+
+<div class="card"><b>📋 صلاحياتك كسوبر ادمن</b>
+<p style="font-size:13px;line-height:1.9;color:#ccc">
+✅ تقبل وترفض طلبات الوكالات<br>
+✅ تعيّن ادمن + موديريتور + بي دي<br>
+✅ تحظر مستخدم عادي<br>
+✅ تشوف كل الطلبات<br>
+❌ ما بتعيّن سوبر ادمن تاني<br>
+❌ ما بتعيّن مدير الشرق الأوسط<br>
+❌ ما بتحذف الاونر ولا السوبر ادمن التاني
+</p>
+<button class="btn b4" onclick="logout()">تسجيل خروج 🚪</button>
+</div>
+</div>
+
+<script>
+let superList = JSON.parse(localStorage.getItem('watan_super')||'[]');
+let adminList = JSON.parse(localStorage.getItem('watan_admins')||'[]');
+function login(){
+  let id=document.getElementById('loginId').value;
+  let pass=document.getElementById('loginPass').value;
+  // اول سوبر ادمن بيعينو الاونر - الاونر بيعطيه هاي الكلمة
+  let found = superList.find(s=>s.id==id && s.pass==pass);
+  // كلمة سر تجريبية للتجربة - الاونر بيغيرها
+  if(!found && id=='2' && pass=='super123'){ found={id:'2',name:'سوبر ادمن تجريبي',pass:'super123'}; }
+  if(!found) return alert('❌ الايدي او كلمة السر غلط!\nاطلب كلمة السر من الاونر');
+  localStorage.setItem('watan_current_super',JSON.stringify(found));
+  showPanel(found);
+}
+function showPanel(u){
+  document.getElementById('loginBox').classList.add('hide');
+  document.getElementById('panel').classList.remove('hide');
+  document.getElementById('myName').innerText=u.name;
+  document.getElementById('myId').innerText=u.id;
+  renderTeam();
+}
+function hireAdmin(){
+  let id=document.getElementById('newId').value, n=document.getElementById('newName').value, r=document.getElementById('newRole').value, p=document.getElementById('newPass').value;
+  if(!id||!n||!p) return alert('عبي الايدي والاسم وكلمة السر');
+  adminList.push({id:id,name:n,role:r,pass:p,by:JSON.parse(localStorage.getItem('watan_current_super')).id});
+  localStorage.setItem('watan_admins',JSON.stringify(adminList));
+  alert('تم توظيف '+n+' كـ '+r+' ✅\nكلمة سرو: '+p+'\nابعتلو ياها');
+  location.reload();
+}
+function renderTeam(){
+  document.getElementById('cReq').innerText=(JSON.parse(localStorage.getItem('watan_agency_reqs')||'[]')).length;
+  document.getElementById('cAdmin').innerText=adminList.length;
+  document.getElementById('teamList').innerHTML = adminList.length? adminList.map((a,i)=>`<div class="person"><b>${a.name}</b><small> ID:${a.id} • <span class="badge">${a.role}</span> • سر: ${a.pass}</small><button onclick="delAdmin(${i})" style="margin-right:auto;background:#ff2d55;color:#fff;border:0;padding:7px;border-radius:10px">حذف</button></div>`).join('') : '<p style="color:#aaa">لسا ما وظفت حدا</p>';
+}
+function delAdmin(i){ if(confirm('حذف هاد الادمن؟')){ adminList.splice(i,1); localStorage.setItem('watan_admins',JSON.stringify(adminList)); location.reload(); } }
+function logout(){ localStorage.removeItem('watan_current_super'); location.reload(); }
+// اذا كان مسجل دخول من قبل
+let cur = localStorage.getItem('watan_current_super');
+if(cur) showPanel(JSON.parse(cur));
+</script></body></html>
