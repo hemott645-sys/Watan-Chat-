@@ -1,137 +1,31 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>وطن شات - WATAN CHAT</title>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-<style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
-body{background:#0b3d2e;color:#fff;max-width:480px;margin:auto;min-height:100vh}
-header{background:#07301f;border-bottom:2px solid #d4af37;padding:12px 15px;display:flex;align-items:center;justify-content:space-between}
-header h1{color:#d4af37;font-size:24px}
-header h1 span{font-size:12px;color:#fff;display:block}
-.avatar{width:50px;height:50px;border-radius:50%;border:2px solid #d4af37;object-fit:cover}
-.search{margin:15px;background:#234d3f;border-radius:25px;padding:10px 15px;display:flex;justify-content:space-between;color:#d4af37}
-.tabs{display:flex;gap:8px;padding:0 15px}
-.tabs button{flex:1;background:#d4af37;color:#000;border:none;padding:8px;border-radius:20px;font-weight:bold}
-.tabs button.off{background:#334d43;color:#fff}
-.rooms{padding:15px;display:flex;flex-direction:column;gap:12px}
-.room{background:#000;border:1px solid #d4af37;border-radius:12px;padding:12px;display:flex;align-items:center;justify-content:space-between;cursor:pointer}
-.room-right{display:flex;align-items:center;gap:10px}
-.icon{width:50px;height:50px;background:#0b3d2e;border:1px solid #d4af37;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px}
-.room b{font-size:18px}
-.room p{font-size:13px;color:#ccc}
-.room small{color:#d4af37;font-size:12px}
-.badge{background:#22c55e;color:#fff;padding:2px 8px;border-radius:12px;font-size:12px;font-weight:bold}
-.left{text-align:center;min-width:60px}
-.left .time{font-size:12px;color:#ddd}
-.bottom{position:fixed;bottom:0;left:0;right:0;max-width:480px;margin:auto;background:#07301f;border-top:2px solid #d4af37;display:flex;justify-content:space-around;padding:10px 0;color:#d4af37;font-weight:bold}
-#chatView{display:none;flex-direction:column;height:100vh;background:#0b3d2e}
-.chatHead{background:#07301f;border-bottom:2px solid #d4af37;padding:12px;display:flex;align-items:center;gap:10px}
-.chatHead button{background:#d4af37;border:none;padding:6px 12px;border-radius:10px;font-weight:bold}
-#messages{flex:1;overflow-y:auto;padding:15px;display:flex;flex-direction:column;gap:10px}
-.msg{background:#000;border:1px solid #333;padding:10px 12px;border-radius:12px;max-width:80%}
-.msg.me{background:#d4af37;color:#000;align-self:flex-start}
-.msg b{font-size:13px;display:block;margin-bottom:3px}
-.inputBar{display:flex;gap:8px;padding:10px;background:#07301f;border-top:2px solid #d4af37}
-.inputBar input{flex:1;padding:12px;border-radius:20px;border:none;outline:none}
-.inputBar button{background:#d4af37;border:none;padding:0 18px;border-radius:20px;font-weight:bold;font-size:18px}
-</style>
-</head>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>وطن شات</title>
+<style>*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui}body{background:#0f0f1a;color:#fff;padding-bottom:90px}
+.top{background:#171725;padding:14px;display:flex;gap:10px;align-items:center}.logo{font-weight:900;font-size:22px}.logo span{color:#ff2d55}
+.search{flex:1;background:#2a2a3a;padding:10px;border-radius:20px;color:#aaa;font-size:14px}
+.tabs{display:flex;gap:8px;padding:12px;overflow-x:auto}.tabs div{background:#1e1e2e;padding:8px 14px;border-radius:20px;white-space:nowrap}
+.tabs .active{background:#ff2d55}.section{padding:0 16px}.section h3{margin:10px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.card{background:#1e1e2e;border-radius:16px;overflow:hidden;cursor:pointer}
+.card-img{height:110px;display:flex;align-items:center;justify-content:center;font-size:45px}.card-info{padding:10px}.card-info p{font-size:12px;color:#aaa}
+.live{color:#ff2d55;font-size:12px;font-weight:800}
+.agency{background:#1e1e2e;border-radius:16px;padding:12px;display:flex;align-items:center;gap:10px;margin:14px 16px;cursor:pointer}
+.agency-img{width:50px;height:50px;background:#ff2d55;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px}
+.agency button{background:#ff2d55;border:0;color:#fff;padding:8px 16px;border-radius:20px;margin-right:auto}
+.bottom{position:fixed;bottom:0;right:0;left:0;background:#171725;display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #333}
+.bottom div{text-align:center;font-size:12px;color:#aaa;cursor:pointer}.bottom .active{color:#ff2d55}
+</style></head>
 <body>
-
-<div id="homeView">
-<header>
-<img class="avatar" src="https://i.imgur.com/3GvwWk8.png" onerror="this.src='https://via.placeholder.com/50'">
-<h1>وطن شات<span>WATAN CHAT</span></h1>
-</header>
-<div class="search"><span>بحث عن محادثة...</span><span>🔍</span></div>
-<div class="tabs"><button>الدردشات</button><button>المجموعات</button><button class="off"></button></div>
-<div class="rooms" id="roomsList"></div>
-<div style="height:70px"></div>
-<div class="bottom"><span>الدردشات 💬</span><span>المكالمات</span><span>الحالات</span><span>الدردشات</span></div>
-</div>
-
-<div id="chatView">
-<div class="chatHead">
-<button onclick="goBack()">➜ رجوع</button>
-<div class="icon" id="chatIcon">💬</div>
-<div><b id="chatTitle">الغرفة العامة</b><br><small style="color:#22c55e">● متصل الآن - الكل بيشوف رسائلك</small></div>
-</div>
-<div id="messages"></div>
-<div class="inputBar">
-<input id="msgInput" placeholder="اكتب رسالتك هنا...">
-<button onclick="sendMsg()">➤</button>
-</div>
-</div>
-
-<script>
-const firebaseConfig = {
-  apiKey: "AIzaSyC7rUS7QsNTz3lvbo1B2eKCFCpvmprTIBg",
-  authDomain: "watan-chat-c60a4.firebaseapp.com",
-  projectId: "watan-chat-c60a4",
-  storageBucket: "watan-chat-c60a4.firebasestorage.app",
-  messagingSenderId: "475641995902",
-  appId: "1:475641995902:web:a58ab6098dcbdc746b6e2f",
-  databaseURL: "https://watan-chat-c60a4-default-rtdb.firebaseio.com"
-};
-firebase.initializeApp(firebaseConfig);
-const db = firebase.database();
-
-let rooms=[
-{id:"general",name:"الغرفة العامة",icon:"👥",last:"مرحباً بالجميع 👋 كيف الحال؟",online:"1.2k",time:"الآن"},
-{id:"syria",name:"غرفة سوريا",icon:"📍",last:"تمام الحمدلله، كيف وضع الطقس عندكم؟",online:"856",time:"10:34 م"},
-{id:"love",name:"غرفة الحب",icon:"❤️",last:"يسعد مساكن، نورتوا ❤️",online:"512",time:"9:12 م"},
-{id:"songs",name:"غرفة الأغاني",icon:"🎵",last:"عم يشغل عبد الحليم هلق 🎶",online:"1.1k",time:"أمس"},
-{id:"news",name:"غرفة الأخبار",icon:"📰",last:"أخبار اليوم: انخفاض درجات الحرارة",online:"743",time:"أمس"},
-{id:"games",name:"غرفة الألعاب",icon:"🎮",last:"مين جاهز جولة PUBG؟ 🔥",online:"320",time:"أمس"},
-];
-let currentRoom="general";
-let userName=localStorage.getItem("watan_name")||prompt("شو اسمك؟")||"ضيف";
-localStorage.setItem("watan_name",userName);
-let listener=null;
-
-function renderRooms(){
-document.getElementById("roomsList").innerHTML=rooms.map(r=>`
-<div class="room" onclick="openRoom('${r.id}')">
-<div class="room-right"><div class="icon">${r.icon}</div><div><b>${r.name}</b><p>${r.last}</p><small>● متصل ${r.online}</small></div></div>
-<div class="left"><div class="time">${r.time}</div><div class="badge">${r.online}</div></div>
-</div>`).join("");
-}
-function openRoom(id){
-currentRoom=id;
-let r=rooms.find(x=>x.id==id);
-document.getElementById("chatTitle").innerText=r.name;
-document.getElementById("chatIcon").innerText=r.icon;
-document.getElementById("homeView").style.display="none";
-document.getElementById("chatView").style.display="flex";
-if(listener) listener.off();
-listener=db.ref("rooms/"+currentRoom);
-listener.on("value", snap=>{
-let data=snap.val()||{};
-let msgs=Object.values(data);
-if(msgs.length==0) msgs=[{name:"وطن شات",text:"أهلا فيك بـ "+r.name+" ❤️"}];
-document.getElementById("messages").innerHTML=msgs.map(m=>`<div class="msg ${m.name==userName?'me':''}"><b>${m.name}</b>${m.text}</div>`).join("");
-let box=document.getElementById("messages"); box.scrollTop=box.scrollHeight;
-});
-}
-function goBack(){
-if(listener) listener.off();
-document.getElementById("homeView").style.display="block";
-document.getElementById("chatView").style.display="none";
-renderRooms();
-}
-function sendMsg(){
-let inp=document.getElementById("msgInput");
-if(!inp.value.trim())return;
-db.ref("rooms/"+currentRoom).push({name:userName,text:inp.value,time:Date.now()});
-let r=rooms.find(x=>x.id==currentRoom); r.last=inp.value; r.time="الآن";
-inp.value="";
-}
-document.getElementById("msgInput").addEventListener("keypress",e=>{if(e.key=="Enter")sendMsg()});
-renderRooms();
-</script>
-</body>
-</html>
+<div class="top"><div class="logo">وطن<span> شات</span></div><div class="search">🔍 ابحث عن غرفة...</div></div>
+<div class="tabs"><div class="active">الكل</div><div>🔥 غرف حية</div><div>🇸🇾 سوريا</div><div onclick="location.href='agency.html'">وكالات</div></div>
+<div class="section"><h3>🔴 غرف حية الآن</h3><div class="grid">
+<div class="card" onclick="location.href='room.html?room=syria'"><div class="card-img" style="background:#2a1a3a">🇸🇾</div><div class="card-info"><b>سوريا تجمعنا</b><p>أم الشام • 245 مشاهد</p><span class="live">● LIVE</span></div></div>
+<div class="card" onclick="location.href='room.html?room=sham'"><div class="card-img" style="background:#1a2a3a">🎤</div><div class="card-info"><b>سهرة شامية</b><p>أبو جود • 189 مشاهد</p><span class="live">● LIVE</span></div></div>
+<div class="card" onclick="location.href='room.html?room=tarab'"><div class="card-img" style="background:#3a2a1a">🎵</div><div class="card-info"><b>أغاني وطرب</b><p>نور • 120 مشاهد</p><span class="live">● LIVE</span></div></div>
+<div class="card" onclick="location.href='room.html?room=fun'"><div class="card-img" style="background:#1a3a2a">💬</div><div class="card-info"><b>دردشة وضحك</b><p>كريم • 98 مشاهد</p><span class="live">● LIVE</span></div></div>
+</div></div>
+<div class="section" style="padding-top:16px"><h3>⭐ وكالات مميزة</h3></div>
+<div class="agency" onclick="location.href='agency.html'"><div class="agency-img">W</div><div><b>وكالة وطن</b><p style="font-size:12px;color:#aaa">وكالة رسمية • 1200 عضو</p></div><button>انضم</button></div>
+<div class="bottom"><div class="active">🏠<br>الرئيسية</div><div onclick="location.href='room.html?room=syria'">🔥<br>الغرف</div><div onclick="location.href='room.html?room=syria'">💬<br>الرسائل</div><div onclick="location.href='account.html'">👤<br>حسابي</div></div>
+</body></html>
