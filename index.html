@@ -13,7 +13,6 @@ body{background:#12081F;color:#fff;padding-bottom:80px;overflow-x:hidden}
 .card{background:#1E0F33;border:1px solid #3A2060;border-radius:16px;padding:16px;margin-top:12px}
 .card-gold{background:linear-gradient(135deg,#2A1150,#4A1A7A);border:1px solid #FFD700;border-radius:16px;padding:20px;margin-top:12px;text-align:center}
 .btn{width:100%;padding:14px;border:none;border-radius:12px;background:linear-gradient(45deg,#FFD700,#FF9A00);color:#000;font-weight:900;margin-top:10px;font-size:16px;cursor:pointer}
-.btn:active{transform:scale(.97)}
 .btn2{width:100%;padding:13px;border:1px solid #FFD700;border-radius:12px;background:transparent;color:#FFD700;font-weight:900;margin-top:10px;cursor:pointer}
 input{width:100%;padding:13px;border-radius:12px;border:1px solid #3A2060;background:#12081F;color:#fff;margin-top:8px;-webkit-user-select:text;user-select:text}
 .tabs{display:flex;gap:8px;margin-top:12px;overflow-x:auto}
@@ -29,17 +28,37 @@ input{width:100%;padding:13px;border-radius:12px;border:1px solid #3A2060;backgr
 .mic{width:62px;height:62px;border-radius:50%;background:#1E0F33;border:2px solid #FFD700;display:flex;align-items:center;justify-content:center;font-size:24px;margin:auto}
 .gift-row{display:flex;gap:8px;overflow-x:auto;padding:10px 0}
 .gift{min-width:72px;background:#1E0F33;border:1px solid #3A2060;border-radius:12px;padding:10px;text-align:center;cursor:pointer}
-.chatbox{background:#0A0515;border:1px solid #3A2060;border-radius:12px;height:170px;overflow-y:auto;padding:12px;margin-top:10px}
+.chatbox{background:#0A0515;border:1px solid #3A2060;border-radius:12px;height:220px;overflow-y:auto;padding:12px;margin-top:10px}
 .bottom{position:fixed;bottom:0;right:0;left:0;background:#2A1150;display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #FFD700;z-index:100}
 .bottom div{text-align:center;font-size:11px;color:#A58FD0;cursor:pointer;flex:1}
 .bottom div.active{color:#FFD700;font-weight:900}
 .bottom span{font-size:22px;display:block}
 .gold{color:#FFD700}
+/* صندوق الهدايا */
+.room-input-bar{display:flex;gap:8px;margin-top:10px;align-items:center;position:sticky;bottom:70px;background:#12081F;padding:6px 0;z-index:50}
+.gift-box-btn{width:48px;height:48px;min-width:48px;border-radius:14px;background:linear-gradient(45deg,#FFD700,#FF9A00);display:flex;align-items:center;justify-content:center;font-size:24px;cursor:pointer;box-shadow:0 4px 15px rgba(255,215,0,.4);transition:.2s}
+.gift-box-btn:active{transform:scale(.9)}
+.gift-drawer{position:fixed;bottom:70px;right:0;left:0;background:#1E0F33;border-top:2px solid #FFD700;border-radius:22px 22px 0 0;padding:12px 12px 18px;z-index:200;transform:translateY(110%);transition:transform .3s ease;max-height:52vh;overflow-y:auto;box-shadow:0 -10px 40px rgba(0,0,0,.6)}
+.gift-drawer.open{transform:translateY(0)}
+.gift-drawer-head{display:flex;justify-content:space-between;align-items:center}
+.gift-cat{display:flex;gap:8px;overflow-x:auto;padding:12px 0}
+.gift-cat div{padding:8px 14px;border-radius:20px;background:#12081F;border:1px solid #3A2060;font-size:13px;white-space:nowrap;cursor:pointer}
+.gift-cat div.active{background:#FFD700;color:#000;font-weight:900}
+.gift-grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px}
+.gift-item{background:#12081F;border:1px solid #3A2060;border-radius:14px;padding:12px 6px;text-align:center;cursor:pointer}
+.gift-item:active{transform:scale(.95);border-color:#FFD700}
+.gift-item .emoji{font-size:28px}
+.gift-item .price{color:#FFD700;font-size:12px;font-weight:900;margin-top:4px}
+.gift-item .name{font-size:11px;color:#D9C6FF;margin-top:2px}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:190;display:none}
+.overlay.show{display:block}
+.send-to{display:flex;gap:8px;align-items:center;background:#12081F;border:1px solid #FFD700;border-radius:12px;padding:10px;margin-top:10px}
+.send-to img{width:36px;height:36px;border-radius:50%;object-fit:cover}
 </style>
 </head>
 <body>
 
-<div class="top"><b style="color:#FFD700;font-size:18px">👑 WATAN</b><div style="display:flex;gap:10px;align-items:center"><span>🔍</span><span onclick="go('wallet')" style="background:#FFD700;color:#000;padding:5px 12px;border-radius:20px;font-weight:900;font-size:13px">🪙 12,500</span></div></div>
+<div class="top"><b style="color:#FFD700;font-size:18px">👑 WATAN</b><div style="display:flex;gap:10px;align-items:center"><span>🔍</span><span onclick="go('wallet')" style="background:#FFD700;color:#000;padding:5px 12px;border-radius:20px;font-weight:900;font-size:13px">🪙 <span id="coins">12,500</span></span></div></div>
 
 <div id="p-home" class="page active">
 <div class="card-gold"><h1 style="color:#FFD700">حفلة نجوم وطن ✨</h1><p style="color:#D9C6FF;margin-top:6px">غرفة سوريا - 1,240 اونلاين</p><button class="btn" onclick="go('room')">دخول الغرفة 🎤</button></div>
@@ -50,27 +69,43 @@ input{width:100%;padding:13px;border-radius:12px;border:1px solid #3A2060;backgr
 <div class="rank" onclick="go('room')"><b class="gold" style="font-size:20px">3</b><img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=200"><div style="flex:1"><b>ليلى</b><br><small style="color:#A58FD0">🇸🇾 دمشق</small></div><b class="gold">⭐ 7K</b></div>
 <h3 style="margin-top:14px">🏠 الغرف الحية</h3>
 <div class="grid"><div class="room" onclick="go('room')"><img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=400"><div style="padding:10px"><b>غرفة سوريا 🇸🇾</b><br><small style="color:#A58FD0">سارة 👑 • 1240 👥</small></div></div><div class="room" onclick="go('room')"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400"><div style="padding:10px"><b>غرفة الحب ❤️</b><br><small style="color:#A58FD0">ليلى • 980 👥</small></div></div><div class="room" onclick="go('room')"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400"><div style="padding:10px"><b>غرفة الأغاني 🎤</b><br><small style="color:#A58FD0">أحمد • 856 👥</small></div></div><div class="room" onclick="go('room')"><img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=400"><div style="padding:10px"><b>غرفة الضحك 😂</b><br><small style="color:#A58FD0">سارة • 720 👥</small></div></div></div>
-<div class="card" style="text-align:center;background:linear-gradient(45deg,#FFD700,#FF9A00);color:#000"><b>🎁 ادعو اصدقائك واربح جوائز</b><p style="font-size:13px">Invite friends. Earn rewards.</p><button style="background:#000;color:#FFD700;padding:10px 24px;border:none;border-radius:20px;font-weight:900;margin-top:8px" onclick="alert('تم نسخ رابط الدعوة ✅')">دعوة</button></div>
 </div>
 
 <div id="p-room" class="page">
 <div class="card-gold"><div style="font-size:40px">🌙</div><h2>غرفة سوريا 🇸🇾</h2><p style="color:#D9C6FF">Host: سارة 👑 | ID: 1500258 | 1240 👥</p><div style="background:rgba(255,215,0,.15);border:1px solid #FFD700;border-radius:20px;padding:6px 14px;display:inline-block;margin-top:10px;font-size:12px">⭐ Vikas Seller got 35000 🪙</div></div>
-<div class="mic-grid"><div><div class="mic">👑</div><small>سارة</small></div><div><div class="mic">🎤</div><small>أحمد</small></div><div><div class="mic">🎤</div><small>ليلى</small></div><div><div class="mic">➕</div><small>فاضي</small></div><div><div class="mic" style="opacity:.4">🔒</div><small>مقفل</small></div><div><div class="mic" style="opacity:.4">🔒</div><small>مقفل</small></div><div><div class="mic" style="opacity:.4">🔒</div><small>مقفل</small></div><div><div class="mic" style="opacity:.4">🔒</div><small>مقفل</small></div></div>
-<div style="display:flex;gap:8px;margin-top:14px"><button style="flex:1;padding:11px;border-radius:20px;background:#FFD700;color:#000;border:none;font-weight:900" onclick="alert('طلبت مايك ✅')">🎤 اطلب مايك</button><button style="flex:1;padding:11px;border-radius:20px;background:#1E0F33;color:#fff;border:1px solid #FFD700" onclick="go('gifts')">🎁 هدية</button><button style="flex:1;padding:11px;border-radius:20px;background:#1E0F33;color:#fff;border:1px solid #FFD700" onclick="go('home')">خروج</button></div>
-<div class="card"><b class="gold">🎁 هدايا فخمة</b><div class="gift-row"><div class="gift" onclick="sendGift('🌹 وردة')">🌹<br><small>100</small></div><div class="gift" onclick="sendGift('❤️ قلب')">❤️<br><small>500</small></div><div class="gift" onclick="sendGift('👑 تاج')">👑<br><small>5000</small></div><div class="gift" onclick="sendGift('🦁 اسد')">🦁<br><small>20000</small></div><div class="gift" onclick="go('gifts')">➕</div></div></div>
-<div class="chatbox" id="chatbox"><div><b class="gold">سارة:</b> اهلا فيكن بغرفة سوريا ❤️</div><div style="margin-top:8px"><b>أحمد:</b> منورين 🔥</div></div>
-<div style="display:flex;gap:8px;margin-top:8px"><input id="chatInput" placeholder="اكتب رسالة..."><button style="padding:12px 20px;border-radius:12px;background:#FFD700;color:#000;border:none;font-weight:900" onclick="sendMsg()">ارسال</button></div>
+<div class="mic-grid"><div onclick="selectUser('سارة','https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200')"><div class="mic">👑</div><small>سارة</small></div><div onclick="selectUser('أحمد','https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200')"><div class="mic">🎤</div><small>أحمد</small></div><div onclick="selectUser('ليلى','https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=200')"><div class="mic">🎤</div><small>ليلى</small></div><div><div class="mic">➕</div><small>فاضي</small></div><div><div class="mic" style="opacity:.4">🔒</div><small>مقفل</small></div><div><div class="mic" style="opacity:.4">🔒</div><small>مقفل</small></div><div><div class="mic" style="opacity:.4">🔒</div><small>مقفل</small></div><div><div class="mic" style="opacity:.4">🔒</div><small>مقفل</small></div></div>
+<div style="display:flex;gap:8px;margin-top:14px"><button style="flex:1;padding:11px;border-radius:20px;background:#FFD700;color:#000;border:none;font-weight:900" onclick="alert('طلبت مايك ✅')">🎤 اطلب مايك</button><button style="flex:1;padding:11px;border-radius:20px;background:#1E0F33;color:#fff;border:1px solid #FFD700" onclick="openGifts()">🎁 هدية</button><button style="flex:1;padding:11px;border-radius:20px;background:#1E0F33;color:#fff;border:1px solid #FFD700" onclick="go('home')">خروج</button></div>
+<div class="chatbox" id="chatbox"><div><b class="gold">سارة:</b> اهلا فيكن بغرفة سوريا ❤️</div><div style="margin-top:8px"><b>أحمد:</b> منورين 🔥</div><div id="giftLog"></div></div>
+<!-- شريط الكتابة + صندوق الهدايا -->
+<div class="room-input-bar">
+<div class="gift-box-btn" id="giftBtn" onclick="openGifts()">🎁</div>
+<input id="chatInput" placeholder="اكتب رسالة..." onfocus="hideGifts()" onblur="showGiftBtn()">
+<button style="padding:12px 18px;border-radius:12px;background:#FFD700;color:#000;border:none;font-weight:900" onclick="sendMsg()">ارسال</button>
+</div>
 </div>
 
-<div id="p-gifts" class="page"><h2>🎁 الهدايا</h2><div class="tabs"><div class="tab active" onclick="setTab(this)">الكل</div><div class="tab" onclick="setTab(this)">فخامة</div><div class="tab" onclick="setTab(this)">رومانسية</div></div><div class="card"><div class="grid"><div class="room" style="text-align:center;padding:14px" onclick="sendGift('🌹 وردة')"><div style="font-size:40px">🌹</div><b>وردة</b><p class="gold">100 🪙</p></div><div class="room" style="text-align:center;padding:14px" onclick="sendGift('❤️ قلب')"><div style="font-size:40px">❤️</div><b>قلب</b><p class="gold">500 🪙</p></div><div class="room" style="text-align:center;padding:14px" onclick="sendGift('👑 تاج')"><div style="font-size:40px">👑</div><b>تاج ذهبي</b><p class="gold">5000 🪙</p></div><div class="room" style="text-align:center;padding:14px" onclick="sendGift('🦁 اسد')"><div style="font-size:40px">🦁</div><b>اسد ملكي</b><p class="gold">20000 🪙</p></div><div class="room" style="text-align:center;padding:14px" onclick="sendGift('🚗 سيارة')"><div style="font-size:40px">🚗</div><b>سيارة</b><p class="gold">10000 🪙</p></div><div class="room" style="text-align:center;padding:14px" onclick="sendGift('🏰 قصر')"><div style="font-size:40px">🏰</div><b>قصر</b><p class="gold">50000 🪙</p></div></div></div><button class="btn" onclick="go('room')">رجوع للغرفة 🎤</button></div>
+<div id="p-gifts" class="page"><h2>🎁 الهدايا</h2><div class="card"><p>اضغط على 🎁 تحت بالغرفة لتفتح صندوق الهدايا</p><button class="btn" onclick="go('room')">رجوع للغرفة 🎤</button></div></div>
+<div id="p-messages" class="page"><h2>💬 رسائلي</h2><div class="card"><div class="row"><span>سارة: اهلا ❤️</span><span>➡️</span></div><div class="row"><span>أحمد: وينك؟</span><span>➡️</span></div></div></div>
+<div id="p-profile" class="page"><div style="text-align:center;padding-top:20px"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200" style="width:90px;height:90px;border-radius:50%;border:3px solid #FFD700;object-fit:cover"><h2>سارة 👑</h2><p style="color:#A58FD0">ID: 1500258 | 🇸🇾 سوريا</p><p class="gold">⭐ VIP | 🪙 <span>12,500</span> | 👥 1240</p><button class="btn" onclick="alert('تعديل بروفايل ✅')">تعديل بروفايل ✏️</button><button class="btn2" onclick="go('wallet')">🪙 محفظتي</button></div></div>
+<div id="p-wallet" class="page"><h2>🪙 محفظتي</h2><div class="card" style="text-align:center;background:linear-gradient(45deg,#FFD700,#FF9A00);color:#000"><h1>12,500 🪙</h1><p>رصيدك الحالي</p></div><button class="btn" onclick="alert('تواصل مع وكيل الشحن 🪙')">شحن كوينز 🪙</button></div>
+<div id="p-settings" class="page"><h2>⚙️ الاعدادات</h2><div class="card"><div class="row"><span>🔔 الاشعارات</span><span>✅</span></div><div class="row"><span>🌙 الوضع الليلي</span><span>✅</span></div></div></div>
 
-<div id="p-messages" class="page"><h2>💬 رسائلي</h2><div class="card"><div class="row" onclick="alert('فتح محادثة سارة ❤️')"><span>سارة: اهلا ❤️</span><span>➡️</span></div><div class="row" onclick="alert('فتح محادثة أحمد')"><span>أحمد: وينك؟</span><span>➡️</span></div><div class="row" onclick="alert('فتح محادثة ليلى')"><span>ليلى: حلوة الغنية</span><span>➡️</span></div></div></div>
-
-<div id="p-profile" class="page"><div style="text-align:center;padding-top:20px"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200" style="width:90px;height:90px;border-radius:50%;border:3px solid #FFD700;object-fit:cover"><h2>سارة 👑</h2><p style="color:#A58FD0">ID: 1500258 | 🇸🇾 سوريا</p><p class="gold">⭐ VIP | 🪙 12,500 | 👥 1240</p><button class="btn" onclick="alert('تعديل بروفايل ✅')">تعديل بروفايل ✏️</button><button class="btn2" onclick="go('wallet')">🪙 محفظتي</button></div><div class="card"><div class="row"><span>🖼️ اطاراتي</span><span>➡️</span></div><div class="row"><span>🏅 شاراتي</span><span>➡️</span></div><div class="row" onclick="go('settings')"><span>⚙️ الاعدادات</span><span>➡️</span></div></div></div>
-
-<div id="p-wallet" class="page"><h2>🪙 محفظتي</h2><div class="card" style="text-align:center;background:linear-gradient(45deg,#FFD700,#FF9A00);color:#000"><h1>12,500 🪙</h1><p>رصيدك الحالي</p></div><button class="btn" onclick="alert('تواصل مع وكيل الشحن 🪙')">شحن كوينز 🪙</button><button class="btn2" onclick="go('gifts')">متجر الهدايا 🎁</button><div class="card"><h3>📋 العمليات</h3><div class="row"><span>شحن 1000 🪙</span><span style="color:#00D4B5">+1000</span></div><div class="row"><span>هدية وردة 🌹</span><span style="color:#FF2D78">-100</span></div></div></div>
-
-<div id="p-settings" class="page"><h2>⚙️ الاعدادات</h2><div class="card"><div class="row"><span>🔔 الاشعارات</span><span>✅</span></div><div class="row"><span>🌙 الوضع الليلي</span><span>✅</span></div><div class="row"><span>🔒 الخصوصية</span><span>➡️</span></div><button class="btn" onclick="alert('تم ارسال رسالتك ✅')">الدعم 🆘</button></div></div>
+<!-- صندوق الهدايا المنبثق -->
+<div class="overlay" id="giftOverlay" onclick="closeGifts()"></div>
+<div class="gift-drawer" id="giftDrawer">
+<div class="gift-drawer-head"><b style="font-size:17px">🎁 صندوق الهدايا</b><span style="display:flex;gap:10px;align-items:center"><span class="gold" style="font-weight:900">🪙 12,500</span><span onclick="closeGifts()" style="font-size:22px;padding:0 6px">✕</span></span></div>
+<div class="send-to" id="sendToBox"><img id="sendToImg" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200"><div><small style="color:#A58FD0">ارسال الى:</small><br><b id="sendToName">سارة 👑 - الهوست</b></div><span style="margin-right:auto;color:#FFD700;font-size:12px" onclick="alert('اختر شخص من المايكات 👆')">تغيير</span></div>
+<div class="gift-cat" id="giftCats">
+<div class="active" onclick="filterGifts('trend',this)">🔥 الرائجة</div>
+<div onclick="filterGifts('luck',this)">🍀 هدية الحظ</div>
+<div onclick="filterGifts('cp',this)">💞 السي بي CP</div>
+<div onclick="filterGifts('aristo',this)">👑 الستقراطية</div>
+<div onclick="filterGifts('love',this)">❤️ رومانسية</div>
+<div onclick="filterGifts('lux',this)">💎 فخامة</div>
+</div>
+<div class="gift-grid" id="giftGrid"></div>
+<div style="display:flex;gap:8px;margin-top:14px"><button style="flex:1;padding:12px;border-radius:12px;background:#1E0F33;color:#fff;border:1px solid #FFD700">العدد: 1</button><button style="flex:2;padding:12px;border-radius:12px;background:#FFD700;color:#000;border:none;font-weight:900" onclick="alert('اختر هدية اولاً 🎁')">ارسال الهدية 🎁</button></div>
+</div>
 
 <div class="bottom">
 <div onclick="go('home')" id="b-home" class="active"><span>🏠</span>الرئيسية</div>
@@ -81,11 +116,28 @@ input{width:100%;padding:13px;border-radius:12px;border:1px solid #3A2060;backgr
 </div>
 
 <script>
-function go(id){var pages=document.querySelectorAll('.page');for(var i=0;i<pages.length;i++){pages[i].classList.remove('active')}var el=document.getElementById('p-'+id);if(el){el.classList.add('active')}window.scrollTo(0,0);var btns=document.querySelectorAll('.bottom div');for(var j=0;j<btns.length;j++){btns[j].classList.remove('active')}var b=document.getElementById('b-'+id);if(b){b.classList.add('active')}}
+var giftsData={
+trend:[['🌹','وردة',100],['❤️','قلب',500],['🔥','نار',1000],['👑','تاج',5000],['🦁','اسد',20000],['🎤','مايك',800],['⭐','نجمة',300],['🍫','شوكولا',200]],
+luck:[['🍀','حظ',500],['🎰','سلوت',2000],['🎲','نرد',1000],['🧧','ظرف حظ',5000],['💰','كنز',10000],['🎁','صندوق حظ',3000],['🍾','شمبانيا',1500],['💎','الماس حظ',8000]],
+cp:[['💞','قلب CP',1000],['💍','خاتم',10000],['🌹','باقة CP',2000],['💑','عشاق',5000],['🏩','بيت حب',15000],['💘','سهم حب',800],['🦢','بجعة',3000],['🌙','قمرنا',2500]],
+aristo:[['👑','تاج ملكي',50000],['🏰','قصر',100000],['🚗','رولز رويس',80000],['✈️','طائرة',120000],['🦁','اسد ذهبي',60000],['💎','تاج الماس',90000],['👸','ملكة',70000],['🤴','ملك',70000]],
+love:[['❤️','قلب',500],['🌹','وردة',100],['💋','قبلة',800],['🧸','دبدوب',1200],['💐','باقة',2500],['🍫','شوكولا',200],['💌','رسالة حب',600],['🌷','توليب',300]],
+lux:[['🦁','اسد',20000],['👑','تاج',5000],['🏰','قصر',100000],['🚗','سيارة',10000],['💎','الماس',15000],['✈️','طائرة',120000],['🛥️','يخت',90000],['🏆','كأس',5000]]
+};
+var currentCat='trend';
+function renderGifts(){var g=giftsData[currentCat];var html='';for(var i=0;i<g.length;i++){html+='<div class="gift-item" onclick="sendGift(\''+g[i][0]+' '+g[i][1]+'\','+g[i][2]+')"><div class="emoji">'+g[i][0]+'</div><div class="name">'+g[i][1]+'</div><div class="price">'+g[i][2]+' 🪙</div></div>'}document.getElementById('giftGrid').innerHTML=html}
+function filterGifts(cat,el){currentCat=cat;var cats=document.querySelectorAll('#giftCats div');for(var i=0;i<cats.length;i++){cats[i].classList.remove('active')}el.classList.add('active');renderGifts()}
+function openGifts(){document.getElementById('giftDrawer').classList.add('open');document.getElementById('giftOverlay').classList.add('show');renderGifts()}
+function closeGifts(){document.getElementById('giftDrawer').classList.remove('open');document.getElementById('giftOverlay').classList.remove('show')}
+function hideGifts(){closeGifts();document.getElementById('giftBtn').style.opacity='0';document.getElementById('giftBtn').style.pointerEvents='none'}
+function showGiftBtn(){setTimeout(function(){document.getElementById('giftBtn').style.opacity='1';document.getElementById('giftBtn').style.pointerEvents='auto'},200)}
+function selectUser(name,img){document.getElementById('sendToName').innerText=name;document.getElementById('sendToImg').src=img}
+function go(id){var pages=document.querySelectorAll('.page');for(var i=0;i<pages.length;i++){pages[i].classList.remove('active')}var el=document.getElementById('p-'+id);if(el){el.classList.add('active')}window.scrollTo(0,0);closeGifts();var btns=document.querySelectorAll('.bottom div');for(var j=0;j<btns.length;j++){btns[j].classList.remove('active')}var b=document.getElementById('b-'+id);if(b){b.classList.add('active')}}
 function setTab(el){var tabs=el.parentElement.querySelectorAll('.tab');for(var i=0;i<tabs.length;i++){tabs[i].classList.remove('active')}el.classList.add('active')}
-function sendMsg(){var inp=document.getElementById('chatInput');var v=inp.value.trim();if(!v)return;document.getElementById('chatbox').innerHTML+='<div style="margin-top:8px"><b>انت:</b> '+v+'</div>';inp.value='';var cb=document.getElementById('chatbox');cb.scrollTop=cb.scrollHeight}
-function sendGift(g){alert('بعت '+g+' 🎁🔥')}
+function sendMsg(){var inp=document.getElementById('chatInput');var v=inp.value.trim();if(!v)return;document.getElementById('chatbox').innerHTML+='<div style="margin-top:8px"><b>انت:</b> '+v+'</div>';inp.value='';inp.blur();showGiftBtn();var cb=document.getElementById('chatbox');cb.scrollTop=cb.scrollHeight}
+function sendGift(g,price){document.getElementById('giftLog').innerHTML+='<div style="margin-top:10px;background:linear-gradient(45deg,#FFD700,#FF9A00);color:#000;padding:10px;border-radius:12px;text-align:center;font-weight:900">🎁 بعت '+g+' لـ '+document.getElementById('sendToName').innerText+' 🔥</div>';closeGifts();var cb=document.getElementById('chatbox');cb.scrollTop=cb.scrollHeight}
 document.addEventListener('contextmenu',function(e){e.preventDefault()});
+renderGifts();
 </script>
 </body>
 </html>
