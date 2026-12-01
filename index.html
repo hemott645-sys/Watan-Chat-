@@ -5,26 +5,33 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>وطن شات</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 body{background:#FFF6F8;overflow-x:hidden}
 .page{display:none}.page.active{display:block}
 .top{background:#fff;padding:12px;display:flex;justify-content:space-between;align-items:center}
 .logo{font-size:22px;font-weight:900;color:#FF2E7E}.logo span{color:#8B2DFF}
+.login{padding:30px 20px;text-align:center;background:linear-gradient(180deg,#FF2E7E,#8B2DFF);color:#fff;min-height:100vh}
+.login h1{font-size:36px;margin:20px 0 5px}.login p{opacity:.9}
+.card{background:#fff;color:#222;border-radius:22px;padding:18px;margin-top:25px;text-align:right}
+.card input{width:100%;padding:13px;border-radius:14px;border:1px solid #ddd;margin-top:8px;font-size:16px;-webkit-user-select:text;user-select:text}
+.avatars{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.avatars div{width:52px;height:52px;border-radius:50%;background:#f0f0f0;display:flex;align-items:center;justify-content:center;font-size:26px;border:3px solid transparent}
+.avatars div.sel{border-color:#FF2E7E;background:#FFE0EE}
+.bigbtn{width:100%;background:#FF2E7E;color:#fff;border:0;padding:15px;border-radius:16px;font-weight:900;font-size:17px;margin-top:16px}
 .banner{margin:14px;border-radius:20px;background:linear-gradient(120deg,#FF2E7E,#8B2DFF,#FF8A00);color:#fff;padding:18px}
 .banner button{background:#fff;color:#FF2E7E;border:0;padding:8px 16px;border-radius:20px;font-weight:900;margin-top:8px}
-.rooms{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}
+.rooms{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px;padding-bottom:90px}
 .room{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 4px 12px #0001}
 .room .img{height:100px;display:flex;align-items:center;justify-content:center;font-size:36px;color:#fff}
-.r1{background:linear-gradient(135deg,#FF2E7E,#FF8A00)}.r2{background:linear-gradient(135deg,#8B2DFF,#00C6FF)}
+.r1{background:linear-gradient(135deg,#FF2E7E,#FF8A00)}.r2{background:linear-gradient(135deg,#8B2DFF,#00C6FF)}.r3{background:linear-gradient(135deg,#00C6FF,#00E676)}
 .room-info{padding:10px}.join{width:100%;background:#FF2E7E;color:#fff;border:0;padding:9px;border-radius:12px;margin-top:8px;font-weight:900}
 .roomPage{background:linear-gradient(180deg,#2A0A3D,#12031F);color:#fff;min-height:100vh;padding:12px;padding-bottom:180px}
 .roomTop{display:flex;justify-content:space-between;align-items:center;background:#ffffff12;padding:10px;border-radius:14px}
 .close{background:#ffffff33;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px}
 .mics{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 8px;margin-top:22px}
-.seat{text-align:center}.circle{width:64px;height:64px;border-radius:50%;background:#ffffff1A;display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto;border:2px solid #ffffff33}
+.seat{text-align:center}.circle{width:64px;height:64px;border-radius:50%;background:#ffffff1A;display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto;border:2px solid #ffffff33;overflow:hidden}
 .seat.mine .circle{border-color:#FFD700;background:#FF2E7E55;box-shadow:0 0 15px #FF2E7E}
-.num{margin-top:6px;font-size:13px}
-.chatbox{background:#ffffff14;border-radius:12px;padding:10px;margin-top:18px;max-height:140px;overflow:auto;font-size:13px;line-height:1.8}
+.num{margin-top:6px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chatbox{background:#ffffff14;border-radius:12px;padding:10px;margin-top:18px;max-height:140px;overflow:auto;font-size:13px;line-height:1.9;text-align:right}
 .msg b{color:#FFD700}
 .gifts{display:flex;gap:8px;margin-top:12px}
 .gifts button{flex:1;background:#ffffff1A;color:#fff;border:1px solid #ffffff33;padding:10px 0;border-radius:12px;font-size:18px}
@@ -33,28 +40,35 @@ body{background:#FFF6F8;overflow-x:hidden}
 #rock{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);font-size:80px;display:none;z-index:99}
 #rock.fly{display:block;animation:fly 2s forwards}
 @keyframes fly{0%{opacity:0;transform:translate(-50%,0)}20%{opacity:1}100%{opacity:0;transform:translate(-50%,-500px) scale(1.4)}}
-#txt{position:fixed;top:35%;left:0;right:0;text-align:center;font-size:28px;font-weight:900;color:#FFD700;display:none;z-index:100}
+#txt{position:fixed;top:35%;left:0;right:0;text-align:center;font-size:28px;font-weight:900;color:#FFD700;display:none;z-index:100;padding:0 20px}
 #txt.show{display:block}
 .nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:12px;border-top:1px solid #eee}
 .nav div{font-size:12px;color:#999;text-align:center}.nav .on{color:#FF2E7E;font-weight:900}
 </style>
 </head>
 <body>
-<div id="home" class="page active">
-<div class="top"><div class="logo">وطن<span> شات</span></div><div>🪙 <span id="coins">1250</span></div></div>
-<div class="banner"><h2>🎁 هدية اليوم!</h2><p>ادخل و اربح كوينز</p><button onclick="addCoins()">احصل عليها</button></div>
-<div style="padding:0 14px"><h3>🎤 غرف صوتية</h3></div>
-<div class="rooms">
-<div class="room"><div class="img r1">🇸🇾</div><div class="room-info"><b>مجلس سوريا</b><p style="font-size:12px;color:#888">👥 128 • LIVE</p><button class="join" onclick="openRoom()">ادخل الغرفة</button></div></div>
-<div class="room"><div class="img r2">💃</div><div class="room-info"><b>شاميات</b><p style="font-size:12px;color:#888">👥 96 • LIVE</p><button class="join" onclick="openRoom()">ادخل الغرفة</button></div></div>
+<div id="login" class="page active">
+<div class="login"><div style="font-size:60px">🇸🇾</div><h1>وطن شات</h1><p>دردشة صوتية سورية 🔥</p>
+<div class="card"><b>اسمك:</b><input id="myName" placeholder="مثال: emy" value="emy"><b style="display:block;margin-top:14px">اختار صورتك:</b><div class="avatars" id="avs"></div><button class="bigbtn" onclick="startApp()">دخول التطبيق 🚀</button></div>
+</div></div>
+
+<div id="home" class="page">
+<div class="top"><div class="logo">وطن<span> شات</span></div><div style="display:flex;align-items:center;gap:6px"><span id="myAvTop">😎</span><b id="myNameTop">emy</b> 🪙 <span id="coins">1250</span></div></div>
+<div class="banner"><h2>🎁 هدية اليوم!</h2><p>أهلا <span class="uName">emy</span> ادخل و اربح كوينز</p><button onclick="addCoins()">احصل عليها</button></div>
+<div style="padding:0 14px;display:flex;justify-content:space-between;align-items:center"><h3>🎤 غرف صوتية</h3><button onclick="createRoom()" style="background:#8B2DFF;color:#fff;border:0;padding:8px 14px;border-radius:20px;font-weight:900">+ غرفة جديدة</button></div>
+<div class="rooms" id="roomsList">
+<div class="room"><div class="img r1">🇸🇾</div><div class="room-info"><b>مجلس سوريا</b><p style="font-size:12px;color:#888">👥 128 • LIVE</p><button class="join" onclick="openRoom('مجلس سوريا')">ادخل الغرفة</button></div></div>
+<div class="room"><div class="img r2">💃</div><div class="room-info"><b>شاميات</b><p style="font-size:12px;color:#888">👥 96 • LIVE</p><button class="join" onclick="openRoom('شاميات')">ادخل الغرفة</button></div></div>
+<div class="room"><div class="img r3">🎵</div><div class="room-info"><b>طرب سوري</b><p style="font-size:12px;color:#888">👥 54 • LIVE</p><button class="join" onclick="openRoom('طرب سوري')">ادخل الغرفة</button></div></div>
 </div>
 <div class="nav"><div class="on">🏠<br>الرئيسية</div><div>🎤<br>الغرف</div><div>🎁<br>هدايا</div><div>👤<br>حسابي</div></div>
 </div>
+
 <div id="room" class="page">
 <div class="roomPage">
-<div class="roomTop"><div><b>مجلس سوريا 🇸🇾</b><br><small>👁 128 • ID: 24832</small></div><div class="close" onclick="goHome()">✕</div></div>
+<div class="roomTop"><div><b id="roomName">مجلس سوريا 🇸🇾</b><br><small>👁 128 • ID: 24832</small></div><div class="close" onclick="goHome()">✕</div></div>
 <div class="mics" id="mics"></div>
-<div class="chatbox" id="chat"><div class="msg"><b>emy:</b> أهلا بالكل 🇸🇾🔥</div><div class="msg"><b>سوريا:</b> منورين الغرفة</div></div>
+<div class="chatbox" id="chat"></div>
 <div class="gifts">
 <button onclick="sendGift('🌹')">🌹<br><small>وردة</small></button>
 <button onclick="sendGift('❤️')">❤️<br><small>قلب</small></button>
@@ -66,37 +80,49 @@ body{background:#FFF6F8;overflow-x:hidden}
 </div>
 <div id="rock">🚀</div><div id="txt">🚀 صارووووخ 🔥</div>
 <script>
-let coins=1250;
-let mySeat=0;
-let micsHTML='';
-for(let i=1;i<=12;i++){
-if(i==1) micsHTML+='<div class="seat" data-n="1"><div class="circle">😎</div><div class="num">emy</div></div>';
-else micsHTML+='<div class="seat" data-n="'+i+'" onclick="sit(this,'+i+')"><div class="circle">👤</div><div class="num">'+i+'</div></div>';
+let coins=1250, myName='emy', myAv='😎', mySeat=0, curRoom='مجلس سوريا';
+let avList=['😎','🔥','👑','🦁','🌹','💎','🐎','🎤'];
+let avHtml=''; avList.forEach((a,i)=>{ avHtml+='<div onclick="pickAv(this,\''+a+'\')" class="'+(i==0?'sel':'')+'">'+a+'</div>'});
+document.getElementById('avs').innerHTML=avHtml;
+function pickAv(el,a){document.querySelectorAll('.avatars div').forEach(d=>d.classList.remove('sel'));el.classList.add('sel');myAv=a;}
+function startApp(){
+let v=document.getElementById('myName').value.trim();
+if(v) myName=v;
+localStorage.setItem('watan_name',myName); localStorage.setItem('watan_av',myAv);
+document.getElementById('myNameTop').innerText=myName;
+document.getElementById('myAvTop').innerText=myAv;
+document.querySelectorAll('.uName').forEach(e=>e.innerText=myName);
+document.getElementById('login').classList.remove('active');
+document.getElementById('home').classList.add('active');
+buildMics();
 }
-document.getElementById('mics').innerHTML=micsHTML;
-function openRoom(){document.getElementById('home').classList.remove('active');document.getElementById('room').classList.add('active');window.scrollTo(0,0)}
+function buildMics(){
+let h='';
+for(let i=1;i<=12;i++){
+if(i==1) h+='<div class="seat" data-n="1"><div class="circle">😎</div><div class="num">emy</div></div>';
+else if(i==2) h+='<div class="seat" data-n="2"><div class="circle">🔥</div><div class="num">سوريا</div></div>';
+else h+='<div class="seat" data-n="'+i+'" onclick="sit(this,'+i+')"><div class="circle">👤</div><div class="num">'+i+'</div></div>';
+}
+document.getElementById('mics').innerHTML=h;
+document.getElementById('chat').innerHTML='<div class="msg"><b>emy:</b> أهلا بالكل 🇸🇾🔥</div><div class="msg"><b>سوريا:</b> منورين الغرفة</div>';
+mySeat=0;
+}
+function openRoom(name){curRoom=name;document.getElementById('roomName').innerText=name+' 🇸🇾';document.getElementById('home').classList.remove('active');document.getElementById('room').classList.add('active');window.scrollTo(0,0)}
 function goHome(){document.getElementById('room').classList.remove('active');document.getElementById('home').classList.add('active')}
 function sit(el,n){
 if(mySeat===n) return;
 let old=document.querySelector('.seat.mine');
-if(old && old.dataset.n!=='1'){
-let oldN=old.dataset.n;
-old.classList.remove('mine');
-old.querySelector('.circle').innerText='👤';
-old.querySelector('.num').innerText=oldN;
-}
-el.classList.add('mine');
-el.querySelector('.circle').innerText='😎';
-el.querySelector('.num').innerText='أنت';
-mySeat=n;
-addChat('النظام','قعدت على الميك '+n+' 🎤');
+if(old){let oldN=old.dataset.n;old.classList.remove('mine');old.querySelector('.circle').innerText='👤';old.querySelector('.num').innerText=oldN;}
+el.classList.add('mine');el.querySelector('.circle').innerText=myAv;el.querySelector('.num').innerText=myName;mySeat=n;addChat('النظام',myName+' قعد على الميك '+n+' 🎤');
 }
 function addChat(name,text){let c=document.getElementById('chat');c.innerHTML+='<div class="msg"><b>'+name+':</b> '+text+'</div>';c.scrollTop=c.scrollHeight}
-function sendMsg(){let inp=document.getElementById('m');if(!inp.value) return;addChat('أنت',inp.value);inp.value=''}
-function sendGift(g){addChat('أنت','أرسل '+g+' 🎁');let t=document.getElementById('txt');t.innerText=g+' هدية وصلت! 🎁';t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2000)}
-function goRocket(){var r=document.getElementById('rock');var t=document.getElementById('txt');t.innerText='🚀 صارووووخ 🔥';r.classList.remove('fly');void r.offsetWidth;r.classList.add('fly');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2000);addChat('أنت','أرسل 🚀 صاروخ 🔥')}
-function addCoins(){coins+=100;document.getElementById('coins').innerText=coins;alert('مبروك! +100 كوينز 🪙')}
+function sendMsg(){let inp=document.getElementById('m');if(!inp.value) return;addChat(myName,inp.value);inp.value=''}
+function sendGift(g){addChat(myName,'أرسل '+g+' 🎁');let t=document.getElementById('txt');t.innerText=g+' هدية من '+myName+' 🎁';t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2000)}
+function goRocket(){var r=document.getElementById('rock');var t=document.getElementById('txt');t.innerText='🚀 صاروخ من '+myName+' 🔥';r.classList.remove('fly');void r.offsetWidth;r.classList.add('fly');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2000);addChat(myName,'أرسل 🚀 صاروخ 🔥')}
+function addCoins(){coins+=100;document.getElementById('coins').innerText=coins;alert('مبروك '+myName+'! +100 كوينز 🪙')}
+function createRoom(){let n=prompt('اسم الغرفة الجديدة:','غرفة '+myName);if(!n) return;let div=document.createElement('div');div.className='room';div.innerHTML='<div class="img r1">🇸🇾</div><div class="room-info"><b>'+n+'</b><p style="font-size:12px;color:#888">👥 1 • LIVE</p><button class="join" onclick="openRoom(\''+n+'\')">ادخل الغرفة</button></div>';document.getElementById('roomsList').prepend(div);alert('تم إنشاء غرفة '+n+' 🔥')}
 document.getElementById('m').addEventListener('keydown',e=>{if(e.key==='Enter') sendMsg()});
+let saved=localStorage.getItem('watan_name'); if(saved) document.getElementById('myName').value=saved;
 </script>
 </body>
 </html>
