@@ -25,67 +25,7 @@ input,select{width:100%;padding:12px;border-radius:12px;border:none;background:#
 .room img{width:100%;height:90px;object-fit:cover}.room div{padding:10px}
 .user-row{display:flex;justify-content:space-between;align-items:center;background:#0F1226;padding:12px;border-radius:12px;margin-top:8px}
 .flex{display:flex;gap:8px;flex-wrap:wrap}
-@media(max-width:700px){.sidebar{display:none}.main{margin-right:0}}
-</style>
-</head>
-<body>
-<div class="sidebar">
-<h2>👑 WATAN CHAT</h2><p style="color:#8A8FB5;font-size:11px">لوحة المسيطر - كل شي هون</p>
-<div class="menu">الرئيسية</div>
-<div class="mitem active" onclick="show('dash',this)">📊 لوحة التحكم</div>
-<div class="menu">التحكم الكامل</div>
-<div class="mitem" onclick="show('users',this)">👥 المستخدمين</div>
-<div class="mitem" onclick="show('rooms',this)">🏠 الغرف الحية</div>
-<div class="mitem" onclick="show('coins',this)">🪙 الكوينز والشحن</div>
-<div class="mitem" onclick="show('appoint',this)">🔥 تعيين ID مميز</div>
-<div class="mitem" onclick="show('admins',this)">🛡️ الادمنية</div>
-<div class="menu">المحتوى</div>
-<div class="mitem" onclick="show('gifts',this)">🎁 الهدايا</div>
-<div class="mitem" onclick="show('frames',this)">🖼️ الإطارات</div>
-<div class="menu">الحماية</div>
-<div class="mitem" onclick="show('ban',this)">🚫 الحظر</div>
-<div class="mitem" onclick="show('settings',this)">⚙️ إعدادات التطبيق</div>
-</div>
-<div class="main">
-<h1 id="title">لوحة التحكم 👑</h1>
-<div id="sec-dash">
-<div class="stats">
-<div class="stat"><small>👥 المستخدمين</small><br><b style="font-size:24px">428</b></div>
-<div class="stat"><small>🏠 غرف حية</small><br><b style="font-size:24px">236</b></div>
-<div class="stat"><small>🪙 كوينز</small><br><b style="font-size:24px">10,171,065</b></div>
-<div class="stat"><small>🟢 أونلاين</small><br><b style="font-size:24px">1,240</b></div>
-</div>
-<div class="card"><h3>⚡ تحكم سريع</h3><div class="flex" style="margin-top:10px">
-<button class="btn btn-pink" onclick="show('appoint',document.querySelectorAll('.mitem')[4])">🔥 تعيين</button>
-<button class="btn btn-teal" onclick="show('coins',document.querySelectorAll('.mitem')[3])">🪙 شحن</button>
-<button class="btn btn-red" onclick="show('ban',document.querySelectorAll('.mitem')[9])">🚫 حظر</button>
-</div></div>
-<div class="card"><h3>🔴 Live Rooms</h3><div class="rooms" id="roomsGrid" style="margin-top:12px"></div></div>
-</div>
-<div id="sec-users" style="display:none"><div class="card"><h3>👥 المستخدمين</h3><input id="searchUser" placeholder="🔍 ابحث..." oninput="filterUsers()"><div id="usersList"></div></div></div>
-<div id="sec-rooms" style="display:none"><div class="card"><h3>🏠 الغرف الحية</h3><div class="rooms" id="roomsGrid2" style="margin-top:12px"></div></div></div>
-<div id="sec-coins" style="display:none"><div class="card"><h3>🪙 شحن كوينز</h3><input id="coinId" placeholder="ID الشخص"><input id="coinAmount" type="number" placeholder="كم كوين؟"><button class="btn-big" onclick="sendCoins()">شحن 🪙</button><p id="coinMsg" style="color:#00FF88;margin-top:10px"></p></div></div>
-<div id="sec-appoint" style="display:none"><div class="card"><h3>🔥 تعيين بـ ID مميز</h3><input id="userId" placeholder="ID الشخص العادي"><input id="specialId" placeholder="ID المميز - مثال: 777"><select id="role"><option value="admin">ادمن 🛡️</option><option value="superadmin">سوبر ادمن 👑</option><option value="shipping">وكيل شحن 🪙</option><option value="host">وكيل مضيفين 👥</option></select><button class="btn-big" onclick="appoint()">تعيين 🔥</button><p id="msg" style="color:#00FF88;margin-top:10px"></p></div><div class="card"><h3>📋 المعينين</h3><div id="list"></div></div></div>
-<div id="sec-admins" style="display:none"><div class="card"><h3>🛡️ تفعيل ادمن - VIP لـ 4 بس</h3><input id="adminId" placeholder="ID الادمن"><input id="adminName" placeholder="اسم الادمن"><button class="btn-big" onclick="activateAdmin()">تفعيل ادمن ✅</button><p id="msg2" style="color:#00FF88;margin-top:10px"></p></div></div>
-<div id="sec-gifts" style="display:none"><div class="card"><h3>🎁 الهدايا</h3><input id="giftName" placeholder="اسم الهدية"><input id="giftPrice" placeholder="سعرها بالكوينز"><button class="btn-big" onclick="addGift()">إضافة هدية 🎁</button><div id="giftsList"></div></div></div>
-<div id="sec-frames" style="display:none"><div class="card"><h3>🖼️ الإطارات</h3><div class="user-row"><span>👑 إطار ذهبي</span><span>مفعل ✅</span></div><div class="user-row"><span>🛡️ شارة ادمن</span><span>مفعل ✅</span></div><div class="user-row"><span>⭐ شارة VIP</span><span>مفعل ✅</span></div></div></div>
-<div id="sec-ban" style="display:none"><div class="card"><h3>🚫 حظر</h3><input id="banId" placeholder="ID الشخص بدك تحظرو"><button class="btn-big" style="background:#FF3B3B;color:#fff" onclick="banUser()">حظر 🚫</button><p id="banMsg" style="color:#FF3B3B;margin-top:10px"></p><div id="banList"></div></div></div>
-<div id="sec-settings" style="display:none"><div class="card"><h3>⚙️ إعدادات التطبيق</h3><input value="Watan Chat 🇸🇾"><input value="أهلا فيك بوطن شات ❤️"><button class="btn-big" onclick="alert('تم حفظ الإعدادات ✅')">حفظ ✅</button><div class="flex" style="margin-top:12px"><button class="btn btn-red" onclick="alert('تم قفل التطبيق للصيانة')">🔒 قفل التطبيق</button><button class="btn btn-teal" onclick="alert('تم فتح التطبيق ✅')">🔓 فتح التطبيق</button></div></div></div>
-</div>
-<script>
-function show(id,el){['dash','users','rooms','coins','appoint','admins','gifts','frames','ban','settings'].forEach(s=>document.getElementById('sec-'+s).style.display=s==id?'block':'none');document.querySelectorAll('.mitem').forEach(m=>m.classList.remove('active'));if(el)el.classList.add('active');document.getElementById('title').innerText=el?el.innerText:'لوحة التحكم';}
-let users=[{name:"سارة",id:"1001",coins:50000,room:"غرفة سوريا"},{name:"أحمد",id:"1002",coins:12000,room:"غرفة الحب"},{name:"ليلى",id:"1003",coins:80000,room:"غرفة الأغاني"},{name:"عمر",id:"1004",coins:5000,room:"غرفة الضحك"},{name:"نور",id:"1005",coins:30000,room:"غرفة وطن"}];
-function renderUsers(list){let h='';list.forEach(u=>{h+='<div class="user-row"><div><b>'+u.name+'</b><br><small>ID: '+u.id+' | 🪙 '+u.coins+' | '+u.room+'</small></div><div class="flex"><button class="btn btn-teal" onclick="alert(\'عرض '+u.name+'\')">عرض</button><button class="btn btn-pink" onclick="alert(\'VIP لـ '+u.name+'\')">VIP ⭐</button><button class="btn btn-red" onclick="alert(\'حظر '+u.name+'\')">حظر</button></div></div>'});document.getElementById('usersList').innerHTML=h;}
-function filterUsers(){let q=document.getElementById('searchUser').value;renderUsers(users.filter(u=>u.name.includes(q)||u.id.includes(q)))}renderUsers(users);
-let rooms=[{name:"غرفة سوريا 🇸🇾",img:"https://images.unsplash.com/photo-1517841905240-472988babdf9?w=400",users:1240,host:"سارة"},{name:"غرفة الحب ❤️",img:"https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400",users:980,host:"ليلى"},{name:"Popular Live",img:"https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=400",users:856,host:"نور"},{name:"غرفة الضحك 😂",img:"https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400",users:720,host:"مريم"}];
-let rh='';rooms.forEach(r=>{rh+='<div class="room"><img src="'+r.img+'"><div><b>'+r.name+'</b><p>Host: '+r.host+' • 👥 '+r.users+'</p><div class="flex" style="margin-top:8px"><button class="btn btn-pink" onclick="alert(\'دخول '+r.name+'\')">دخول</button><button class="btn btn-red" onclick="alert(\'قفل '+r.name+'\')">قفل 🔒</button></div></div></div>'});document.getElementById('roomsGrid').innerHTML=rh;document.getElementById('roomsGrid2').innerHTML=rh;
-function getU(){return JSON.parse(localStorage.getItem('watan_appointed')||'{}')}
-function appoint(){let o=document.getElementById('userId').value.trim();let s=document.getElementById('specialId').value.trim();let role=document.getElementById('role').value;if(!o||!s)return alert('حط ID + ID مميز');let u=getU();let b=role=='admin'?'🛡️ ادمن':role=='superadmin'?'👑 سوبر ادمن':role=='shipping'?'🪙 وكيل شحن':'👥 وكيل مضيفين';u[o]={specialId:s,role:role,badge:b,vipLeft:role=='admin'?4:999};localStorage.setItem('watan_appointed',JSON.stringify(u));document.getElementById('msg').innerText='تم! وصلو: ID '+s+' + '+b+' + إطار ذهبي 🔥';showList();}
-function activateAdmin(){let id=document.getElementById('adminId').value.trim();let n=document.getElementById('adminName').value.trim();if(!id)return alert('حط ID');let u=getU();u[id]={specialId:id,role:'admin',badge:'🛡️ ادمن',name:n,vipLeft:4};localStorage.setItem('watan_appointed',JSON.stringify(u));document.getElementById('msg2').innerText='تم تفعيل ادمن '+n+' - VIP لـ 4 بس ✅';showList();}
-function showList(){let u=getU();let h='';for(let id in u){h+='<div class="user-row"><span><b>'+u[id].badge+'</b> | ID: '+id+' | مميز: <b style="color:#FFD700">'+u[id].specialId+'</b></span><span>VIP: '+u[id].vipLeft+'</span></div>';}document.getElementById('list').innerHTML=h||'لا يوجد معينين';}showList();
-function sendCoins(){let id=document.getElementById('coinId').value;let a=document.getElementById('coinAmount').value;if(!id||!a)return alert('حط ID + كمية');document.getElementById('coinMsg').innerText='تم شحن '+a+' 🪙 لـ ID '+id+' ✅';}
-function addGift(){let n=document.getElementById('giftName').value;let p=document.getElementById('giftPrice').value;if(!n)return alert('حط اسم الهدية');document.getElementById('giftsList').innerHTML+='<div class="user-row"><span>🎁 '+n+' - '+p+' 🪙</span><span>✅</span></div>';}
-function banUser(){let id=document.getElementById('banId').value;if(!id)return alert('حط ID');document.getElementById('banMsg').innerText='تم حظر ID '+id+' 🚫';document.getElementById('banList').innerHTML+='<div class="user-row"><span>🚫 ID: '+id+'</span><button class="btn btn-teal" onclick="this.parentElement.remove()">فك الحظر</button></div>';}
-</script>
-</body>
-</html>
+.gift-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:12px}
+.gift-item{background:#0F1226;border-radius:14px;padding:14px;text-align:center}
+.gift-item .emoji{font-size:32px}
+@media(max-width:700px){.sidebar{display:none}.main{margin-right:0}.gift-grid{grid-template
