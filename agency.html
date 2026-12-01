@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>وكالات وطن</title>
+<style>*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui}body{background:#0f0f1a;color:#fff;padding-bottom:90px}
+.top{padding:14px;display:flex;justify-content:space-between;align-items:center;background:#171725}.top button{background:#FFD700;border:0;padding:8px 14px;border-radius:12px;font-weight:900}
+.hero{padding:20px;text-align:center;background:linear-gradient(180deg,#ff2d55,#7a0a2a)}
+.card{background:#1e1e2e;margin:14px;border-radius:16px;padding:14px}.card b{font-size:16px}.card p{color:#aaa;font-size:13px;margin-top:4px}
+.btn{width:100%;padding:13px;border:0;border-radius:14px;font-weight:900;font-size:16px;margin-top:10px}.btn1{background:#ff2d55;color:#fff}.btn2{background:#FFD700}.btn3{background:#25D366;color:#fff}
+input,textarea{width:100%;padding:12px;border-radius:12px;border:1px solid #444;background:#111;color:#fff;margin-top:8px}
+.agency{display:flex;gap:10px;align-items:center;background:#2a2a3a;padding:12px;border-radius:12px;margin-top:10px}.agency .c{width:50px;height:50px;background:#ff2d55;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900}
+.tag{font-size:11px;padding:3px 8px;border-radius:10px;background:#FFD700;color:#000;font-weight:900}
+.pending{background:#332a00;border:1px solid #FFD700}
+.bottom{position:fixed;bottom:0;right:0;left:0;background:#171725;display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #333}
+.bottom div{text-align:center;font-size:12px;color:#aaa;cursor:pointer}
+</style></head>
+<body>
+<div class="top"><b>وكالات وطن ⭐</b><button onclick="location.href='index.html'">➜ رجوع</button></div>
+<div class="hero"><h2>وكالات وطن</h2><p>افتح وكالتك الخاصة واجمع فريقك</p>
+<button class="btn btn2" onclick="showForm()" style="max-width:300px">+ اطلب فتح وكالة جديدة</button></div>
+
+<div class="card" id="formCard" style="display:none"><b>📝 طلب فتح وكالة</b>
+<input id="agName" placeholder="اسم الوكالة - مثلا: وكالة الشام">
+<input id="agOwner" placeholder="اسمك - صاحب الوكالة">
+<textarea id="agDesc" placeholder="وصف الوكالة... شو رح تقدم؟"></textarea>
+<button class="btn btn1" onclick="sendRequest()">ارسال الطلب للادارة ✅</button>
+<p style="text-align:center">سيتم مراجعة طلبك من قبل الاداريين خلال 24 ساعة</p></div>
+
+<div class="card"><b>الوكالات الرسمية ✅</b>
+<div class="agency"><div class="c">W</div><div><b>وكالة وطن</b> <span class="tag">رسمية ⭐</span><br><small style="color:#aaa">1200 عضو • سوريا 🇸🇾</small></div><button style="margin-right:auto;background:#ff2d55;color:#fff;border:0;padding:8px 12px;border-radius:10px;font-weight:900" onclick="location.href='room.html?room=syria'">انضم</button></div>
+<div id="myAgencies"></div>
+</div>
+
+<div class="card"><b>طلباتي ⏳</b><div id="myRequests"><p style="color:#aaa">ما عندك طلبات بعد</p></div></div>
+
+<div class="card" id="adminCard" style="display:none"><b>🛡️ لوحة الاداري - طلبات الوكالات</b><div id="adminList"></div>
+<button class="btn" style="background:#fff" onclick="alert('انت الاداري الرئيسي ✅')">انا اداري</button></div>
+
+<div class="bottom"><div onclick="location.href='index.html'">🏠<br>الرئيسية</div><div onclick="location.href='room.html?room=syria'">🔥<br>الغرف</div><div onclick="location.href='account.html'">👤<br>حسابي</div></div>
+
+<script>
+function showForm(){document.getElementById('formCard').style.display='block'; window.scrollTo(0,200);}
+let reqs = JSON.parse(localStorage.getItem('watan_agency_reqs')||'[]');
+function render(){
+  let my = document.getElementById('myRequests'); let ag = document.getElementById('myAgencies');
+  if(reqs.length>0){
+    my.innerHTML = reqs.map((r,i)=>`<div class="agency pending"><div class="c">⏳</div><div><b>${r.name}</b><br><small>حالة: ${r.status} • صاحبها: ${r.owner}</small></div></div>`).join('');
+    let approved = reqs.filter(r=>r.status=='مقبولة ✅');
+    ag.innerHTML = approved.map(r=>`<div class="agency"><div class="c">${r.name[0]}</div><div><b>${r.name}</b> <span class="tag">رسمية ⭐</span><br><small>${r.desc||''}</small></div></div>`).join('');
+  }
+  // لو انت الاداري - بيبينلك زر الموافقة
+  let isAdmin = localStorage.getItem('watan_id')=='1512345' || confirmAdmin();
+  if(isAdmin){document.getElementById('adminCard').style.display='block';
+    document.getElementById('adminList').innerHTML = reqs.map((r,i)=>`<div class="agency pending"><div class="c">📝</div><div><b>${r.name}</b><br><small>${r.owner} - ${r.desc}</small></div><button onclick="approve(${i})" style="margin-right:auto;background:#25D366;border:0;padding:8px;border-radius:10px;font-weight:900">قبول ✅</button><button onclick="reject(${i})" style="background:#ff2d55;color:#fff;border:0;padding:8px;border-radius:10px">رفض</button></div>`).join('') || 'ما في طلبات';
+  }
+}
+function confirmAdmin(){ return localStorage.getItem('watan_is_admin')=='1'; }
+function sendRequest(){
+  let n=document.getElementById('agName').value, o=document.getElementById('agOwner').value, d=document.getElementById('agDesc').value;
+  if(!n||!o) return alert('عبي اسم الوكالة واسمك');
+  reqs.push({name:n, owner:o, desc:d, status:'قيد المراجعة ⏳'}); localStorage.setItem('watan_agency_reqs', JSON.stringify(reqs));
+  alert('تم ارسال طلبك ✅ الادارة رح تراجعو'); location.reload();
+}
+function approve(i){ reqs[i].status='مقبولة ✅'; localStorage.setItem('watan_agency_reqs', JSON.stringify(reqs)); alert('تم قبول الوكالة ✅'); location.reload(); }
+function reject(i){ reqs.splice(i,1); localStorage.setItem('watan_agency_reqs', JSON.stringify(reqs)); alert('تم رفض الطلب'); location.reload(); }
+render();
+// لتخلي حالك اداري - اكتب بالكونسول: localStorage.setItem('watan_is_admin','1')
+</script></body></html>
