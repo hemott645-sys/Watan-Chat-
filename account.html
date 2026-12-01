@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حسابي - وطن شات</title>
+<style>*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui}body{background:#0f0f1a;color:#fff;padding-bottom:90px}
+.top{padding:14px;display:flex;justify-content:space-between;background:#171725;align-items:center}.top button{background:#FFD700;border:0;padding:8px 14px;border-radius:12px;font-weight:900}
+.hero{padding:22px;text-align:center;background:linear-gradient(180deg,#ff2d55,#7a0a2a)}.av{width:95px;height:95px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:45px;margin:0 auto}
+.badges{display:flex;gap:6px;justify-content:center;margin-top:10px;flex-wrap:wrap}.badge{padding:5px 11px;border-radius:12px;font-size:12px;font-weight:bold;border:1px solid #FFD700;background:#00000055}
+.card{background:#1e1e2e;margin:14px;border-radius:16px;padding:14px}.row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #333;font-size:14px}.row span{color:#aaa}
+.btn{width:100%;padding:13px;border:0;border-radius:14px;font-weight:900;font-size:16px;margin-top:10px}.b1{background:#ff2d55;color:#fff}.b2{background:#FFD700}
+input{width:100%;padding:12px;border-radius:12px;border:1px solid #444;background:#111;color:#fff;margin-top:8px;text-align:center}
+.bottom{position:fixed;bottom:0;right:0;left:0;background:#171725;display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #333}
+.bottom div{text-align:center;font-size:12px;color:#aaa;cursor:pointer}.bottom .active{color:#ff2d55}
+</style></head>
+<body>
+<div class="top"><b>👤 حسابي</b><button onclick="location.href='index.html'">➜ رجوع</button></div>
+<div class="hero"><div class="av">😎</div><h2 id="uName" style="margin-top:8px">ضيف</h2><p id="uId">ID: ...</p>
+<div class="badges"><span class="badge">⭐ V1</span><span class="badge">🎤 عضو</span><span class="badge">🇸🇾 سوريا</span></div></div>
+<div class="card"><b>معلوماتي</b>
+<div class="row"><span>الاسم</span><b id="rName">-</b></div>
+<div class="row"><span>الايدي ID</span><b id="rId" style="color:#FFD700">-</b></div>
+<div class="row"><span>الوكالة</span><b>وكالة وطن ⭐</b></div>
+<div class="row"><span>العملات 🪙</span><b>1250</b></div>
+<div class="row"><span>المستوى</span><b>V1 - عضو جديد</b></div>
+<input id="newName" placeholder="غير اسمك هون..."><button class="btn b1" onclick="saveName()">حفظ الاسم ✅</button>
+<button class="btn b2" onclick="location.href='room.html?room=syria'">ادخل غرفة سوريا 🎤</button>
+<button class="btn" style="background:#fff" onclick="location.href='agency.html'">وكالتي ⭐</button>
+</div>
+<div class="bottom"><div onclick="location.href='index.html'">🏠<br>الرئيسية</div><div onclick="location.href='room.html?room=syria'">🔥<br>الغرف</div><div class="active">👤<br>حسابي</div></div>
+<script>
+let name=localStorage.getItem('watan_name')||"ضيف"+Math.floor(Math.random()*1000);
+let id=localStorage.getItem('watan_id'); if(!id){id="15"+Math.floor(10000+Math.random()*89999); localStorage.setItem('watan_id',id);}
+document.getElementById('uName').innerText=name; document.getElementById('rName').innerText=name;
+document.getElementById('uId').innerText="ID: "+id; document.getElementById('rId').innerText=id;
+function saveName(){let v=document.getElementById('newName').value; if(!v) return alert('اكتب اسم أول'); localStorage.setItem('watan_name',v); alert('تم حفظ اسمك: '+v+' ✅'); location.reload();}
+</script></body></html>
