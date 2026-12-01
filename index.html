@@ -24,14 +24,19 @@ body{background:#FFF6F8;overflow-x:hidden}
 .room .img{height:100px;display:flex;align-items:center;justify-content:center;font-size:36px;color:#fff}
 .r1{background:linear-gradient(135deg,#FF2E7E,#FF8A00)}.r2{background:linear-gradient(135deg,#8B2DFF,#00C6FF)}.r3{background:linear-gradient(135deg,#00C6FF,#00E676)}
 .room-info{padding:10px}.join{width:100%;background:#FF2E7E;color:#fff;border:0;padding:9px;border-radius:12px;margin-top:8px;font-weight:900}
-.roomPage{background:linear-gradient(180deg,#2A0A3D,#12031F);color:#fff;min-height:100vh;padding:12px;padding-bottom:180px}
+.roomPage{background:linear-gradient(180deg,#2A0A3D,#12031F);color:#fff;min-height:100vh;padding:12px;padding-bottom:220px}
 .roomTop{display:flex;justify-content:space-between;align-items:center;background:#ffffff12;padding:10px;border-radius:14px}
 .close{background:#ffffff33;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px}
 .mics{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 8px;margin-top:22px}
-.seat{text-align:center}.circle{width:64px;height:64px;border-radius:50%;background:#ffffff1A;display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto;border:2px solid #ffffff33;overflow:hidden}
+.seat{text-align:center}.circle{width:64px;height:64px;border-radius:50%;background:#ffffff1A;display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto;border:2px solid #ffffff33;overflow:hidden;transition:.2s}
 .seat.mine .circle{border-color:#FFD700;background:#FF2E7E55;box-shadow:0 0 15px #FF2E7E}
+.seat.speaking .circle{border-color:#00FF88;box-shadow:0 0 20px #00FF88;transform:scale(1.12);background:#00FF8833}
+.seat.muted .circle{opacity:.6}
 .num{margin-top:6px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.chatbox{background:#ffffff14;border-radius:12px;padding:10px;margin-top:18px;max-height:140px;overflow:auto;font-size:13px;line-height:1.9;text-align:right}
+.voiceBar{background:#ffffff14;border-radius:14px;padding:10px;margin-top:16px;display:flex;gap:8px;align-items:center;justify-content:space-between}
+.voiceBar button{flex:1;border:0;padding:11px;border-radius:12px;font-weight:900;font-size:14px}
+#micBtn{background:#00C853;color:#fff}#muteBtn{background:#FFC107;color:#222}#leaveBtn{background:#FF1744;color:#fff}
+.chatbox{background:#ffffff14;border-radius:12px;padding:10px;margin-top:14px;max-height:120px;overflow:auto;font-size:13px;line-height:1.9;text-align:right}
 .msg b{color:#FFD700}
 .gifts{display:flex;gap:8px;margin-top:12px}
 .gifts button{flex:1;background:#ffffff1A;color:#fff;border:1px solid #ffffff33;padding:10px 0;border-radius:12px;font-size:18px}
@@ -42,6 +47,8 @@ body{background:#FFF6F8;overflow-x:hidden}
 @keyframes fly{0%{opacity:0;transform:translate(-50%,0)}20%{opacity:1}100%{opacity:0;transform:translate(-50%,-500px) scale(1.4)}}
 #txt{position:fixed;top:35%;left:0;right:0;text-align:center;font-size:28px;font-weight:900;color:#FFD700;display:none;z-index:100;padding:0 20px}
 #txt.show{display:block}
+#micLevel{height:6px;background:#ffffff33;border-radius:10px;overflow:hidden;margin-top:8px}
+#micFill{height:100%;width:0%;background:#00FF88;transition:.1s}
 .nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:12px;border-top:1px solid #eee}
 .nav div{font-size:12px;color:#999;text-align:center}.nav .on{color:#FF2E7E;font-weight:900}
 </style>
@@ -49,12 +56,12 @@ body{background:#FFF6F8;overflow-x:hidden}
 <body>
 <div id="login" class="page active">
 <div class="login"><div style="font-size:60px">🇸🇾</div><h1>وطن شات</h1><p>دردشة صوتية سورية 🔥</p>
-<div class="card"><b>اسمك:</b><input id="myName" placeholder="مثال: emy" value="emy"><b style="display:block;margin-top:14px">اختار صورتك:</b><div class="avatars" id="avs"></div><button class="bigbtn" onclick="startApp()">دخول التطبيق 🚀</button></div>
+<div class="card"><b>اسمك:</b><input id="myName" placeholder="مثال: مستر ابراهيم" value="مستر ابراهيم"><b style="display:block;margin-top:14px">اختار صورتك:</b><div class="avatars" id="avs"></div><button class="bigbtn" onclick="startApp()">دخول التطبيق 🚀</button></div>
 </div></div>
 
 <div id="home" class="page">
-<div class="top"><div class="logo">وطن<span> شات</span></div><div style="display:flex;align-items:center;gap:6px"><span id="myAvTop">😎</span><b id="myNameTop">emy</b> 🪙 <span id="coins">1250</span></div></div>
-<div class="banner"><h2>🎁 هدية اليوم!</h2><p>أهلا <span class="uName">emy</span> ادخل و اربح كوينز</p><button onclick="addCoins()">احصل عليها</button></div>
+<div class="top"><div class="logo">وطن<span> شات</span></div><div style="display:flex;align-items:center;gap:6px"><span id="myAvTop">😎</span><b id="myNameTop">مستر ابراهيم</b> 🪙 <span id="coins">1250</span></div></div>
+<div class="banner"><h2>🎁 هدية اليوم!</h2><p>أهلا <span class="uName">مستر ابراهيم</span> ادخل و اربح كوينز</p><button onclick="addCoins()">احصل عليها</button></div>
 <div style="padding:0 14px;display:flex;justify-content:space-between;align-items:center"><h3>🎤 غرف صوتية</h3><button onclick="createRoom()" style="background:#8B2DFF;color:#fff;border:0;padding:8px 14px;border-radius:20px;font-weight:900">+ غرفة جديدة</button></div>
 <div class="rooms" id="roomsList">
 <div class="room"><div class="img r1">🇸🇾</div><div class="room-info"><b>مجلس سوريا</b><p style="font-size:12px;color:#888">👥 128 • LIVE</p><button class="join" onclick="openRoom('مجلس سوريا')">ادخل الغرفة</button></div></div>
@@ -66,8 +73,15 @@ body{background:#FFF6F8;overflow-x:hidden}
 
 <div id="room" class="page">
 <div class="roomPage">
-<div class="roomTop"><div><b id="roomName">مجلس سوريا 🇸🇾</b><br><small>👁 128 • ID: 24832</small></div><div class="close" onclick="goHome()">✕</div></div>
+<div class="roomTop"><div><b id="roomName">مجلس سوريا 🇸🇾</b><br><small id="voiceStatus">👁 128 • ID: 24832 • 🎤 الميك مغلق</small></div><div class="close" onclick="goHome()">✕</div></div>
 <div class="mics" id="mics"></div>
+<div class="voiceBar">
+<button id="micBtn" onclick="toggleMic()">🎤 افتح الميك</button>
+<button id="muteBtn" onclick="toggleMute()">🔊 صوتك شغال</button>
+<button id="leaveBtn" onclick="leaveMic()">⬇️ انزل</button>
+</div>
+<div id="micLevel"><div id="micFill"></div></div>
+<div style="text-align:center;font-size:12px;color:#aaa;margin-top:6px" id="micHint">اقعد على ميك أولا ثم افتح الميك و احكي</div>
 <div class="chatbox" id="chat"></div>
 <div class="gifts">
 <button onclick="sendGift('🌹')">🌹<br><small>وردة</small></button>
@@ -80,41 +94,58 @@ body{background:#FFF6F8;overflow-x:hidden}
 </div>
 <div id="rock">🚀</div><div id="txt">🚀 صارووووخ 🔥</div>
 <script>
-let coins=1250, myName='emy', myAv='😎', mySeat=0, curRoom='مجلس سوريا';
+let coins=1250, myName='مستر ابراهيم', myAv='😎', mySeat=0, curRoom='مجلس سوريا';
+let stream=null, audioCtx=null, analyser=null, micOn=false, isMuted=false, rafId=null;
 let avList=['😎','🔥','👑','🦁','🌹','💎','🐎','🎤'];
 let avHtml=''; avList.forEach((a,i)=>{ avHtml+='<div onclick="pickAv(this,\''+a+'\')" class="'+(i==0?'sel':'')+'">'+a+'</div>'});
 document.getElementById('avs').innerHTML=avHtml;
 function pickAv(el,a){document.querySelectorAll('.avatars div').forEach(d=>d.classList.remove('sel'));el.classList.add('sel');myAv=a;}
-function startApp(){
-let v=document.getElementById('myName').value.trim();
-if(v) myName=v;
-localStorage.setItem('watan_name',myName); localStorage.setItem('watan_av',myAv);
-document.getElementById('myNameTop').innerText=myName;
-document.getElementById('myAvTop').innerText=myAv;
-document.querySelectorAll('.uName').forEach(e=>e.innerText=myName);
-document.getElementById('login').classList.remove('active');
-document.getElementById('home').classList.add('active');
-buildMics();
-}
-function buildMics(){
-let h='';
-for(let i=1;i<=12;i++){
-if(i==1) h+='<div class="seat" data-n="1"><div class="circle">😎</div><div class="num">emy</div></div>';
-else if(i==2) h+='<div class="seat" data-n="2"><div class="circle">🔥</div><div class="num">سوريا</div></div>';
-else h+='<div class="seat" data-n="'+i+'" onclick="sit(this,'+i+')"><div class="circle">👤</div><div class="num">'+i+'</div></div>';
-}
-document.getElementById('mics').innerHTML=h;
-document.getElementById('chat').innerHTML='<div class="msg"><b>emy:</b> أهلا بالكل 🇸🇾🔥</div><div class="msg"><b>سوريا:</b> منورين الغرفة</div>';
-mySeat=0;
-}
+function startApp(){let v=document.getElementById('myName').value.trim();if(v) myName=v;localStorage.setItem('watan_name',myName);localStorage.setItem('watan_av',myAv);document.getElementById('myNameTop').innerText=myName;document.getElementById('myAvTop').innerText=myAv;document.querySelectorAll('.uName').forEach(e=>e.innerText=myName);document.getElementById('login').classList.remove('active');document.getElementById('home').classList.add('active');buildMics();}
+function buildMics(){let h='';for(let i=1;i<=12;i++){if(i==1) h+='<div class="seat" data-n="1"><div class="circle">😎</div><div class="num">emy</div></div>';else if(i==2) h+='<div class="seat" data-n="2"><div class="circle">🔥</div><div class="num">سوريا</div></div>';else h+='<div class="seat" data-n="'+i+'" onclick="sit(this,'+i+')"><div class="circle">👤</div><div class="num">'+i+'</div></div>';}document.getElementById('mics').innerHTML=h;document.getElementById('chat').innerHTML='<div class="msg"><b>emy:</b> أهلا بالكل 🇸🇾🔥</div><div class="msg"><b>سوريا:</b> منورين الغرفة</div>';mySeat=0;}
 function openRoom(name){curRoom=name;document.getElementById('roomName').innerText=name+' 🇸🇾';document.getElementById('home').classList.remove('active');document.getElementById('room').classList.add('active');window.scrollTo(0,0)}
-function goHome(){document.getElementById('room').classList.remove('active');document.getElementById('home').classList.add('active')}
-function sit(el,n){
-if(mySeat===n) return;
-let old=document.querySelector('.seat.mine');
-if(old){let oldN=old.dataset.n;old.classList.remove('mine');old.querySelector('.circle').innerText='👤';old.querySelector('.num').innerText=oldN;}
-el.classList.add('mine');el.querySelector('.circle').innerText=myAv;el.querySelector('.num').innerText=myName;mySeat=n;addChat('النظام',myName+' قعد على الميك '+n+' 🎤');
+function goHome(){stopMic();document.getElementById('room').classList.remove('active');document.getElementById('home').classList.add('active')}
+function sit(el,n){if(mySeat===n) return;let old=document.querySelector('.seat.mine');if(old){let oldN=old.dataset.n;old.classList.remove('mine');old.classList.remove('speaking');old.querySelector('.circle').innerText='👤';old.querySelector('.num').innerText=oldN;}el.classList.add('mine');el.querySelector('.circle').innerText=myAv;el.querySelector('.num').innerText=myName;mySeat=n;addChat('النظام',myName+' قعد على الميك '+n+' 🎤');document.getElementById('micHint').innerText='هلق كبس 🎤 افتح الميك و احكي';}
+async function toggleMic(){
+if(mySeat===0){alert('اقعد على ميك أولا! كبس على أي ميك فاضي');return;}
+if(!micOn){
+try{
+stream=await navigator.mediaDevices.getUserMedia({audio:true});
+micOn=true;isMuted=false;
+document.getElementById('micBtn').innerText='🛑 سكر الميك';document.getElementById('micBtn').style.background='#FF1744';
+document.getElementById('voiceStatus').innerText='🎤 LIVE • '+myName+' عم يحكي • ID: 24832';
+document.getElementById('micHint').innerText='🔥 ميكك مفتوح! احكي و شوف الميك تبعك بيضوي';
+addChat('النظام',myName+' فتح الميك 🎤🔥');
+startLevel();
+}catch(e){alert('لازم تسمح للميك! كبس Allow / سماح لما يطلعلك');}
+}else{stopMic();}
 }
+function startLevel(){
+audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+let src=audioCtx.createMediaStreamSource(stream);
+analyser=audioCtx.createAnalyser();analyser.fftSize=256;src.connect(analyser);
+let data=new Uint8Array(analyser.frequencyBinCount);
+function loop(){
+if(!micOn) return;
+analyser.getByteFrequencyData(data);
+let avg=data.reduce((a,b)=>a+b,0)/data.length;
+let vol=Math.min(100,avg*1.8);
+document.getElementById('micFill').style.width=vol+'%';
+let myEl=document.querySelector('.seat.mine');
+if(myEl){if(vol>18 && !isMuted) myEl.classList.add('speaking');else myEl.classList.remove('speaking');}
+rafId=requestAnimationFrame(loop);
+}loop();
+}
+function toggleMute(){
+if(!micOn){alert('افتح الميك أولا');return;}
+isMuted=!isMuted;
+if(stream) stream.getAudioTracks().forEach(t=>t.enabled=!isMuted);
+document.getElementById('muteBtn').innerText=isMuted?'🔇 انت مكتوم':'🔊 صوتك شغال';
+document.getElementById('muteBtn').style.background=isMuted?'#666':'#FFC107';
+let myEl=document.querySelector('.seat.mine');if(myEl) myEl.classList.toggle('muted',isMuted);
+addChat('النظام',isMuted?myName+' كتم حالو 🔇':myName+' شال الكتم 🔊');
+}
+function stopMic(){if(stream) stream.getTracks().forEach(t=>t.stop());micOn=false;cancelAnimationFrame(rafId);if(audioCtx) audioCtx.close();document.getElementById('micBtn').innerText='🎤 افتح الميك';document.getElementById('micBtn').style.background='#00C853';document.getElementById('micFill').style.width='0%';let myEl=document.querySelector('.seat.mine');if(myEl) myEl.classList.remove('speaking');document.getElementById('voiceStatus').innerText='👁 128 • ID: 24832 • 🎤 الميك مغلق';}
+function leaveMic(){stopMic();let old=document.querySelector('.seat.mine');if(old){let n=old.dataset.n;old.classList.remove('mine');old.querySelector('.circle').innerText='👤';old.querySelector('.num').innerText=n;mySeat=0;addChat('النظام',myName+' نزل من الميك ⬇️');document.getElementById('micHint').innerText='نزلت من الميك';}}
 function addChat(name,text){let c=document.getElementById('chat');c.innerHTML+='<div class="msg"><b>'+name+':</b> '+text+'</div>';c.scrollTop=c.scrollHeight}
 function sendMsg(){let inp=document.getElementById('m');if(!inp.value) return;addChat(myName,inp.value);inp.value=''}
 function sendGift(g){addChat(myName,'أرسل '+g+' 🎁');let t=document.getElementById('txt');t.innerText=g+' هدية من '+myName+' 🎁';t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2000)}
