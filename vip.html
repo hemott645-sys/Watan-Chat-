@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Watan Chat - VIP & Wallet</title>
+<style>
+*{box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
+body{margin:0;background:#f2f0ff;color:#222;padding-bottom:90px}
+.top{background:#1a2a6c;color:#ffd700;padding:16px;text-align:center;font-size:22px;font-weight:900;border-radius:0 0 20px 20px}
+.top small{display:block;color:#fff;font-size:13px;font-weight:400}
+.wallet{margin:16px;background:#fff;border-radius:16px;padding:14px;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+.wallet-row{display:flex;gap:10px;margin-top:10px}
+.wbox{flex:1;background:#fff7d6;border:1px solid #ffe95c;border-radius:14px;padding:10px;text-align:center}
+.wbox.blue{background:#eaf6ff;border-color:#b3d9ff}
+.wbox b{font-size:20px;display:block}
+.wbox span{font-size:12px;color:#666}
+.wbox button{margin-top:8px;width:100%;border:0;padding:8px;border-radius:10px;background:#ffd700;font-weight:800;cursor:pointer}
+.wbox.blue button{background:#0288d1;color:#fff}
+.tabs{display:flex;gap:8px;padding:0 14px}
+.tabs button{flex:1;padding:10px;border:0;border-radius:12px;background:#fff;font-weight:800;cursor:pointer}
+.tabs button.active{background:#1a2a6c;color:#ffd700}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:14px}
+.card{border-radius:18px;padding:14px;color:#fff;box-shadow:0 6px 16px rgba(0,0,0,.15);cursor:pointer;border:3px solid transparent}
+.card.selected{border-color:#ffd700;transform:scale(1.02)}
+.card .icon{font-size:34px}
+.card h3{margin:6px 0 2px;color:#ffe95c;font-size:22px}
+.card .price{color:#ffe95c;font-size:20px;font-weight:900;margin:4px 0 8px}
+.card ul{margin:0;padding:0 16px 0 0;font-size:13px;line-height:1.8}
+.card button{width:100%;margin-top:10px;border:0;padding:10px;border-radius:10px;background:#ffe95c;font-weight:900;cursor:pointer}
+.v1{background:#00a651}.v2{background:#ec407a}.v3{background:#0288d1}.v4{background:#7b1fa2}.v5{background:#ef6c00}.v6{background:#d32f2f}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:100;align-items:flex-end;justify-content:center}
+.modal.open{display:flex}
+.sheet{background:#fff;width:100%;max-width:480px;border-radius:20px 20px 0 0;padding:18px;max-height:90vh;overflow:auto}
+.sheet h2{margin:0 0 6px}.sheet p{color:#666;font-size:13px;margin:0 0 12px}
+.pay-opt{border:2px solid #eee;border-radius:14px;padding:12px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+.pay-opt.selected{border-color:#1a2a6c;background:#f0f2ff}
+.pay-opt b{font-size:15px}.pay-opt span{font-size:12px;color:#666}
+input{width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;margin-bottom:10px;font-size:15px}
+.btn{width:100%;padding:14px;border:0;border-radius:12px;background:#1a2a6c;color:#ffd700;font-weight:900;font-size:17px;cursor:pointer}
+.btn-gold{background:#ffd700;color:#222}
+.close{float:left;border:0;background:#eee;width:32px;height:32px;border-radius:50%;cursor:pointer}
+#buyBar{position:fixed;bottom:0;left:0;right:0;background:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 -4px 20px rgba(0,0,0,.1);z-index:50}
+#buyBar button{background:#1a2a6c;color:#ffd700;border:0;padding:12px 20px;border-radius:12px;font-weight:900;font-size:16px;cursor:pointer}
+.toast{position:fixed;top:20px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:12px;display:none;z-index:200}
+.coins-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:12px}
+.coin-pack{border:2px solid #eee;border-radius:12px;padding:10px;text-align:center;cursor:pointer}
+.coin-pack.selected{border-color:#ffd700;background:#fff7d6}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="top">Watan Chat VIP 👑<small>وطن شات - محفظة • VIP • شحن</small></div>
+<div class="wallet">
+  <b>💰 محفظتي / My Wallet</b>
+  <div class="wallet-row">
+    <div class="wbox">🪙<b id="coinsBal">12,450</b><span>عملات ذهبية</span><button onclick="openRecharge('coins')">شحن عملات +</button></div>
+    <div class="wbox blue">💎<b id="diamondsBal">3,280</b><span>ألماس أزرق</span><button onclick="openRecharge('diamonds')">شحن ألماس +</button></div>
+  </div>
+</div>
+<div class="tabs">
+  <button class="active" onclick="showTab('vip',this)">⭐ VIP</button>
+  <button onclick="showTab('recharge',this)">💰 شحن المحفظة</button>
+</div>
+<div id="tab-vip">
+<div class="grid">
+  <div class="card v1" onclick="selectVIP(this,'V1',16000)"><div class="icon">🦌</div><h3>V1 • VIP</h3><div class="price">16,000 عملة</div><ul><li>شارة خضراء</li><li>ثيم غزال ذهبي</li><li>بدون إعلانات</li></ul><button>تفعيل</button></div>
+  <div class="card v2" onclick="selectVIP(this,'V2',70000)"><div class="icon">🦌</div><h3>V2 • VIP</h3><div class="price">70,000 عملة</div><ul><li>شارة وردية</li><li>إيموجي غزال</li><li>تعزيز صوتي</li></ul><button>تفعيل</button></div>
+  <div class="card v3" onclick="selectVIP(this,'V3',210000)"><div class="icon">🔥</div><h3>V3 • VIP</h3><div class="price">210,000 عملة</div><ul><li>شارة عنقاء</li><li>تأثيرات متحركة</li><li>مكالمات HD</li></ul><button>تفعيل</button></div>
+  <div class="card v4" onclick="selectVIP(this,'V4',490000)"><div class="icon">🐺</div><h3>V4 • VIP</h3><div class="price">490,000 عملة</div><ul><li>شارة ذئب</li><li>إطارات بروفايل</li><li>صالة VIP</li></ul><button>تفعيل</button></div>
+  <div class="card v5" onclick="selectVIP(this,'V5',980000)"><div class="icon">🐯</div><h3>V5 • VIP</h3><div class="price">980,000 عملة</div><ul><li>شارة نمر</li><li>مكافآت مضاعفة</li><li>فلاتر متقدمة</li></ul><button>تفعيل</button></div>
+  <div class="card v6" onclick="selectVIP(this,'V6',2100000)"><div class="icon">🦁</div><h3>V6 • VIP</h3><div class="price">2,100,000 عملة</div><ul><li>شارة أسد</li><li>كل الميزات</li><li>كونسيرج 24/7</li></ul><button>تفعيل</button></div>
+</div>
+</div>
+<div id="tab-recharge" class="hidden">
+  <div class="wallet">
+    <b>اختر باقة الشحن</b><p style="color:#666;font-size:13px">عملات أو ألماس، بعدين اختر طريقة الدفع</p>
+    <div class="coins-grid" id="packs"></div>
+    <button class="btn btn-gold" onclick="openPay()">متابعة للدفع →</button>
+  </div>
+</div>
+<div id="buyBar"><span id="selectedText">اختر مستوى VIP 👆</span><button onclick="openPay()">شراء الآن</button></div>
+<div id="payModal" class="modal" onclick="if(event.target==this) closePay()">
+<div class="sheet">
+  <button class="close" onclick="closePay()">✕</button>
+  <h2 id="payTitle">الدفع</h2><p id="payDesc">اختر طريقة الدفع</p>
+  <div class="pay-opt selected" onclick="selectPay(this,'coins')"><div><b>🪙 الدفع بالعملات</b><br><span id="payCoinsText">رصيدك: 12,450</span></div><span>✔️</span></div>
+  <div class="pay-opt" onclick="selectPay(this,'diamonds')"><div><b>💎 الدفع بالألماس</b><br><span id="payDiamondsText">رصيدك: 3,280</span></div><span></span></div>
+  <div class="pay-opt" onclick="selectPay(this,'visa')"><div><b>💳 فيزا / Mastercard</b><br><span>دفع آمن</span></div><span></span></div>
+  <div class="pay-opt" onclick="selectPay(this,'syriatel')"><div><b>📱 سيريتل كاش / MTN كاش</b><br><span>سوريا</span></div><span></span></div>
+  <div id="visaForm" class="hidden">
+    <input id="cardName" placeholder="اسم صاحب البطاقة">
+    <input id="cardNum" placeholder="رقم البطاقة" maxlength="19">
+    <div style="display:flex;gap:10px"><input id="cardExp" placeholder="MM/YY"><input id="cardCvv" placeholder="CVV"></div>
+  </div>
+  <div id="cashForm" class="hidden">
+    <input id="phoneNum" placeholder="رقم الموبايل 09xxxxxxxx">
+    <p style="font-size:12px">رح يوصلك كود تأكيد على موبايلك</p>
+  </div>
+  <button class="btn" onclick="confirmPay()">تأكيد الدفع</button>
+</div>
+</div>
+<div id="toast" class="toast"></div>
+<script>
+let coins=12450, diamonds=3280;
+let selectedLevel=null, selectedPrice=0, payMethod='coins', selectedPack=null;
+const packs=[
+  {type:'coins', amount:16000, price:'$1.99', label:'16,000 🪙'},
+  {type:'coins', amount:70000, price:'$6.99', label:'70,000 🪙'},
+  {type:'coins', amount:210000, price:'$19.99', label:'210,000 🪙'},
+  {type:'diamonds', amount:500, price:'$2.99', label:'500 💎'},
+  {type:'diamonds', amount:1500, price:'$7.99', label:'1,500 💎'},
+  {type:'diamonds', amount:5000, price:'$24.99', label:'5,000 💎'},
+];
+function renderPacks(){ document.getElementById('packs').innerHTML = packs.map((p,i)=>`<div class="coin-pack" onclick="selectPack(${i},this)"><b>${p.label}</b><br><span>${p.price}</span></div>`).join(''); }
+renderPacks();
+function selectPack(i,el){ selectedPack=packs[i]; document.querySelectorAll('.coin-pack').forEach(c=>c.classList.remove('selected')); el.classList.add('selected'); }
+function showTab(name,btn){ document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); document.getElementById('tab-vip').classList.toggle('hidden', name!=='vip'); document.getElementById('tab-recharge').classList.toggle('hidden', name!=='recharge'); }
+function selectVIP(el,level,price){ document.querySelectorAll('.card').forEach(c=>c.classList.remove('selected')); el.classList.add('selected'); selectedLevel=level; selectedPrice=price; document.getElementById('selectedText').innerText = level+' • '+price.toLocaleString()+' عملة'; }
+function openRecharge(type){ showTab('recharge', document.querySelectorAll('.tabs button')[1]); }
+function openPay(){
+  if(!selectedLevel && !selectedPack){ showToast('اختر مستوى VIP أولاً'); return; }
+  if(selectedPack){ document.getElementById('payTitle').innerText='شحن: '+selectedPack.label; document.getElementById('payDesc').innerText='السعر: '+selectedPack.price; }
+  else { document.getElementById('payTitle').innerText='شراء '+selectedLevel; document.getElementById('payDesc').innerText='السعر: '+selectedPrice.toLocaleString()+' عملة'; }
+  document.getElementById('payCoinsText').innerText='رصيدك: '+coins.toLocaleString();
+  document.getElementById('payDiamondsText').innerText='رصيدك: '+diamonds.toLocaleString();
+  document.getElementById('payModal').classList.add('open');
+}
+function closePay(){ document.getElementById('payModal').classList.remove('open'); }
+function selectPay(el,method){ payMethod=method; document.querySelectorAll('.pay-opt').forEach(o=>o.classList.remove('selected')); el.classList.add('selected'); document.getElementById('visaForm').classList.toggle('hidden', method!=='visa'); document.getElementById('cashForm').classList.toggle('hidden', method!=='syriatel'); }
+function showToast(m){ const t=document.getElementById('toast'); t.innerText=m; t.style.display='block'; setTimeout(()=>t.style.display='none',3000); }
+function updateBal(){ document.getElementById('coinsBal').innerText=coins.toLocaleString(); document.getElementById('diamondsBal').innerText=diamonds.toLocaleString(); }
+function confirmPay(){
+  if(selectedPack){
+    if(payMethod==='visa' && !document.getElementById('cardNum').value){ showToast('دخل رقم البطاقة'); return; }
+    if(payMethod==='syriatel' && !document.getElementById('phoneNum').value){ showToast('دخل رقم الموبايل'); return; }
+    if(selectedPack.type==='coins') coins+=selectedPack.amount; else diamonds+=selectedPack.amount;
+    updateBal(); closePay(); showToast('✅ تم الشحن بنجاح: '+selectedPack.label); selectedPack=null; return;
+  }
+  if(payMethod==='coins'){
+    if(coins < selectedPrice){ showToast('❌ رصيد العملات ما بيكفي، اشحن أولاً'); return; }
+    coins-=selectedPrice; updateBal(); closePay(); showToast('🎉 مبروك! صرت '+selectedLevel);
+  } else if(payMethod==='diamonds'){
+    let need = Math.ceil(selectedPrice/10);
+    if(diamonds < need){ showToast('❌ رصيد الألماس ما بيكفي'); return; }
+    diamonds-=need; updateBal(); closePay(); showToast('🎉 مبروك! صرت '+selectedLevel);
+  } else { closePay(); showToast('جاري تحويلك للدفع الآمن... '+selectedLevel); }
+}
+</script>
+</body>
+</html>
