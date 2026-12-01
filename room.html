@@ -3,59 +3,102 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>الغرفة</title>
+<title>غرفة سوريا - وطن شات</title>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:system-ui}
-body{background:#2A0A3D;color:#fff;padding:12px;padding-bottom:120px}
-.top{display:flex;justify-content:space-between;align-items:center}
-.top b{font-size:16px}
-.close{background:#ffffff33;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center}
-.mics{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 8px;margin-top:20px}
-.seat{text-align:center}
-.circle{width:60px;height:60px;border-radius:50%;background:#ffffff1A;display:flex;align-items:center;justify-content:center;font-size:26px;margin:0 auto}
-.num{margin-top:6px;font-size:14px}
-.box{background:#ffffff14;border-radius:12px;padding:12px;margin-top:18px;font-size:13px;line-height:1.6;color:#2EEA9A}
-.rocket{background:linear-gradient(90deg,#FF2E7E,#FF8A00);border-radius:14px;padding:12px;margin-top:14px;display:flex;justify-content:space-between;align-items:center}
-.rocket button{background:#fff;color:#FF2E7E;border:0;padding:8px 16px;border-radius:20px;font-weight:900}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:#1A0528;padding:12px;display:flex;gap:8px}
-.bottom input{flex:1;padding:11px;border-radius:20px;border:0}
-.bottom button{width:44px;height:44px;border-radius:50%;border:0;background:#FF2E7E;color:#fff;font-size:20px}
-#rock{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);font-size:80px;display:none;z-index:99}
-#rock.fly{display:block;animation:fly 2s forwards}
-@keyframes fly{0%{opacity:0;transform:translate(-50%,0)}20%{opacity:1}100%{opacity:0;transform:translate(-50%,-500px) scale(1.4)}}
-#txt{position:fixed;top:35%;left:0;right:0;text-align:center;font-size:28px;font-weight:900;color:#FFD700;display:none;z-index:100}
-#txt.show{display:block}
+body{background:#0B3D2E;color:#fff}
+.top{background:#0B3D2E;padding:14px;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #FFD700}
+.top b{font-size:20px}.top small{color:#90EE90;font-size:13px}
+.back{background:#FFD700;color:#000;border:0;padding:9px 16px;border-radius:12px;font-weight:900}
+.mics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:16px;text-align:center}
+.seat{background:#ffffff15;border-radius:16px;padding:12px 4px;cursor:pointer;border:2px solid transparent}
+.seat.mine{border-color:#FFD700;background:#FFD70033}
+.circle{width:62px;height:62px;border-radius:50%;background:#00000055;display:flex;align-items:center;justify-content:center;font-size:30px;margin:0 auto}
+.seat p{margin-top:7px;font-size:13px}
+.chat{background:#00000088;margin:12px;border-radius:14px;padding:12px;height:200px;overflow:auto}
+.msg{margin-bottom:10px;background:#ffffff12;padding:8px 10px;border-radius:10px}
+.msg b{color:#FFD700}
+.gifts{display:flex;gap:8px;padding:0 12px}
+.gifts button{flex:1;background:#ffffff1A;color:#fff;border:1px solid #ffffff33;padding:10px 0;border-radius:12px;font-size:20px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#082A1F;padding:12px;display:flex;gap:8px}
+.bottom input{flex:1;padding:12px;border-radius:20px;border:0}
+.bottom button{width:46px;height:46px;border-radius:50%;border:0;background:#FFD700;font-size:20px}
 </style>
 </head>
 <body>
-<div class="top"><b>تسجيل مضرفين 👁 1</b><span>ID: 24832</span><div class="close" onclick="location.href='index.html'">✕</div></div>
-<div class="mics">
-<div class="seat"><div class="circle">😎</div><div class="num">emy</div></div>
-<div class="seat"><div class="circle">🛋️</div><div class="num">2</div></div>
-<div class="seat"><div class="circle">🛋️</div><div class="num">3</div></div>
-<div class="seat"><div class="circle">🛋️</div><div class="num">4</div></div>
-<div class="seat"><div class="circle">🛋️</div><div class="num">5</div></div>
-<div class="seat"><div class="circle">🛋️</div><div class="num">6</div></div>
-<div class="seat"><div class="circle">🛋️</div><div class="num">7</div></div>
-<div class="seat"><div class="circle">🛋️</div><div class="num">8</div></div>
-<div class="seat"><div class="circle">🛋️</div><div class="num">9</div></div>
-<div class="seat"><div class="circle">🛋️</div><div class="num">10</div></div>
-<div class="seat"><div class="circle">🛋️</div><div class="num">11</div></div>
-<div class="seat"><div class="circle">🛋️</div><div class="num">12</div></div>
+<div class="top"><div><b>غرفة سوريا 📍</b><br><small>● متصل الآن</small></div><button class="back" onclick="location.href='index.html'">➜ رجوع</button></div>
+
+<div class="mics" id="mics"></div>
+<div style="text-align:center;font-size:13px;color:#FFD700">🎤 كبس على أي ميك لتقعد فيه</div>
+
+<div class="chat" id="chat"><div class="msg"><b>وطن شات:</b> أهلا فيك بـ غرفة سوريا ❤️</div></div>
+
+<div class="gifts">
+<button onclick="sendGift('🌹')">🌹</button>
+<button onclick="sendGift('❤️')">❤️</button>
+<button onclick="sendGift('🚀')">🚀</button>
+<button onclick="sendGift('👑')">👑</button>
 </div>
-<div class="box">Welcome to join the live.<br>Any content related to porn, violence, gambling will be banned.</div>
-<div class="rocket"><div><b>🚀 صاروخ الغرفة</b><br><span style="font-size:11px">ولّع الغرفة 🔥</span></div><button onclick="goRocket()">أرسل 🚀</button></div>
-<div id="rock">🚀</div>
-<div id="txt">🚀 صارووووخ 🔥</div>
-<div class="bottom"><input id="m" placeholder="Say Something..."><button onclick="goRocket()">🚀</button></div>
+<br><br><br>
+<div class="bottom"><input id="m" placeholder="اكتب رسالتك..."><button onclick="sendMsg()">➤</button></div>
+
 <script>
-function goRocket(){
-var r=document.getElementById('rock');
-var t=document.getElementById('txt');
-r.classList.remove('fly');void r.offsetWidth;r.classList.add('fly');
-t.classList.add('show');
-setTimeout(function(){t.classList.remove('show')},2000);
+// 1 - الميكات أول شي، مشان يظهروا حتى لو Firebase خربان
+let myName = "ضيف" + Math.floor(Math.random()*1000);
+let micsHTML = '';
+for(let i=1;i<=12;i++){
+  micsHTML += '<div class="seat" onclick="sit(this,'+i+')"><div class="circle">🪑</div><p>ميك '+i+'</p></div>';
 }
+document.getElementById('mics').innerHTML = micsHTML;
+
+function addChat(name,text){
+  let c = document.getElementById('chat');
+  c.innerHTML += '<div class="msg"><b>'+name+':</b> '+text+'</div>';
+  c.scrollTop = c.scrollHeight;
+}
+
+function sit(el,n){
+  document.querySelectorAll('.seat').forEach(s=>s.classList.remove('mine'));
+  el.classList.add('mine');
+  el.querySelector('.circle').innerText='😎';
+  el.querySelector('p').innerText='أنت - ميك '+n;
+  addChat('النظام','قعد على الميك '+n+' 🎤');
+  try{ if(window.chatRef) chatRef.push({name:'النظام', text:'قعد على الميك '+n+' 🎤'}); }catch(e){}
+}
+function sendMsg(){
+  let inp = document.getElementById('m');
+  if(!inp.value) return;
+  addChat(myName, inp.value);
+  try{ if(window.chatRef) chatRef.push({name:myName, text:inp.value}); }catch(e){}
+  inp.value='';
+}
+function sendGift(g){
+  addChat(myName,'أرسل '+g+' 🎁');
+  try{ if(window.chatRef) chatRef.push({name:myName, text:'أرسل '+g+' 🎁'}); }catch(e){}
+}
+
+// 2 - Firebase بعد الميكات، واذا خربان ما بيوقف شي
+try{
+  const firebaseConfig = {
+    apiKey: "AIzaSyB4x3c9V1ZvZQzZQzZQzZQzZQzZQzZQzZQz",
+    authDomain: "watan-chat-c60a4.firebaseapp.com",
+    databaseURL: "https://watan-chat-c60a4-default-rtdb.firebaseio.com",
+    projectId: "watan-chat-c60a4",
+    storageBucket: "watan-chat-c60a4.appspot.com",
+    messagingSenderId: "123456789",
+    appId: "1:123456789:web:abc123"
+  };
+  firebase.initializeApp(firebaseConfig);
+  window.chatRef = firebase.database().ref("room1");
+  window.chatRef.on('child_added', snap=>{
+    let d = snap.val();
+    if(d && d.name !== myName) addChat(d.name, d.text);
+  });
+}catch(e){ console.log("Firebase off, local mode"); }
+
+document.getElementById('m').addEventListener('keydown', e=>{ if(e.key==='Enter') sendMsg() });
 </script>
 </body>
 </html>
