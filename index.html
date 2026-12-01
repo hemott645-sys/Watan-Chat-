@@ -5,82 +5,106 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>وطن شات | Watan Chat</title>
 <style>
-*{box-sizing:border-box;font-family:system-ui} body{margin:0;background:#0f0f1a;color:#fff}
-header{background:linear-gradient(90deg,#ff7a00,#ff2d55);padding:14px;text-align:center;font-weight:900;font-size:22px}
-#login{max-width:400px;margin:30px auto;background:#1c1c2e;padding:20px;border-radius:16px}
+*{box-sizing:border-box;font-family:system-ui}
+body{margin:0;transition:.3s}
+body[data-theme="dark"]{background:#0f0f1a;color:#fff}
+body[data-theme="light"]{background:#f2f2f2;color:#111}
+body[data-theme="color"]{background:linear-gradient(180deg,#ff7a00,#ff2d55,#7b2ff7);color:#fff}
+header{padding:14px;text-align:center;font-weight:900;font-size:22px}
+body[data-theme="dark"] header{background:linear-gradient(90deg,#ff7a00,#ff2d55)}
+body[data-theme="light"] header{background:#fff;color:#ff2d55;box-shadow:0 2px 10px #0002}
+body[data-theme="color"] header{background:#111}
+#themes{display:flex;gap:8px;justify-content:center;padding:10px}
+#themes button{width:auto;padding:8px 14px;border-radius:20px;border:0;cursor:pointer;font-weight:900}
+#login{max-width:400px;margin:30px auto;padding:20px;border-radius:16px}
+body[data-theme="dark"] #login{background:#1c1c2e}
+body[data-theme="light"] #login{background:#fff;box-shadow:0 5px 20px #0002}
+body[data-theme="color"] #login{background:#ffffffee;color:#111}
 input,button{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:0}
-input{background:#2a2a40;color:#fff} button{background:#ff7a00;color:#fff;font-weight:900;font-size:16px;cursor:pointer}
-#rooms{display:flex;gap:8px;overflow:auto;padding:10px} .room{background:#2a2a40;padding:8px 14px;border-radius:20px;white-space:nowrap;cursor:pointer} .room.active{background:#ff7a00}
-#chat{height:55vh;overflow:auto;padding:12px} .msg{background:#23233a;margin:8px 0;padding:10px;border-radius:12px} .msg b{color:#ffb347} .msg small{opacity:.6;font-size:11px}
-#sendBox{display:flex;gap:8px;padding:10px} #sendBox input{flex:1} #sendBox button{width:90px}
+input{background:#2a2a40;color:#fff}
+body[data-theme="light"] input{background:#eee;color:#111}
+body[data-theme="color"] input{background:#eee;color:#111}
+button{background:#ff7a00;color:#fff;font-weight:900;font-size:16px;cursor:pointer}
+#rooms{display:flex;gap:8px;overflow:auto;padding:10px}
+.room{padding:8px 14px;border-radius:20px;white-space:nowrap;cursor:pointer;background:#2a2a40}
+body[data-theme="light"] .room{background:#ddd;color:#111}
+body[data-theme="color"] .room{background:#fff;color:#111}
+.room.active{background:#ff7a00;color:#fff!important}
+#chat{height:55vh;overflow:auto;padding:12px}
+.msg{margin:8px 0;padding:10px;border-radius:12px;max-width:85%}
+body[data-theme="dark"] .msg{background:#23233a}
+body[data-theme="light"] .msg{background:#fff;box-shadow:0 2px 8px #0001}
+body[data-theme="color"] .msg{background:#fff;color:#111}
+.msg.me{margin-right:auto;background:#ff7a00!important;color:#fff!important}
+.msg b{color:#ffb347}
+body[data-theme="light"] .msg b{color:#ff2d55}
+.msg small{opacity:.6;font-size:11px}
+#sendBox{display:flex;gap:8px;padding:10px}
+#sendBox input{flex:1}
+#sendBox button{width:90px}
 #online{padding:0 12px;font-size:13px;color:#7CFC00}
+body[data-theme="light"] #online{color:green}
 </style>
 </head>
-<body>
+<body data-theme="dark">
 <header>🇸🇾 وطن شات - WATAN CHAT</header>
+
+<div id="themes">
+<button onclick="setTheme('dark')" style="background:#111;color:#fff">🌙 غامق</button>
+<button onclick="setTheme('light')" style="background:#fff;color:#111">☀️ فاتح</button>
+<button onclick="setTheme('color')" style="background:linear-gradient(90deg,#ff7a00,#ff2d55);color:#fff">🌈 ملون</button>
+</div>
 
 <div id="login">
 <h3 style="text-align:center">أهلا فيك بوطن شات ❤️</h3>
-<input id="name" placeholder="اكتب اسمك... مثال: سيد إبراهيم">
-<button onclick="join()">دخول للدردشة 🔥</button>
+<input id="nameInput" placeholder="اكتب اسمك...">
+<button onclick="enterChat()">فوت على الشات 🚀</button>
 </div>
 
-<div id="app" style="display:none">
+<div id="main" style="display:none">
 <div id="rooms"></div>
-<div id="online">🟢 متصل الآن: <span id="onlineCount">1</span></div>
+<div id="online">🟢 متصل الآن: 1</div>
 <div id="chat"></div>
-<div id="sendBox"><input id="text" placeholder="اكتب رسالتك..."><button onclick="send()">إرسال</button></div>
+<div id="sendBox">
+<input id="msgInput" placeholder="اكتب رسالتك...">
+<button onclick="sendMsg()">إرسال</button>
+</div>
 </div>
 
-<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
 <script>
-const firebaseConfig = {
-  apiKey: "AIzaSyBiNwKfY2kP3aXbuK1QPWpZwmVDFC2sQjk",
-  authDomain: "watan-chat-ec330.firebaseapp.com",
-  databaseURL: "https://watan-chat-ec330-default-rtdb.firebaseio.com",
-  projectId: "watan-chat-ec330",
-  storageBucket: "watan-chat-ec330.firebasestorage.app",
-  messagingSenderId: "150388466081",
-  appId: "1:150388466081:web:9c57ae26f13447242a2be0"
-};
-firebase.initializeApp(firebaseConfig);
-const db = firebase.database();
-let myName="", currentRoom="العام";
-const rooms=["العام","سوريا 🇸🇾","حب ❤️","أغاني 🎵","ألعاب 🎮","ضحك 😂"];
+let myName=localStorage.getItem('watan_name')||'';
+let currentRoom='العام';
+let rooms=['العام','سوريا','حب ❤️','أغاني 🎵','ضحك 😂'];
+let messages=JSON.parse(localStorage.getItem('watan_msgs')||'[]');
+function setTheme(t){document.body.setAttribute('data-theme',t);localStorage.setItem('watan_theme',t)}
+setTheme(localStorage.getItem('watan_theme')||'dark');
 function renderRooms(){
-  document.getElementById('rooms').innerHTML = rooms.map(r=>`<div class="room ${r==currentRoom?'active':''}" onclick="switchRoom('${r}')">${r}</div>`).join('');
+document.getElementById('rooms').innerHTML=rooms.map(r=>`<div class="room ${r===currentRoom?'active':''}" onclick="switchRoom('${r}')">${r}</div>`).join('');
 }
-function switchRoom(r){ currentRoom=r; renderRooms(); loadChat(); }
-function join(){
-  myName=document.getElementById('name').value.trim();
-  if(!myName) return alert('اكتب اسمك أولاً');
-  document.getElementById('login').style.display='none';
-  document.getElementById('app').style.display='block';
-  renderRooms(); loadChat();
-  // حضور
-  const presence = db.ref('online/'+myName);
-  presence.set(true); presence.onDisconnect().remove();
-  db.ref('online').on('value', s=>{ document.getElementById('onlineCount').innerText = s.numChildren()||1 });
+function switchRoom(r){currentRoom=r;renderRooms();renderMsgs()}
+function renderMsgs(){
+let list=messages.filter(m=>m.room===currentRoom);
+document.getElementById('chat').innerHTML=list.map(m=>`<div class="msg ${m.name===myName?'me':''}"><b>${m.name}</b><br>${m.text}<br><small>${m.time}</small></div>`).join('')||'<p style="text-align:center;opacity:.6">لا يوجد رسائل بعد، كن أول من يكتب ✍️</p>';
+document.getElementById('chat').scrollTop=99999;
 }
-function loadChat(){
-  db.ref('rooms/'+currentRoom).off();
-  db.ref('rooms/'+currentRoom).limitToLast(50).on('value', snap=>{
-    const chat=document.getElementById('chat'); chat.innerHTML='';
-    snap.forEach(c=>{
-      const m=c.val();
-      chat.innerHTML+=`<div class="msg"><b>${m.name}</b> <small>${new Date(m.time).toLocaleTimeString('ar-SY',{hour:'2-digit',minute:'2-digit'})}</small><div>${m.text}</div></div>`;
-    });
-    chat.scrollTop=chat.scrollHeight;
-  });
+function enterChat(){
+let v=document.getElementById('nameInput').value.trim();
+if(!v) return alert('اكتب اسمك أولاً');
+myName=v;localStorage.setItem('watan_name',v);
+document.getElementById('login').style.display='none';
+document.getElementById('main').style.display='block';
+renderRooms();renderMsgs();
 }
-function send(){
-  const inp=document.getElementById('text');
-  if(!inp.value.trim()) return;
-  db.ref('rooms/'+currentRoom).push({name:myName, text:inp.value, time:Date.now()});
-  inp.value='';
+function sendMsg(){
+let inp=document.getElementById('msgInput');
+let txt=inp.value.trim(); if(!txt) return;
+messages.push({name:myName,text:txt,room:currentRoom,time:new Date().toLocaleTimeString('ar-SY',{hour:'2-digit',minute:'2-digit'})});
+localStorage.setItem('watan_msgs',JSON.stringify(messages));
+inp.value='';renderMsgs();
 }
-document.getElementById('text')?.addEventListener('keydown', e=>{ if(e.key=='Enter') send() });
+if(myName){document.getElementById('nameInput').value=myName;enterChat()}
+document.getElementById('msgInput')?.addEventListener('keypress',e=>{if(e.key==='Enter') sendMsg()});
+renderRooms();renderMsgs();
 </script>
 </body>
 </html>
