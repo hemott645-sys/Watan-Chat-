@@ -1,0 +1,15 @@
+{
+  "name": "وطن شات",
+  "short_name": "وطن شات",
+  "start_url": "/Watan-Chat-/",
+  "display": "standalone",
+  "background_color": "#0f0f1a",
+  "theme_color": "#ff7a00",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/1946/1946436.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
