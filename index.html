@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<title>Watan Chat 👑 V13000</title>
+<title>Watan Chat 👑 V14000</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
 body{background:#12081F;color:#fff;padding-bottom:80px;overflow-x:hidden}
@@ -20,8 +20,6 @@ body{background:#12081F;color:#fff;padding-bottom:80px;overflow-x:hidden}
 .login-sub{font-size:13px;color:rgba(255,255,255,.9);margin-top:4px}
 .version-badge{background:#000;color:#FFD700;padding:6px 14px;border-radius:20px;font-size:12px;font-weight:900;margin-top:10px;display:inline-block}
 .login-bottom{position:relative;width:100%;padding:16px 0 30px;z-index:10;display:flex;flex-direction:column;gap:12px}
-.big-enter{width:100%;padding:18px;border:none;border-radius:18px;background:#000;color:#fff;font-weight:900;font-size:19px;cursor:pointer;box-shadow:0 10px 25px rgba(0,0,0,.4)}
-.big-enter:active{transform:scale(.97)}
 .login-box{background:#fff;border-radius:18px;padding:14px;box-shadow:0 8px 25px rgba(0,0,0,.2)}
 .login-box-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
 .login-box-head b{font-size:16px;color:#000}
@@ -31,6 +29,11 @@ body{background:#12081F;color:#fff;padding-bottom:80px;overflow-x:hidden}
 .login-box input{width:100%;padding:13px;border-radius:12px;border:1px solid #E5C76B;background:#FFF8E0;color:#000;margin-top:8px;font-size:16px}
 .login-box button{width:100%;padding:16px;border:none;border-radius:12px;background:linear-gradient(45deg,#FFD700,#FF6B00);color:#fff;font-weight:900;margin-top:10px;font-size:16px;cursor:pointer;touch-action:manipulation}
 .login-box button:active{transform:scale(.97)}
+.email-chip{display:none;align-items:center;gap:10px;background:#E8F5E9;border:2px solid #34A853;border-radius:14px;padding:13px;margin-top:10px;cursor:pointer}
+.email-chip.show{display:flex}
+.email-chip .av{width:38px;height:38px;min-width:38px;background:#4285F4;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px}
+.email-chip b{color:#000;font-size:14px}
+.email-chip small{color:#555;font-size:12px}
 .login-terms{text-align:center;font-size:11px;color:rgba(0,0,0,.6);margin-top:4px}
 button.login-skip{width:100%;background:transparent;border:none;color:#fff;font-size:14px;margin-top:6px;text-decoration:underline;cursor:pointer;text-shadow:0 1px 5px #000;padding:12px}
 .card{background:#1E0F33;border:1px solid #3A2060;border-radius:16px;padding:16px;margin-top:12px}
@@ -85,12 +88,15 @@ input{width:100%;padding:13px;border-radius:12px;border:1px solid #3A2060;backgr
 </head>
 <body>
 <div class="login-page" id="loginPage">
-<div class="login-logo-wrap"><div class="login-logo"><div><b>Watan</b><small>WATAN CHAT</small></div></div><div class="login-title">👑 WATAN CHAT</div><div class="login-sub">غرف صوتية • هدايا • مدفع الهدايا 💣</div><div class="version-badge">نسخة 13000 - جديدة ✅</div></div>
+<div class="login-logo-wrap"><div class="login-logo"><div><b>Watan</b><small>WATAN CHAT</small></div></div><div class="login-title">👑 WATAN CHAT</div><div class="login-sub">غرف صوتية • هدايا • مدفع الهدايا 💣</div><div class="version-badge">نسخة 14000 - جديدة ✅</div></div>
 <div class="login-bottom">
-<button type="button" class="big-enter" onclick="fastEnter()" ontouchstart="fastEnter()">👑 دخول سريع - اكبس هون وادخل فورا 👑</button>
-<div class="login-box"><div class="login-box-head"><span class="g-icon">G</span><b>Sign in with Google</b></div><input id="googleEmail" type="email" placeholder="ايميلك - example@gmail.com"><input id="googleName" placeholder="اسمك - ابراهيم"><button type="button" onclick="loginGoogle()" ontouchstart="loginGoogle()">دخول بـ Google 📧</button></div>
-<div class="login-box"><div class="login-box-head"><span class="phone-icon">📱</span><b>Sign in with Phone</b></div><input id="phoneNum" type="tel" placeholder="رقمك - 050722339"><button type="button" onclick="sendCode()" ontouchstart="sendCode()">ارسال كود 📱</button><div id="codeBox" style="display:none"><input id="phoneCode" placeholder="الكود - جرب 1234"><button type="button" onclick="verifyCode()" ontouchstart="verifyCode()">تأكيد ودخول ✅</button></div></div>
-<div class="login-box"><div class="login-box-head"><span class="acc-icon">✉️</span><b>Sign in with Email</b></div><input id="emailAddr" type="email" placeholder="بريدك الالكتروني"><input id="emailPass" type="password" placeholder="كلمة السر"><button type="button" onclick="loginEmail()" ontouchstart="loginEmail()">دخول بالبريد ✉️</button></div>
+<div class="login-box"><div class="login-box-head"><span class="g-icon">G</span><b>Sign in with Google</b></div>
+<input id="googleEmail" type="email" placeholder="اكبس هون واختار ايميلك 👇" onclick="showEmailChip()" onfocus="showEmailChip()" oninput="updateChip()">
+<input id="googleName" placeholder="اسمك - ابراهيم">
+<div class="email-chip" id="emailChip" onclick="enterWithEmail()" ontouchstart="enterWithEmail()"><div class="av" id="chipAvatar">ا</div><div style="flex:1"><b id="chipEmailText">ادخل بهذا الايميل</b><br><small>اكبس هون لتدخل على التطبيق 👆</small></div><b style="color:#34A853;font-size:20px">➡️</b></div>
+<button type="button" onclick="loginGoogle()">دخول بـ Google 📧</button></div>
+<div class="login-box"><div class="login-box-head"><span class="phone-icon">📱</span><b>Sign in with Phone</b></div><input id="phoneNum" type="tel" placeholder="رقمك - 050722339"><button type="button" onclick="sendCode()">ارسال كود 📱</button><div id="codeBox" style="display:none"><input id="phoneCode" placeholder="الكود - جرب 1234"><button type="button" onclick="verifyCode()">تأكيد ودخول ✅</button></div></div>
+<div class="login-box"><div class="login-box-head"><span class="acc-icon">✉️</span><b>Sign in with Email</b></div><input id="emailAddr" type="email" placeholder="بريدك الالكتروني"><input id="emailPass" type="password" placeholder="كلمة السر"><button type="button" onclick="loginEmail()">دخول بالبريد ✉️</button></div>
 <div class="login-terms">By continuing you agree to Terms of service<br>Privacy Policy</div>
 <button type="button" class="login-skip" onclick="skipLogin()">دخول كضيف بدون تسجيل ➡️</button>
 </div>
@@ -117,4 +123,7 @@ input{width:100%;padding:13px;border-radius:12px;border:1px solid #3A2060;backgr
 <div class="bottom"><div onclick="go('home')" id="b-home" class="active"><span>🏠</span>الرئيسية</div><div onclick="go('room')" id="b-room"><span>🎤</span>الغرف</div><div onclick="go('gifts')" id="b-gifts"><span>🎁</span>هدايا</div><div onclick="go('messages')" id="b-messages"><span>💬</span>رسائل</div><div onclick="go('profile')" id="b-profile"><span>👤</span>بروفايلي</div></div>
 <script>
 var giftsData={trend:[['🌹','وردة',100],['❤️','قلب',500],['🔥','نار',1000],['👑','تاج',5000],['🦁','اسد',20000],['🎤','مايك',800],['⭐','نجمة',300],['🍫','شوكولا',200]],luck:[['🍀','حظ',500],['🎰','سلوت',2000],['🎲','نرد',1000],['🧧','ظرف حظ',5000],['💰','كنز',10000],['🎁','صندوق حظ',3000],['🍾','شمبانيا',1500],['💎','الماس حظ',8000]],cp:[['💞','قلب CP',1000],['💍','خاتم',10000],['🌹','باقة CP',2000],['💑','عشاق',5000],['🏩','بيت حب',15000],['💘','سهم حب',800],['🦢','بجعة',3000],['🌙','قمرنا',2500]],aristo:[['👑','تاج ملكي',50000],['🏰','قصر',100000],['🚗','رولز رويس',80000],['✈️','طائرة',120000],['🦁','اسد ذهبي',60000],['💎','تاج الماس',90000],['👸','ملكة',70000],['🤴','ملك',70000]],love:[['❤️','قلب',500],['🌹','وردة',100],['💋','قبلة',800],['🧸','دبدوب',1200],['💐','باقة',2500],['🍫','شوكولا',200],['💌','رسالة حب',600],['🌷','توليب',300]],lux:[['🦁','اسد',20000],['👑','تاج',5000],['🏰','قصر',100000],['🚗','سيارة',10000],['💎','الماس',15000],['✈️','طائرة',120000],['🛥️','يخت',90000],['🏆','كأس',5000]]};
-var current
+var currentCat='trend';var selectedGift='';var selectedPrice=0;var fireCount=0;
+function showEmailChip(){var e=document.getElementById('googleEmail').value.trim();var chip=document.getElementById('emailChip');if(e&&e.indexOf('@')>-1){document.getElementById('chipEmailText').innerText=e;document.getElementById('chipAvatar').innerText=e.charAt(0).toUpperCase();chip.classList.add('show')}else{try{var saved=localStorage.getItem('watan_last_email');if(saved){document.getElementById('googleEmail').value=saved;document.getElementById('chipEmailText').innerText=saved;document.getElementById('chipAvatar').innerText=saved.charAt(0).toUpperCase();chip.classList.add('show')}}catch(err){}}}
+function updateChip(){var e=document.getElementById('googleEmail').value.trim();if(e&&e.indexOf('@')>-1){document.getElementById('chipEmailText').innerText=e;document.getElementById('chipAvatar').innerText=e.charAt(0).toUpperCase();document.getElementById('emailChip').classList.add('show')}}
+function enterWithEmail(){var email=document.getElementById('googleEmail').value.trim();if(!email){try{email=localStorage.getItem('watan_last_email')||''}catch(e){}}if(!email){alert('اكتب ايميلك اولاً -
