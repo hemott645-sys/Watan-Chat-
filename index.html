@@ -2,130 +2,136 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>وطن شات - WATAN CHAT</title>
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#ff7a00">
-<link rel="icon" href="https://cdn-icons-png.flaticon.com/512/1946/1946436.png">
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <style>
-*{box-sizing:border-box;font-family:system-ui,Tahoma}
-body{margin:0;background:#0f0f1a;color:#fff}
-body[data-theme="light"]{background:#f2f2f2;color:#111}
-body[data-theme="light"] select,body[data-theme="light"] input,body[data-theme="light"] textarea{background:#eee;color:#111}
-header{background:linear-gradient(90deg,#ff7a00,#ff2d55,#8b2ff7);color:#fff;text-align:center;font-weight:900;font-size:22px;position:sticky;top:0;z-index:10;padding:14px}
-header span{font-size:13px;opacity:.8}
-.page{display:none;padding:14px;max-width:480px;margin:auto}
-.page.active{display:block}
-.card{background:#1c1c2e;padding:14px;border-radius:16px;margin-bottom:12px}
-body[data-theme="light"] .card{background:#fff;box-shadow:0 5px 20px #0002}
-input,select,textarea{width:100%;padding:12px;margin:6px 0;border-radius:12px;border:0;font-size:15px;background:#2a2a40;color:#fff}
-button{width:100%;padding:12px;margin:6px 0;border-radius:12px;border:0;font-size:15px;background:#ff7a00;color:#fff;font-weight:700;cursor:pointer}
-.btn2{background:#2a2a40}
-.msg{background:#2a2a40;padding:10px 12px;border-radius:14px;max-width:88%;line-height:1.5;margin:6px 0}
-.msg.me{background:#ff7a00!important;color:#fff!important;margin-left:auto}
-.bottom{position:fixed;bottom:0;right:0;left:0;display:flex;max-width:480px;margin:auto;z-index:20;background:#111;padding-bottom:env(safe-area-inset-bottom)}
-.bottom button{background:#111;color:#aaa;font-size:13px;margin:0;padding:10px 4px;border-radius:0}
-.bottom button.active{background:#ff7a00;color:#fff}
-nav{display:flex;gap:8px;overflow-x:auto}
-nav button{white-space:nowrap}
-.profile{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,#ff7a00,#ff2d55);display:flex;align-items:center;justify-content:center;font-size:30px;margin:auto}
-.badge{background:#22c55e;color:#fff;padding:3px 10px;border-radius:20px;font-size:12px}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
+body{background:#0b3d2e;color:#fff;max-width:480px;margin:auto;min-height:100vh}
+header{background:#07301f;border-bottom:2px solid #d4af37;padding:12px 15px;display:flex;align-items:center;justify-content:space-between}
+header h1{color:#d4af37;font-size:24px}
+header h1 span{font-size:12px;color:#fff;display:block}
+.avatar{width:50px;height:50px;border-radius:50%;border:2px solid #d4af37;object-fit:cover}
+.search{margin:15px;background:#234d3f;border-radius:25px;padding:10px 15px;display:flex;justify-content:space-between;color:#d4af37}
+.tabs{display:flex;gap:8px;padding:0 15px}
+.tabs button{flex:1;background:#d4af37;color:#000;border:none;padding:8px;border-radius:20px;font-weight:bold}
+.tabs button.off{background:#334d43;color:#fff}
+.rooms{padding:15px;display:flex;flex-direction:column;gap:12px}
+.room{background:#000;border:1px solid #d4af37;border-radius:12px;padding:12px;display:flex;align-items:center;justify-content:space-between;cursor:pointer}
+.room-right{display:flex;align-items:center;gap:10px}
+.icon{width:50px;height:50px;background:#0b3d2e;border:1px solid #d4af37;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px}
+.room b{font-size:18px}
+.room p{font-size:13px;color:#ccc}
+.room small{color:#d4af37;font-size:12px}
+.badge{background:#22c55e;color:#fff;padding:2px 8px;border-radius:12px;font-size:12px;font-weight:bold}
+.left{text-align:center;min-width:60px}
+.left .time{font-size:12px;color:#ddd}
+.bottom{position:fixed;bottom:0;left:0;right:0;max-width:480px;margin:auto;background:#07301f;border-top:2px solid #d4af37;display:flex;justify-content:space-around;padding:10px 0;color:#d4af37;font-weight:bold}
+#chatView{display:none;flex-direction:column;height:100vh;background:#0b3d2e}
+.chatHead{background:#07301f;border-bottom:2px solid #d4af37;padding:12px;display:flex;align-items:center;gap:10px}
+.chatHead button{background:#d4af37;border:none;padding:6px 12px;border-radius:10px;font-weight:bold}
+#messages{flex:1;overflow-y:auto;padding:15px;display:flex;flex-direction:column;gap:10px}
+.msg{background:#000;border:1px solid #333;padding:10px 12px;border-radius:12px;max-width:80%}
+.msg.me{background:#d4af37;color:#000;align-self:flex-start}
+.msg b{font-size:13px;display:block;margin-bottom:3px}
+.inputBar{display:flex;gap:8px;padding:10px;background:#07301f;border-top:2px solid #d4af37}
+.inputBar input{flex:1;padding:12px;border-radius:20px;border:none;outline:none}
+.inputBar button{background:#d4af37;border:none;padding:0 18px;border-radius:20px;font-weight:bold;font-size:18px}
 </style>
 </head>
-<body data-theme="dark">
+<body>
 
-<header>وطن شات ❤️<br><span>WATAN CHAT</span></header>
-
-<!-- الدخول -->
-<div id="loginPage" class="page active">
-  <div class="card">
-    <h2>أهلاً فيك 🇸🇾</h2>
-    <p style="opacity:.8">شات سوري، دردشات، رومات ووكالات للشباب</p>
-    <input id="loginName" placeholder="اسمك ...">
-    <select id="loginCity">
-      <option>الحسكة</option><option>القامشلي</option><option>دمشق</option><option>حلب</option><option>حمص</option><option>حماة</option><option>اللاذقية</option><option>طرطوس</option><option>دير الزور</option><option>الرقة</option><option>ادلب</option><option>درعا</option><option>السويداء</option>
-    </select>
-    <button onclick="enterChat()">فوت على الشات 🚀</button>
-  </div>
+<div id="homeView">
+<header>
+<img class="avatar" src="https://i.imgur.com/3GvwWk8.png" onerror="this.src='https://via.placeholder.com/50'">
+<h1>وطن شات<span>WATAN CHAT</span></h1>
+</header>
+<div class="search"><span>بحث عن محادثة...</span><span>🔍</span></div>
+<div class="tabs"><button>الدردشات</button><button>المجموعات</button><button class="off"></button></div>
+<div class="rooms" id="roomsList"></div>
+<div style="height:70px"></div>
+<div class="bottom"><span>الدردشات 💬</span><span>المكالمات</span><span>الحالات</span><span>الدردشات</span></div>
 </div>
 
-<!-- الشات -->
-<div id="chatPage" class="page">
-  <div style="display:flex;justify-content:space-between;align-items:center"><b id="helloName">أهلاً</b><span class="badge">● متصل الآن</span></div>
-  <div id="msgs"></div>
-  <div style="display:flex;gap:6px;margin-top:10px">
-    <button onclick="addEmoji('❤️')" style="width:auto">❤️</button>
-    <button onclick="addEmoji('😂')" style="width:auto">😂</button>
-    <button onclick="addEmoji('🔥')" style="width:auto">🔥</button>
-    <button onclick="addEmoji('🇸🇾')" style="width:auto">🇸🇾</button>
-  </div>
-  <div style="display:flex;gap:6px">
-    <input id="msgInput" placeholder="اكتب رسالتك ...">
-    <button onclick="sendMsg()" style="width:90px">إرسال</button>
-  </div>
-  <div style="padding-bottom:70px"></div>
+<div id="chatView">
+<div class="chatHead">
+<button onclick="goBack()">➜ رجوع</button>
+<div class="icon" id="chatIcon">💬</div>
+<div><b id="chatTitle">الغرفة العامة</b><br><small style="color:#22c55e">● متصل الآن - الكل بيشوف رسائلك</small></div>
+</div>
+<div id="messages"></div>
+<div class="inputBar">
+<input id="msgInput" placeholder="اكتب رسالتك هنا...">
+<button onclick="sendMsg()">➤</button>
+</div>
 </div>
 
-<!-- الغرف -->
-<div id="roomsPage" class="page">
-  <h3>🏠 الغرف</h3>
-  <p style="opacity:.7">اختار غرفة وفوت دردش مع ولاد بلدك</p>
-  <div  <p style="opacity:.7">اختار غرفة وفوت دردش مع ولاد بلدك</p>
-  <div id="roomsList"></div>
-</div>
-
-<div id="profilePage" class="page">
-  <div class="card" style="text-align:center">
-    <div class="profile">👤</div>
-    <h3 id="profileName">--</h3>
-    <p id="profileCity"></p>
-    <input id="statusInput" placeholder="حالتك ...">
-    <button onclick="saveStatus()">حفظ الحالة</button>
-    <button class="btn2" onclick="logout()">تسجيل خروج</button>
-  </div>
-</div>
-
-<div id="agencyPage" class="page">
-  <h3>🏢 الوكالات</h3>
-  <div class="card">وكالة وطن الرسمية<br>الكود : WATAN1<br><button>نسخ الكود</button></div>
-</div>
-
-<div id="settingsPage" class="page">
-  <h3>⚙️ اعدادات</h3>
-  <button onclick="setTheme('dark')">🌙 وضع ليلي</button>
-  <button onclick="setTheme('light')">☀️ وضع نهاري</button>
-  <input id="newName" placeholder="اسم جديد ...">
-  <button onclick="changeName()">حفظ الاسم الجديد</button>
-</div>
-
-<div class="bottom" id="bottomNav" style="display:none">
-  <button onclick="showPage('chatPage',this)">💬 الشات</button>
-  <button onclick="showPage('roomsPage',this)">🏠 الغرف</button>
-  <button onclick="showPage('profilePage',this)">👤 بروفايلي</button>
-  <button onclick="showPage('agencyPage',this)">🏢 الوكالات</button>
-  <button onclick="showPage('settingsPage',this)">⚙️ اعدادات</button>
-</div><script>
-let myName = localStorage.getItem('watan_name')||'';
-let myCity = localStorage.getItem('watan_city')||'الحسكة';
-let myStatus = localStorage.getItem('watan_status')||'مشتاق للوطن ❤️';
-let msgs = JSON.parse(localStorage.getItem('watan_msgs')||'[]');
-let rooms = ['🇸🇾 سوريا العامة','😂 ضحك وفرفشة','🎵 أغاني','❤️ حب ورومانسية','📰 أخبار','⚽ رياضة'];
-function renderRooms(){ document.getElementById('roomsList').innerHTML = rooms.map(r=>`<div class="card">${r}<button onclick="joinRoom('${r}')">فوت على الغرفة</button></div>`).join(''); }
-function joinRoom(r){ showPage('chatPage', document.querySelector('.bottom button')); addMsg('النظام','فوتت على غرفة '+r); }
-function renderMsgs(){ document.getElementById('msgs').innerHTML = msgs.map(m=>`<div class="msg ${m.name===myName?'me':''}"><b>${m.name}</b><br>${m.text}</div>`).join(''); }
-function addMsg(name,text){ msgs.push({name,text}); localStorage.setItem('watan_msgs',JSON.stringify(msgs)); renderMsgs(); }
-function sendMsg(){ let inp=document.getElementById('msgInput'); if(!inp.value.trim()) return; addMsg(myName, inp.value); inp.value=''; }
-function addEmoji(e){ document.getElementById('msgInput').value += e; }
-function showPage(id,btn){ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active')); document.getElementById(id).classList.add('active'); document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('active')); if(btn) btn.classList.add('active'); if(id==='profilePage'){ document.getElementById('profileName').innerText=myName; document.getElementById('profileCity').innerText=myCity+' - '+myStatus; } }
-function enterChat(){ let n=document.getElementById('loginName').value.trim(); if(!n){ alert('اكتب اسمك بالأول'); return; } myName=n; myCity=document.getElementById('loginCity').value; localStorage.setItem('watan_name',myName); localStorage.setItem('watan_city',myCity); document.getElementById('loginPage').classList.remove('active'); document.getElementById('bottomNav').style.display='flex'; document.getElementById('helloName').innerText='أهلاً '+myName; showPage('chatPage',document.querySelector('.bottom button')); if(msgs.length===0) addMsg('وطن شات','أهلاً فيك يا '+myName+' ❤️ نورت وطن شات'); renderMsgs(); renderRooms(); }
-function changeName(){ let n=document.getElementById('newName').value.trim(); if(!n) return; myName=n; localStorage.setItem('watan_name',n); alert('تم تغيير الاسم لـ '+n); }
-function saveStatus(){ myStatus=document.getElementById('statusInput').value||myStatus; localStorage.setItem('watan_status',myStatus); alert('تم حفظ حالتك ❤️'); }
-function setTheme(t){ document.body.setAttribute('data-theme',t); localStorage.setItem('watan_theme',t); }
-function logout(){ localStorage.removeItem('watan_name'); location.reload(); }
-if(myName){ document.getElementById('loginPage').classList.remove('active'); document.getElementById('bottomNav').style.display='flex'; document.getElementById('helloName').innerText='أهلاً '+myName; showPage('chatPage',document.querySelector('.bottom button')); renderMsgs(); renderRooms(); } else { renderRooms(); renderMsgs(); }
-</script>
 <script>
-if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js'); }
+const firebaseConfig = {
+  apiKey: "AIzaSyC7rUS7QsNTz3lvbo1B2eKCFCpvmprTIBg",
+  authDomain: "watan-chat-c60a4.firebaseapp.com",
+  projectId: "watan-chat-c60a4",
+  storageBucket: "watan-chat-c60a4.firebasestorage.app",
+  messagingSenderId: "475641995902",
+  appId: "1:475641995902:web:a58ab6098dcbdc746b6e2f",
+  databaseURL: "https://watan-chat-c60a4-default-rtdb.firebaseio.com"
+};
+firebase.initializeApp(firebaseConfig);
+const db = firebase.database();
+
+let rooms=[
+{id:"general",name:"الغرفة العامة",icon:"👥",last:"مرحباً بالجميع 👋 كيف الحال؟",online:"1.2k",time:"الآن"},
+{id:"syria",name:"غرفة سوريا",icon:"📍",last:"تمام الحمدلله، كيف وضع الطقس عندكم؟",online:"856",time:"10:34 م"},
+{id:"love",name:"غرفة الحب",icon:"❤️",last:"يسعد مساكن، نورتوا ❤️",online:"512",time:"9:12 م"},
+{id:"songs",name:"غرفة الأغاني",icon:"🎵",last:"عم يشغل عبد الحليم هلق 🎶",online:"1.1k",time:"أمس"},
+{id:"news",name:"غرفة الأخبار",icon:"📰",last:"أخبار اليوم: انخفاض درجات الحرارة",online:"743",time:"أمس"},
+{id:"games",name:"غرفة الألعاب",icon:"🎮",last:"مين جاهز جولة PUBG؟ 🔥",online:"320",time:"أمس"},
+];
+let currentRoom="general";
+let userName=localStorage.getItem("watan_name")||prompt("شو اسمك؟")||"ضيف";
+localStorage.setItem("watan_name",userName);
+let listener=null;
+
+function renderRooms(){
+document.getElementById("roomsList").innerHTML=rooms.map(r=>`
+<div class="room" onclick="openRoom('${r.id}')">
+<div class="room-right"><div class="icon">${r.icon}</div><div><b>${r.name}</b><p>${r.last}</p><small>● متصل ${r.online}</small></div></div>
+<div class="left"><div class="time">${r.time}</div><div class="badge">${r.online}</div></div>
+</div>`).join("");
+}
+function openRoom(id){
+currentRoom=id;
+let r=rooms.find(x=>x.id==id);
+document.getElementById("chatTitle").innerText=r.name;
+document.getElementById("chatIcon").innerText=r.icon;
+document.getElementById("homeView").style.display="none";
+document.getElementById("chatView").style.display="flex";
+if(listener) listener.off();
+listener=db.ref("rooms/"+currentRoom);
+listener.on("value", snap=>{
+let data=snap.val()||{};
+let msgs=Object.values(data);
+if(msgs.length==0) msgs=[{name:"وطن شات",text:"أهلا فيك بـ "+r.name+" ❤️"}];
+document.getElementById("messages").innerHTML=msgs.map(m=>`<div class="msg ${m.name==userName?'me':''}"><b>${m.name}</b>${m.text}</div>`).join("");
+let box=document.getElementById("messages"); box.scrollTop=box.scrollHeight;
+});
+}
+function goBack(){
+if(listener) listener.off();
+document.getElementById("homeView").style.display="block";
+document.getElementById("chatView").style.display="none";
+renderRooms();
+}
+function sendMsg(){
+let inp=document.getElementById("msgInput");
+if(!inp.value.trim())return;
+db.ref("rooms/"+currentRoom).push({name:userName,text:inp.value,time:Date.now()});
+let r=rooms.find(x=>x.id==currentRoom); r.last=inp.value; r.time="الآن";
+inp.value="";
+}
+document.getElementById("msgInput").addEventListener("keypress",e=>{if(e.key=="Enter")sendMsg()});
+renderRooms();
 </script>
 </body>
 </html>
