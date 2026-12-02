@@ -132,7 +132,7 @@ function renderGifts(){document.getElementById('giftList').innerHTML=G.map(funct
 function sendGift(n,p){if(cur.points<p){alert('نقاطك غير كافية');return}cur.points-=p;localStorage.setItem('watan_user',JSON.stringify(cur));document.getElementById('p-points').innerText=cur.points;closeGifts();alert('تم إرسال '+n+' 🎁');var d=document.createElement('div');d.className='msg';d.innerHTML='<b>'+cur.name+' أرسل '+n+'</b>';document.getElementById('chatBox').appendChild(d)}
 checkLogin();
 </script>
-</body>
+
 <!-- شريط ربط كل الصفحات - WATAN -->
 <div style="position:fixed;bottom:0;left:0;right:0;background:#0f0f1a;border-top:2px solid #FFD700;display:flex;justify-content:space-around;padding:10px 5px;z-index:9999;font-family:Arial;">
   <a href="index.html" style="color:#FFD700;text-decoration:none;font-size:13px;text-align:center;">🏠<br>الرئيسية</a>
