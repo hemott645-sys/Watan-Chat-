@@ -1,23 +1,30 @@
 {
-  "name": "وطن شات",
-  "short_name": "وطن شات",
-  "start_url": "/Watan-Chat-/",
-  "scope": "/Watan-Chat-/",
+  "name": "WATAN CHAT",
+  "short_name": "WATAN",
+  "description": "تحدث - تعرف - استمتع",
+  "start_url": "./index.html",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#0f0f1a",
-  "theme_color": "#ff7a00",
+  "theme_color": "#FFD700",
   "icons": [
     {
-      "src": "IMG-20261201-WA0138.jpg",
+      "src": "icon-192.png",
       "sizes": "192x192",
-      "type": "image/jpeg",
+      "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "IMG-20261201-WA0138.jpg",
+      "src": "icon-192.png",
       "sizes": "512x512",
-      "type": "image/jpeg",
+      "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
