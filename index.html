@@ -130,6 +130,123 @@ function exitRoom(){if(confirm('بدك تطلعي من الغرفة؟')){go('hom
 function copyId(){navigator.clipboard?.writeText('88234190');toast('تم نسخ المعرف: 88234190 📋')}
 function sendMsg(){let i=document.getElementById('msgInput');if(!i.value.trim())return;let d=document.createElement('div');d.className='chat-msg';d.innerHTML='<b>نورة:</b><br>'+i.value;i.value='';document.getElementById('chatList').appendChild(d);trophy+=5;document.querySelector('.trophy').textContent='🏆 '+trophy.toLocaleString()}
 document.getElementById('msgInput')?.addEventListener('keypress',e=>{if(e.key==='Enter')sendMsg()});
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WATAN CHAT - وطن شات</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial;background:#0f0f1a;color:#fff;min-height:100vh}
+header{background:linear-gradient(90deg,#FFD700,#ff8c00);color:#000;padding:15px;text-align:center;font-weight:900;font-size:22px;position:sticky;top:0;z-index:10}
+header small{display:block;font-size:13px;font-weight:400}
+.wrap{max-width:500px;margin:auto;padding:12px;padding-bottom:90px}
+.namebox{background:#1e1e30;border:1px solid #FFD700;border-radius:12px;padding:12px;margin-bottom:12px}
+.namebox input{width:100%;padding:12px;border-radius:8px;border:none;font-size:16px;margin-top:8px;text-align:center}
+.room{background:#1e1e30;border:1px solid #333;border-radius:14px;padding:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.room.active{border-color:#FFD700;background:#2a2a10}
+.room b{font-size:17px}
+.room span{font-size:12px;color:#aaa;display:block;margin-top:4px}
+.room button{background:#FFD700;border:none;padding:10px 14px;border-radius:20px;font-weight:900;cursor:pointer}
+#voiceBox{display:none;background:#000;border:2px solid #FFD700;border-radius:14px;overflow:hidden;margin-bottom:12px}
+#voiceBox .top{background:#FFD700;color:#000;padding:10px;display:flex;justify-content:space-between;font-weight:900}
+#voiceBox .top button{background:#000;color:#fff;border:none;padding:6px 12px;border-radius:20px}
+#voiceBox iframe{width:100%;height:480px;border:none;background:#000}
+.chat{background:#1e1e30;border-radius:14px;padding:12px}
+.msg{background:#2a2a3a;padding:9px 12px;border-radius:12px;margin-bottom:8px}
+.msg b{color:#FFD700}
+.inputrow{display:flex;gap:8px;margin-top:10px}
+.inputrow input{flex:1;padding:12px;border-radius:20px;border:none}
+.inputrow button{background:#FFD700;border:none;padding:0 18px;border-radius:20px;font-weight:900}
+.foot{position:fixed;bottom:0;left:0;right:0;background:#FFD700;color:#000;text-align:center;padding:10px;font-weight:900}
+</style>
+</head>
+<body>
+<header>WATAN CHAT 👑<small>سيرفر الشرق الاوسط - سوريا • تركيا • مصر • العراق • الاردن</small></header>
+<div class="wrap">
+
+<div class="namebox">
+<b>👤 اسمك:</b>
+<input id="myName" value="نورة" placeholder="اكتبي اسمك" onchange="saveName()">
+<div style="font-size:12px;color:#aaa;margin-top:6px">اسمك بينحفظ - مرة وحدة بس</div>
+</div>
+
+<div id="voiceBox">
+<div class="top"><span id="voiceTitle">🎙️ غرفة الصوت</span><button onclick="leaveVoice()">✕ اطلع</button></div>
+<iframe id="voiceFrame" allow="camera; microphone; fullscreen; display-capture"></iframe>
+</div>
+
+<div class="room active" id="room-eagle">
+<div><b>🦅 غرفة النسر الذهبي</b><span>🏆 12,450 • الكل - الشرق الاوسط كلو</span></div>
+<button onclick="joinVoice('watan-eagle-gold','🦅 غرفة النسر الذهبي','room-eagle')">🎙️ ادخل الصوت</button>
+</div>
+
+<div class="room" id="room-egypt">
+<div><b>🇪🇬 غرفة مصر</b><span>🔥 القاهرة • الاسكندرية • كل مصر</span></div>
+<button onclick="joinVoice('watan-egypt-2026','🇪🇬 غرفة مصر','room-egypt')">🎙️ ادخل الصوت</button>
+</div>
+
+<div class="room" id="room-syria">
+<div><b>🇸🇾 غرفة سوريا</b><span>دمشق • حلب • الحسكة • كل سوريا</span></div>
+<button onclick="joinVoice('watan-syria-2026','🇸🇾 غرفة سوريا','room-syria')">🎙️ ادخل الصوت</button>
+</div>
+
+<div class="room" id="room-turkey">
+<div><b>🇹🇷 غرفة تركيا</b><span>اسطنبول • انقرة • غازي عنتاب</span></div>
+<button onclick="joinVoice('watan-turkey-2026','🇹🇷 غرفة تركيا','room-turkey')">🎙️ ادخل الصوت</button>
+</div>
+
+<div class="room" id="room-iraq">
+<div><b>🇮🇶 غرفة العراق</b><span>بغداد • اربيل • البصرة</span></div>
+<button onclick="joinVoice('watan-iraq-2026','🇮🇶 غرفة العراق','room-iraq')">🎙️ ادخل الصوت</button>
+</div>
+
+<div class="room" id="room-middle">
+<div><b>🌍 غرفة الشرق الاوسط</b><span>كل الدول مع بعض - مصر + تركيا + سوريا</span></div>
+<button onclick="joinVoice('watan-middle-east-all','🌍 غرفة الشرق الاوسط','room-middle')">🎙️ ادخل الصوت</button>
+</div>
+
+<div class="chat" id="chatBox">
+<div class="msg"><b>نورة 👑:</b> اهلا فيكن بغرفة النسر الذهبي 🦅</div>
+<div class="msg"><b>مصر 🇪🇬:</b> اهلا نورة - سمعتيني ؟</div>
+</div>
+<div class="inputrow">
+<input id="msgInput" placeholder="اكتبي رسالة...">
+<button onclick="sendMsg()">ارسال</button>
+</div>
+
+</div>
+<div class="foot">🎙️ كبسي على اي غرفة - قولي الووو - الكل بيسمعك</div>
+
+<script>
+let myName = localStorage.getItem('watan_name') || 'نورة';
+document.getElementById('myName').value = myName;
+function saveName(){
+  myName = document.getElementById('myName').value || 'نورة';
+  localStorage.setItem('watan_name', myName);
+}
+function joinVoice(roomName, title, roomId){
+  document.querySelectorAll('.room').forEach(r=>r.classList.remove('active'));
+  document.getElementById(roomId).classList.add('active');
+  document.getElementById('voiceTitle').innerText = '🎙️ ' + title;
+  document.getElementById('voiceBox').style.display = 'block';
+  // سيرفر مجاني عالمي - يغطي الشرق الاوسط + تركيا + مصر
+  document.getElementById('voiceFrame').src = 'https://meet.jit.si/' + roomName + '#userInfo.displayName="' + encodeURIComponent(myName) + '"&config.prejoinConfig.enabled=false&config.startWithAudioMuted=false&config.startWithVideoMuted=true';
+  document.getElementById('voiceBox').scrollIntoView({behavior:'smooth'});
+}
+function leaveVoice(){
+  document.getElementById('voiceFrame').src = '';
+  document.getElementById('voiceBox').style.display = 'none';
+}
+function sendMsg(){
+  let v = document.getElementById('msgInput').value;
+  if(!v) return;
+  let d = document.createElement('div');
+  d.className='msg'; d.innerHTML='<b>'+myName+' 👑:</b> '+v;
+  document.getElementById('chatBox').appendChild(d);
+  document.getElementById('msgInput').value='';
+}
 </script>
 </body>
 </html>
