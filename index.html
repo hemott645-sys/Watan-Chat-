@@ -2,119 +2,153 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>WATAN CHAT - وطن شات</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial;background:#0f0f1a;color:#fff;min-height:100vh}
-header{background:linear-gradient(90deg,#FFD700,#ff8c00);color:#000;padding:15px;text-align:center;font-weight:900;font-size:22px;position:sticky;top:0;z-index:10}
-header small{display:block;font-size:13px;font-weight:400}
-.wrap{max-width:500px;margin:auto;padding:12px;padding-bottom:90px}
-.namebox{background:#1e1e30;border:1px solid #FFD700;border-radius:12px;padding:12px;margin-bottom:12px}
-.namebox input{width:100%;padding:12px;border-radius:8px;border:none;font-size:16px;margin-top:8px;text-align:center}
-.room{background:#1e1e30;border:1px solid #333;border-radius:14px;padding:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
-.room.active{border-color:#FFD700;background:#2a2a10}
-.room b{font-size:17px}
-.room span{font-size:12px;color:#aaa;display:block;margin-top:4px}
-.room button{background:#FFD700;border:none;padding:10px 14px;border-radius:20px;font-weight:900;cursor:pointer}
-#voiceBox{display:none;background:#000;border:2px solid #FFD700;border-radius:14px;overflow:hidden;margin-bottom:12px}
-#voiceBox .top{background:#FFD700;color:#000;padding:10px;display:flex;justify-content:space-between;font-weight:900}
-#voiceBox .top button{background:#000;color:#fff;border:none;padding:6px 12px;border-radius:20px}
-#voiceBox iframe{width:100%;height:480px;border:none;background:#000}
-.chat{background:#1e1e30;border-radius:14px;padding:12px}
-.msg{background:#2a2a3a;padding:9px 12px;border-radius:12px;margin-bottom:8px}
-.msg b{color:#FFD700}
-.inputrow{display:flex;gap:8px;margin-top:10px}
-.inputrow input{flex:1;padding:12px;border-radius:20px;border:none}
-.inputrow button{background:#FFD700;border:none;padding:0 18px;border-radius:20px;font-weight:900}
-.foot{position:fixed;bottom:0;left:0;right:0;background:#FFD700;color:#000;text-align:center;padding:10px;font-weight:900}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:#0a0a0a;color:#fff;overflow:hidden;height:100vh}
+.app{max-width:430px;margin:0 auto;height:100vh;background:#0f0f0f;position:relative;overflow:hidden;border:1px solid #c9a227}
+.page{display:none;height:calc(100vh - 70px);overflow-y:auto;padding:16px 16px 20px}
+.page.active{display:block}
+.gold{color:#d4af37}
+.btn-gold{background:linear-gradient(135deg,#f5d76e,#c9a227,#8a6d1a);color:#000;border:none;padding:13px;border-radius:14px;font-weight:900;width:100%;font-size:16px;cursor:pointer}
+.btn-gold:active{transform:scale(.98)}
+.input{width:100%;background:#1c1c1c;border:1px solid #333;border-radius:14px;padding:14px;color:#fff;margin-bottom:12px;font-size:15px;outline:none}
+.input:focus{border-color:#d4af37}
+.logo{font-size:52px;font-weight:900;background:linear-gradient(#f5d76e,#a67c00);-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-align:center;line-height:1}
+.center{text-align:center}
+.card{background:#1a1a1a;border:1px solid #2a2a2a;border-radius:18px;padding:16px;margin-bottom:12px}
+.room-card{display:flex;justify-content:space-between;align-items:center}
+.room-card h3{color:#f5d76e}
+.small{font-size:13px;color:#aaa}
+.badge{background:#d4af37;color:#000;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:800}
+/* ROOM HEADER */
+.room-header{background:linear-gradient(180deg,#1a1608,#0f0f0f);border:1px solid #333;border-radius:20px;padding:12px;display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.room-pic{width:62px;height:62px;border-radius:50%;border:3px solid #d4af37;object-fit:cover;background:#222;display:flex;align-items:center;justify-content:center;font-size:30px}
+.trophy{font-size:12px;color:#f5d76e;text-align:center;margin-top:4px;font-weight:800}
+.icon-btn{width:38px;height:38px;border-radius:50%;background:#222;border:1px solid #d4af37;display:flex;align-items:center;justify-content:center;font-size:17px;cursor:pointer}
+.seats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+.seat{text-align:center}
+.seat-img{width:68px;height:68px;border-radius:50%;border:2px solid #d4af37;object-fit:cover;background:#222;margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:26px;position:relative}
+.seat-img.empty{border-style:dashed;color:#777;font-size:24px}
+.seat span{font-size:12px;display:block;margin-top:5px}
+.mic{position:absolute;bottom:-2px;left:-2px;background:#d4af37;color:#000;width:20px;height:20px;border-radius:50%;font-size:11px;display:flex;align-items:center;justify-content:center}
+.chat-msg{background:#1e1e1e;border:1px solid #333;border-radius:14px;padding:10px 12px;margin-bottom:8px}
+.chat-msg b{color:#f5d76e;font-size:13px}
+.typing{position:absolute;bottom:70px;left:12px;right:12px;background:#1a1a1a;border:1px solid #d4af37;border-radius:30px;display:flex;padding:6px;gap:6px}
+.typing input{flex:1;background:transparent;border:none;outline:none;color:#fff;padding:8px 10px}
+.send{width:42px;height:42px;border-radius:50%;background:#d4af37;border:none;font-size:18px}
+/* ACCOUNT */
+.profile-pic{width:110px;height:110px;border-radius:50%;border:4px solid #d4af37;object-fit:cover;margin:10px auto;display:block}
+.stat{display:flex;gap:10px;margin:14px 0}
+.stat div{flex:1;background:#1a1a1a;border:1px solid #333;border-radius:14px;padding:12px;text-align:center}
+.stat b{font-size:18px;color:#f5d76e;display:block}
+.love{background:#e11d48;border-radius:14px;padding:14px;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;cursor:pointer}
+.invite{background:linear-gradient(135deg,#3a2a00,#1a1a1a);border:1px solid #d4af37;border-radius:14px;padding:14px;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+.bottom-nav{position:absolute;bottom:0;left:0;right:0;height:70px;background:#111;border-top:1px solid #333;display:flex;justify-content:space-around;align-items:center;z-index:10}
+.nav-item{text-align:center;font-size:11px;color:#888;cursor:pointer;background:none;border:none}
+.nav-item.active{color:#f5d76e}
+.nav-item div{font-size:22px}
+.toast{position:fixed;top:20px;left:50%;transform:translateX(-50%);background:#d4af37;color:#000;padding:10px 18px;border-radius:20px;font-weight:800;display:none;z-index:99}
+.mini-player{display:none;background:#d4af37;color:#000;padding:8px 12px;border-radius:20px;font-size:13px;font-weight:800;text-align:center;margin-top:8px;cursor:pointer}
 </style>
 </head>
 <body>
-<header>WATAN CHAT 👑<small>سيرفر الشرق الاوسط - سوريا • تركيا • مصر • العراق • الاردن</small></header>
-<div class="wrap">
+<div class="app">
+<div class="toast" id="toast">تم ✅</div>
 
-<div class="namebox">
-<b>👤 اسمك:</b>
-<input id="myName" value="نورة" placeholder="اكتبي اسمك" onchange="saveName()">
-<div style="font-size:12px;color:#aaa;margin-top:6px">اسمك بينحفظ - مرة وحدة بس</div>
+<!-- 1 LOGIN -->
+<div class="page active" id="p-login">
+  <div style="margin-top:40px"><div class="logo">W</div><h1 class="center" style="color:#f5d76e;font-size:28px;margin:8px 0">WATAN CHAT</h1><p class="center small">مرحباً بك مجدداً</p><p class="center gold" style="margin:8px 0">سجّل الدخول للمتابعة</p></div>
+  <div style="margin-top:30px"><input class="input" placeholder="📱 رقم الهاتف"><input class="input" type="password" placeholder="🔒 كلمة المرور"><button class="btn-gold" onclick="go('home')">تسجيل الدخول</button><p class="center small" style="margin-top:16px">ليس لديك حساب؟ <b style="color:#f5d76e">إنشاء حساب جديد</b></p></div>
 </div>
 
-<div id="voiceBox">
-<div class="top"><span id="voiceTitle">🎙️ غرفة الصوت</span><button onclick="leaveVoice()">✕ اطلع</button></div>
-<iframe id="voiceFrame" allow="camera; microphone; fullscreen; display-capture"></iframe>
+<!-- 2 HOME -->
+<div class="page" id="p-home">
+  <div style="display:flex;justify-content:space-between;align-items:center"><h2>الغرف</h2><span>🔍 🔔</span></div>
+  <p class="small" style="margin:8px 0">الغرف النشطة الآن • 12 غرفة</p>
+  <div class="card room-card" onclick="go('room')"><div><h3>غرفة السمر</h3><p class="small">156 مستمع • 8 متحدث</p></div><span class="badge">انضم</span></div>
+  <div class="card room-card" onclick="go('room')"><div><h3>غرفة دردشة الأصدقاء</h3><p class="small">89 مستمع • 5 متحدث</p></div><span class="badge">انضم</span></div>
+  <div class="card room-card" onclick="go('room')"><div><h3>غرفة الموسيقى والطرب</h3><p class="small">203 مستمع • 6 متحدث</p></div><span class="badge">انضم</span></div>
+  <div class="card room-card" onclick="go('room')"><div><h3>غرفة النسر الذهبي 👑</h3><p class="small">43 مستمع • مباشر الآن</p></div><span class="badge">انضم</span></div>
 </div>
 
-<div class="room active" id="room-eagle">
-<div><b>🦅 غرفة النسر الذهبي</b><span>🏆 12,450 • الكل - الشرق الاوسط كلو</span></div>
-<button onclick="joinVoice('watan-eagle-gold','🦅 غرفة النسر الذهبي','room-eagle')">🎙️ ادخل الصوت</button>
+<!-- 3 VOICE ROOM -->
+<div class="page" id="p-room" style="padding-bottom:100px">
+  <div class="room-header">
+    <div>
+      <div style="display:flex;gap:8px"><span class="icon-btn" onclick="minimizeRoom()" title="تصغير">⬇️</span><span class="icon-btn" onclick="exitRoom()" title="خروج">❌</span></div>
+      <div style="margin-top:10px"><b style="color:#f5d76e">غرفة وطن - محادثة صوتية</b><p class="small">🟢 43 مستمع • مباشر الآن</p></div>
+    </div>
+    <div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <span class="icon-btn" onclick="shareRoom()" title="مشاركة">⬆️</span>
+        <div class="room-pic">🦅</div>
+      </div>
+      <div class="trophy">🏆 12,450</div>
+    </div>
+  </div>
+  <div class="mini-player" id="miniPlayer" onclick="go('room')">🎙️ غرفة وطن شغالة - اضغطي للرجوع</div>
+  <div class="seats">
+    <div class="seat"><div class="seat-img">👨<span class="mic">🎙️</span></div><span>أحمد 👑</span></div>
+    <div class="seat"><div class="seat-img">🧕<span class="mic">🎙️</span></div><span>سارة</span></div>
+    <div class="seat"><div class="seat-img">👨<span class="mic">🎙️</span></div><span>خالد</span></div>
+    <div class="seat"><div class="seat-img empty">+</div><span>فارغ</span></div>
+    <div class="seat"><div class="seat-img">🧕<span class="mic">🎙️</span></div><span>نورة</span></div>
+    <div class="seat"><div class="seat-img">👨<span class="mic">🎙️</span></div><span>سامي</span></div>
+    <div class="seat"><div class="seat-img empty">+</div><span>فارغ</span></div>
+    <div class="seat"><div class="seat-img">👩<span class="mic">🎙️</span></div><span>ليلى</span></div>
+  </div>
+  <p>💬 الدردشة</p>
+  <div id="chatList"><div class="chat-msg"><b>سارة:</b><br>السلام عليكم، أهلاً بالجميع 🎙️</div><div class="chat-msg"><b>أحمد:</b><br>مرحباً! مناقشة اليوم ممتعة جداً</div></div>
+  <div class="typing"><input id="msgInput" placeholder="اكتب رسالة..."><button class="send" onclick="sendMsg()">➤</button></div>
 </div>
 
-<div class="room" id="room-egypt">
-<div><b>🇪🇬 غرفة مصر</b><span>🔥 القاهرة • الاسكندرية • كل مصر</span></div>
-<button onclick="joinVoice('watan-egypt-2026','🇪🇬 غرفة مصر','room-egypt')">🎙️ ادخل الصوت</button>
+<!-- 4 CHAT -->
+<div class="page" id="p-chat">
+  <h2>الدردشة</h2>
+  <div class="card room-card"><div><b>أحمد المالكي</b><p class="small">أهلاً أحمد، بخير والحمدلله</p></div><span class="small">10:32</span></div>
+  <div class="card room-card"><div><b>سارة</b><p class="small">هل ستدخل غرفة النسر الآن؟</p></div><span class="small">10:32</span></div>
 </div>
 
-<div class="room" id="room-syria">
-<div><b>🇸🇾 غرفة سوريا</b><span>دمشق • حلب • الحسكة • كل سوريا</span></div>
-<button onclick="joinVoice('watan-syria-2026','🇸🇾 غرفة سوريا','room-syria')">🎙️ ادخل الصوت</button>
+<!-- 5 STORE -->
+<div class="page" id="p-store">
+  <h2>المتجر 🎁</h2>
+  <div class="card"><h3>👑 باقة VIP أسبوعي</h3><p class="small">مزايا مميزة • 500 ذهب</p><button class="btn-gold" style="margin-top:10px" onclick="toast('تم شراء باقة VIP 👑')">شراء</button></div>
+  <div class="card"><h3>💎 إطار بروفايل ذهبي فاخر</h3><p class="small">30 يوم • 1200 ذهب</p><button class="btn-gold" style="margin-top:10px" onclick="toast('تم شراء الإطار 💎')">شراء</button></div>
 </div>
 
-<div class="room" id="room-turkey">
-<div><b>🇹🇷 غرفة تركيا</b><span>اسطنبول • انقرة • غازي عنتاب</span></div>
-<button onclick="joinVoice('watan-turkey-2026','🇹🇷 غرفة تركيا','room-turkey')">🎙️ ادخل الصوت</button>
+<!-- 6 ACCOUNT -->
+<div class="page" id="p-account">
+  <h2 class="center">حسابي</h2>
+  <img class="profile-pic" src="https://i.pravatar.cc/300?img=47">
+  <h2 class="center">نورة</h2>
+  <p class="center small" onclick="copyId()">المعرف: <b style="color:#f5d76e">88234190</b> 📋 اضغطي للنسخ</p>
+  <div class="stat"><div><span>🪙 المحفظة</span><b>1250 ذهب</b></div><div><span>❤️ الجاذبية</span><b>8450</b></div></div>
+  <div class="love" onclick="toast('Love Link - تواصل مع شريكك المفضل ❤️')"><div><b>Love Link ❤️</b><p style="font-size:12px">تواصل مع شريكك المفضل</p></div><span>❤️</span></div>
+  <div class="invite" onclick="toast('تم نسخ رابط الدعوة - اربحي مكافآت 🎁')"><div><b>دعوة الأصدقاء 🎁</b><p style="font-size:12px;color:#aaa">واربح مكافآت</p></div><span style="font-size:28px">🎁</span></div>
+  <button class="btn-gold" style="margin-top:14px;background:#222;color:#fff;border:1px solid #444" onclick="go('login')">تسجيل الخروج</button>
 </div>
 
-<div class="room" id="room-iraq">
-<div><b>🇮🇶 غرفة العراق</b><span>بغداد • اربيل • البصرة</span></div>
-<button onclick="joinVoice('watan-iraq-2026','🇮🇶 غرفة العراق','room-iraq')">🎙️ ادخل الصوت</button>
+<!-- BOTTOM NAV -->
+<div class="bottom-nav" id="nav">
+  <button class="nav-item active" onclick="go('home',this)"> <div>🏠</div>الرئيسية</button>
+  <button class="nav-item" onclick="go('room',this)"> <div>🎙️</div>الغرفة</button>
+  <button class="nav-item" onclick="go('chat',this)"> <div>💬</div>الدردشات</button>
+  <button class="nav-item" onclick="go('store',this)"> <div>🎁</div>الهدايا</button>
+  <button class="nav-item" onclick="go('account',this)"> <div>👤</div>حسابي</button>
 </div>
-
-<div class="room" id="room-middle">
-<div><b>🌍 غرفة الشرق الاوسط</b><span>كل الدول مع بعض - مصر + تركيا + سوريا</span></div>
-<button onclick="joinVoice('watan-middle-east-all','🌍 غرفة الشرق الاوسط','room-middle')">🎙️ ادخل الصوت</button>
 </div>
-
-<div class="chat" id="chatBox">
-<div class="msg"><b>نورة 👑:</b> اهلا فيكن بغرفة النسر الذهبي 🦅</div>
-<div class="msg"><b>مصر 🇪🇬:</b> اهلا نورة - سمعتيني ؟</div>
-</div>
-<div class="inputrow">
-<input id="msgInput" placeholder="اكتبي رسالة...">
-<button onclick="sendMsg()">ارسال</button>
-</div>
-
-</div>
-<div class="foot">🎙️ كبسي على اي غرفة - قولي الووو - الكل بيسمعك</div>
-
 <script>
-let myName = localStorage.getItem('watan_name') || 'نورة';
-document.getElementById('myName').value = myName;
-function saveName(){
-  myName = document.getElementById('myName').value || 'نورة';
-  localStorage.setItem('watan_name', myName);
-}
-function joinVoice(roomName, title, roomId){
-  document.querySelectorAll('.room').forEach(r=>r.classList.remove('active'));
-  document.getElementById(roomId).classList.add('active');
-  document.getElementById('voiceTitle').innerText = '🎙️ ' + title;
-  document.getElementById('voiceBox').style.display = 'block';
-  // سيرفر مجاني عالمي - يغطي الشرق الاوسط + تركيا + مصر
-  document.getElementById('voiceFrame').src = 'https://meet.jit.si/' + roomName + '#userInfo.displayName="' + encodeURIComponent(myName) + '"&config.prejoinConfig.enabled=false&config.startWithAudioMuted=false&config.startWithVideoMuted=true';
-  document.getElementById('voiceBox').scrollIntoView({behavior:'smooth'});
-}
-function leaveVoice(){
-  document.getElementById('voiceFrame').src = '';
-  document.getElementById('voiceBox').style.display = 'none';
-}
-function sendMsg(){
-  let v = document.getElementById('msgInput').value;
-  if(!v) return;
-  let d = document.createElement('div');
-  d.className='msg'; d.innerHTML='<b>'+myName+' 👑:</b> '+v;
-  document.getElementById('chatBox').appendChild(d);
-  document.getElementById('msgInput').value='';
-}
+let trophy=12450;
+function go(id,el){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('p-'+id).classList.add('active');if(el){document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));el.classList.add('active');}if(id==='room')document.getElementById('miniPlayer').style.display='none';window.scrollTo(0,0)}
+function toast(t){let e=document.getElementById('toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',2200)}
+function shareRoom(){navigator.clipboard?.writeText('https://watan.chat/room/88234190');toast('تم نسخ رابط الغرفة - شاركيه مع رفقاتك 🔗')}
+function minimizeRoom(){document.getElementById('miniPlayer').style.display='block';toast('تم تصغير الغرفة - الصوت شغال ⬇️');go('home')}
+function exitRoom(){if(confirm('بدك تطلعي من الغرفة؟')){go('home');toast('تم الخروج من الغرفة ❌')}}
+function copyId(){navigator.clipboard?.writeText('88234190');toast('تم نسخ المعرف: 88234190 📋')}
+function sendMsg(){let i=document.getElementById('msgInput');if(!i.value.trim())return;let d=document.createElement('div');d.className='chat-msg';d.innerHTML='<b>نورة:</b><br>'+i.value;i.value='';document.getElementById('chatList').appendChild(d);trophy+=5;document.querySelector('.trophy').textContent='🏆 '+trophy.toLocaleString()}
+document.getElementById('msgInput')?.addEventListener('keypress',e=>{if(e.key==='Enter')sendMsg()});
 </script>
 </body>
 </html>
